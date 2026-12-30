@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Python package | [matador-chat on PyPI](https://pypi.org/project/matador-chat/) | Distribution and release metadata for the third-party async Python library. |
 | Python library documentation | [matador.bjarnos.dev](https://matador.bjarnos.dev/) | API reference for the `matador-chat` package, maintained outside Bixie. |
-| Library source | [Bjarnos/matador-chat](https://github.com/Bjarnos/matador-chat/) | Source code, examples and release workflow for the community-maintained package. |
+| Library source | [Bjarnos/matador-chat](/matador?doc=sdk) | Source code, examples and release workflow for the community-maintained package. |
 | REST API documentation | [Matador REST API reference](https://matador.bjarnos.dev/api/) | External reference for HTTP routes and payloads. |
 | REST API specification | [OpenAPI JSON](https://matador.bjarnos.dev/api/openapi.json) | Machine-readable API description for tools that support OpenAPI. |
 | Matador-hosted integration page | [matador.chat/i/python](http://matador.chat/i/python) | The platform-hosted page supplied for this Python integration. A hosted page is not proof that Bixie or the SDK is endorsed by Matador. |
@@ -136,7 +136,7 @@ Before changing the dependency range, check the upstream release notes and sourc
 | `/role-remove` | Removes a selected role after a permission check. |
 | `/import` | Imports supported Discord roles, channels and permission mappings after a private preview and confirmation. |
 
-This table describes the Bixie repository's current registered commands, not every Matador command or SDK capability. See [Bixie Matator implementation and operations](BIXIE_MATATOR.md) and the [Bixie Matator command source](https://github.com/michuucrac-max/bixie-matator/blob/main/docs/COMMANDS.md) for implementation-specific details.
+This table describes the Bixie repository's current registered commands, not every Matador command or SDK capability. See [Bixie Matator implementation and operations](BIXIE_MATATOR.md) and the [Bixie Matator command source](/matador?doc=examples) for implementation-specific details.
 
 ## Security and account rules
 
@@ -150,8 +150,8 @@ This table describes the Bixie repository's current registered commands, not eve
 
 ## Where to report a problem
 
-- **Bixie Matator command, deployment or importer issue:** report it to the Bixie project maintainers in the [Bixie Matator repository](https://github.com/michuucrac-max/bixie-matator/).
-- **`matador-chat` installation, wrapper or library bug:** check the [upstream source repository](https://github.com/Bjarnos/matador-chat/) and its issue tracker.
+- **Bixie Matator command, deployment or importer issue:** report it to the Bixie project maintainers in the [Bixie Matator repository](/matador?doc=bixie).
+- **`matador-chat` installation, wrapper or library bug:** check the [upstream source repository](/matador?doc=sdk) and its issue tracker.
 - **Matador platform account, service, API permission or policy issue:** use Matador's own support or developer channels. Bixie cannot speak for Matador or promise platform support.
 
 ## References and last verification

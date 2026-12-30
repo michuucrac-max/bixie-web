@@ -40,6 +40,8 @@ The Bixie Matator dependency is currently constrained in `pyproject.toml` to `ma
 
 The catalogue is assembled centrally through `commands/registry.py`. A feature module is included only when it has working handlers and tests. Commands described in a roadmap or another platform's catalogue must not be presented as implemented Matator commands.
 
+For practical, copyable examples, Spanish meanings of the command names, form walkthroughs and troubleshooting, open the [Command examples](MATADOR_EXAMPLES.md) guide. The English slash-command identifiers must still be entered exactly as shown; the Spanish text translates their purpose, not their syntax.
+
 ## 3. Embed-card editor
 
 Run `/embed` to open a Matador form. The current form accepts a title, description, hexadecimal colour and one optional name/value field.

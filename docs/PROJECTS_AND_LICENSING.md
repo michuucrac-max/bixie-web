@@ -6,11 +6,11 @@
 
 | Project | Purpose | Repository | Licence / rights notice |
 | --- | --- | --- | --- |
-| Bixie | Discord bot, community features, runtime and server dashboard controllers | [michuucrac-max/bixie](https://github.com/michuucrac-max/bixie) | MIT. See the repository LICENSE file. |
-| Bixie Web | Public website, static assets, public documentation and page styling | [michuucrac-max/bixie-web](https://github.com/michuucrac-max/bixie-web) | All rights reserved, unless an individual file says otherwise. |
-| Bixie Matator | Independent Matador-side bot, commands and runtime | [michuucrac-max/bixie-matator](https://github.com/michuucrac-max/bixie-matator) | All rights reserved, unless an individual file says otherwise. |
-| Bixie Bridge | Open-source bot portability and API compatibility toolkit | [michuucrac-max/bixie-bridge](https://github.com/michuucrac-max/bixie-bridge) | MIT. Preserve the licence and contributor notices. |
-| Bixie Commands | Independent Discord command catalogue and worker | [michuucrac-max/bixie-cmds](https://github.com/michuucrac-max/bixie-cmds) | All rights reserved, unless an individual file says otherwise. |
+| Bixie | Discord bot, community features, runtime and server dashboard controllers | [michuucrac-max/bixie](/projects) | MIT. See the repository LICENSE file. |
+| Bixie Web | Public website, static assets, public documentation and page styling | [michuucrac-max/bixie-web](/projects) | All rights reserved, unless an individual file says otherwise. |
+| Bixie Matator | Independent Matador-side bot, commands and runtime | [michuucrac-max/bixie-matator](/matador?doc=bixie) | All rights reserved, unless an individual file says otherwise. |
+| Bixie Bridge | Open-source bot portability and API compatibility toolkit | [michuucrac-max/bixie-bridge](/matador?doc=bridge#current-capabilities-and-limits) | MIT. Preserve the licence and contributor notices. |
+| Bixie Commands | Independent Discord command catalogue and worker | [michuucrac-max/bixie-cmds](/projects) | All rights reserved, unless an individual file says otherwise. |
 
 ## Repository boundaries
 
@@ -29,7 +29,7 @@ The Matator command /bridge is Bixie Relay: a channel-to-channel message relay. 
 
 ## Credits and third-party names
 
-Bixie Bridge retains the attribution **credits to nachikiu and ellie** in its [CREDITS.md](https://github.com/michuucrac-max/bixie-bridge/blob/main/CREDITS.md). Its own notice explains that attribution is not a hidden runtime dependency.
+Bixie Bridge retains the attribution **credits to nachikiu and ellie** in its [CREDITS.md](/matador?doc=bridge#attribution-and-licence). Its own notice explains that attribution is not a hidden runtime dependency.
 
 The Matador documentation retains credits in the relevant source documents: Theo shared the original SDK reference; **XD thats Me :3** contributed the app-checked permission table, Python command examples and STAFF / SAFE permission-policy masks. These credits identify those contributions; they do not imply employment, partnership or platform endorsement.
 

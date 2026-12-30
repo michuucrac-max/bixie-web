@@ -52,7 +52,7 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     assert.match(bixie, /not made, published, approved, endorsed, operated or supported by Matador/i);
     assert.match(bixie, /member cannot confer official status/i);
     assert.match(reference, /OpenAPI specification/);
-    assert.match(reference, /not official/i);
+    assert.match(reference, /unofficial|not an official/i);
     for (const url of [
         "https://pypi.org/project/matador-chat/",
         "https://matador.bjarnos.dev/",

@@ -19,13 +19,14 @@ test("the public website and its primary assets exist", async () => {
 });
 
 test("Matador docs and the separate Bixie Matator reference are published in English", async () => {
-    const [page, pageScript, guide, sdk, setup, bixie, portalSetup, python, node, docsIndex] = await Promise.all([
+    const [page, pageScript, guide, sdk, setup, bixie, reference, portalSetup, python, node, docsIndex] = await Promise.all([
         read("public/matador-docs.html"),
         read("public/matador-docs.js"),
         read("docs/MATADOR_DEVELOPERS.md"),
         read("docs/MATADOR_SDK_REFERENCE.md"),
         read("docs/MATADOR_SETUP.md"),
         read("docs/BIXIE_MATATOR.md"),
+        read("docs/MATADOR_EXTERNAL_REFERENCE.md"),
         read("docs/PORTAL_SETUP.md"),
         read("docs/examples/python-bot.py"),
         read("docs/examples/node-bot.mjs"),
@@ -33,20 +34,33 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     ]);
 
     assert.ok(page.includes('<html lang="en-GB"'));
-    assert.ok(page.includes("Official documentation"));
-    assert.ok(page.includes("Official Matador developer documentation"));
+    assert.ok(page.includes("Independent community reference"));
+    assert.ok(page.includes("not official Matador documentation"));
+    assert.ok(page.includes("not written, published, endorsed, operated or supported by Matador"));
     assert.ok(page.includes('data-doc="bixie"'));
     assert.ok(pageScript.includes('bixie: { title: "Bixie Matator"'));
 
     for (const document of [guide, sdk, setup]) {
-        assert.match(document, /official Matador/i);
+        assert.match(document, /not an official Matador publication/i);
         assert.ok(document.includes("Theo"));
         assert.ok(document.includes("XD thats Me :3"));
-        assert.doesNotMatch(document, /not an official Matador publication/i);
+        assert.match(document, /community-maintained|independent/i);
         assert.doesNotMatch(document, /Bixie|bixie|michuucrac-max\/molly/i);
     }
 
     assert.ok(bixie.includes("Bixie Matator: implementation and operations"));
+    assert.match(bixie, /not made, published, approved, endorsed, operated or supported by Matador/i);
+    assert.match(bixie, /member cannot confer official status/i);
+    assert.match(reference, /OpenAPI specification/);
+    assert.match(reference, /not official/i);
+    for (const url of [
+        "https://pypi.org/project/matador-chat/",
+        "https://matador.bjarnos.dev/",
+        "https://github.com/Bjarnos/matador-chat/",
+        "https://matador.bjarnos.dev/api/",
+        "https://matador.bjarnos.dev/api/openapi.json",
+        "http://matador.chat/i/python"
+    ]) assert.ok(reference.includes(url), `Missing external reference: ${url}`);
     assert.ok(bixie.includes("b;ejecutar matator"));
     assert.ok(bixie.includes("b;reload matator"));
     assert.ok(bixie.includes("b;apagar matator"));
@@ -68,6 +82,11 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     assert.match(python, /Your vote was:/);
     assert.doesNotMatch(python, /Tu voto fue:/i);
     assert.ok(docsIndex.includes("BIXIE_MATATOR.md"));
+    assert.ok(docsIndex.includes("MATADOR_EXTERNAL_REFERENCE.md"));
     assert.ok(docsIndex.includes("PORTAL_SETUP.md"));
     assert.doesNotMatch([guide, sdk, setup, python, node].join("\n"), /Bixie|michuucrac-max\/molly/i);
+    assert.doesNotMatch([page, guide, sdk, setup].join("\n"), /Official Matador developer documentation|official Matador developer reference|official Matador setup guide/i);
+    assert.ok(page.includes("data-doc=\"reference\""));
+    assert.ok(pageScript.includes("reference: { title: \"External references\""));
+    assert.ok(pageScript.includes("MATADOR_EXTERNAL_REFERENCE.md"));
 });

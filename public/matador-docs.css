@@ -68,3 +68,39 @@ body.matador-docs-page{margin:0;min-height:100vh;color:var(--mdoc-text)}
 @media(max-width:950px){.matador-doc-layout{grid-template-columns:1fr}.matador-doc-sidebar{position:relative;top:auto;max-height:none}.matador-doc-sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}.matador-doc-sidebar-note{max-width:680px}}
 @media(max-width:650px){.matador-docs-shell{width:calc(100% - 22px);padding-top:16px}.matador-docs-hero{padding:24px 0 20px}.matador-docs-hero>p{font-size:.95rem}.matador-doc-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.matador-doc-tabs button{text-align:left}.matador-doc-search{min-width:100%}.matador-doc-sidebar nav{grid-template-columns:1fr}.matador-doc-content>.doc-intro,.matador-doc-content>.doc-section,.matador-doc-content>.doc-source{padding:16px}.matador-doc-footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.matador-doc-spinner{animation:none}.matador-doc-tabs button{transition:none}}
+
+
+/* Documentation uses the same quiet violet palette as the rest of Bixie. */
+:root {
+  --mdoc-panel: transparent;
+  --mdoc-panel-soft: transparent;
+  --mdoc-line: #49365f;
+  --mdoc-text: #f5efff;
+  --mdoc-muted: #c1b4d2;
+  --mdoc-accent: #c5a7ff;
+  --mdoc-code: #1b1328;
+}
+body.matador-docs-page { background: #160f22 !important; background-image: none !important; color: #f5efff !important; }
+.matador-docs-hero { border-bottom: 1px solid #3b2b4d; }
+.matador-docs-hero h1 { color: #f5efff; }
+.matador-docs-hero>p { color: #c1b4d2; }
+.matador-docs-meta span { border-color: #49365f; border-radius: 2px; background: transparent; }
+.matador-docs-link { color: #c5a7ff; border-color: #75589a; }
+.matador-docs-toolbar, .matador-doc-sidebar, .matador-doc-content, .matador-doc-section,
+.matador-doc-intro, .matador-doc-toc, .matador-doc-search {
+  background: transparent !important; box-shadow: none !important; backdrop-filter: none !important;
+}
+.matador-doc-layout { border: 0; }
+.matador-doc-sidebar { border-right: 1px solid #3b2b4d; }
+.matador-doc-tabs button, .matador-doc-search input, .matador-doc-footer a {
+  background: transparent !important; border: 1px solid #75589a !important; border-radius: 2px !important;
+  color: #eadcff !important; box-shadow: none !important;
+}
+.matador-doc-tabs button[aria-selected="true"],
+.matador-doc-tabs button:hover { background: #2b1d3b !important; border-color: #b996eb !important; }
+.matador-doc-content h1, .matador-doc-content h2, .matador-doc-content h3 { color: #f5efff; }
+.matador-doc-content p, .matador-doc-content li, .matador-doc-muted { color: #c1b4d2; }
+.matador-doc-content pre, .matador-doc-content .doc-code { background: #1b1328 !important; border-color: #49365f !important; box-shadow: none !important; }
+.matador-doc-content code { color: #e0caff; }
+.matador-doc-content a { color: #c5a7ff; }
+.matador-doc-footer { border-top: 1px solid #3b2b4d; }

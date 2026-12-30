@@ -1,6 +1,6 @@
 # Getting started with Matador bots
 
-This is the official setup guide for creating and testing Matador bot applications. It documents the recommended first-run process and safe test-server registration. The examples use a community-maintained Python SDK; official publication of this guide does not make that SDK an official Matador package.
+This is the official Matador setup guide for creating and testing bot applications. It documents the recommended first-run process and safe test-server registration. The examples use a community-maintained Python SDK; official publication of this guide does not make that SDK an official Matador package.
 
 **Documentation credits:** Theo shared the link to the first Matador SDK reference. **XD thats Me :3** contributed the app-checked permission table, Python command-creation examples and the `STAFF` / `SAFE` policy masks described in the SDK reference.
 

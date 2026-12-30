@@ -19,12 +19,13 @@ test("the public website and its primary assets exist", async () => {
 });
 
 test("Matador documentation is officially published and keeps accurate SDK attribution", async () => {
-    const [page, pageScript, guide, sdk, setup, portalSetup, python, node] = await Promise.all([
+    const [page, pageScript, guide, sdk, setup, bixie, portalSetup, python, node] = await Promise.all([
         read("public/matador-docs.html"),
         read("public/matador-docs.js"),
         read("docs/MATADOR_DEVELOPERS.md"),
         read("docs/MATADOR_SDK_REFERENCE.md"),
         read("docs/MATADOR_SETUP.md"),
+        read("docs/BIXIE_MATATOR.md"),
         read("docs/PORTAL_SETUP.md"),
         read("docs/examples/python-bot.py"),
         read("docs/examples/node-bot.mjs")

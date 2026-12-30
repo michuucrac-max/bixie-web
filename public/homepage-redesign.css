@@ -175,3 +175,49 @@ body::before, body::after { display: none !important; content: none !important; 
   html { scroll-behavior: auto; }
   .home-main * { animation: none !important; transition: none !important; }
 }
+
+
+/* Flat violet homepage palette. Keep structure through spacing and rules, not cards. */
+:root {
+  --home-bg: #160f22;
+  --home-panel: transparent;
+  --home-panel-2: transparent;
+  --home-text: #f5efff;
+  --home-muted: #c1b4d2;
+  --home-soft: #9b8aad;
+  --home-line: #3b2b4d;
+  --home-accent: #c5a7ff;
+}
+html, body { background: #160f22 !important; background-image: none !important; }
+.home-header { background: #160f22 !important; border-bottom-color: #3b2b4d !important; }
+.home-hero, .home-section, .home-team-section, .home-footer { background: transparent !important; }
+.home-primary, .home-secondary, .home-refresh {
+  color: #eadcff !important; background: transparent !important;
+  border: 1px solid #75589a !important; border-radius: 3px !important;
+  box-shadow: none !important;
+}
+.home-primary:hover, .home-secondary:hover, .home-refresh:hover {
+  color: #fff !important; background: #2b1d3b !important; border-color: #b996eb !important;
+}
+.home-service, .home-feature, .home-resource, .home-team-grid .dev {
+  background: transparent !important; box-shadow: none !important;
+}
+.home-service { border-top-color: #75589a !important; }
+.home-feature-grid, .home-team-grid, .home-resource-grid { border-color: #3b2b4d !important; }
+.home-feature, .home-feature:nth-child(even), .home-team-grid .dev, .home-resource+.home-resource {
+  border-color: #3b2b4d !important;
+}
+.home-hero-aside { border-left-color: #75589a !important; }
+.home-hero-aside>a, .home-feature a, .home-resource em { color: #c5a7ff !important; }
+.home-hero-character { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 0 0 24px; }
+.home-hero-character img {
+  display: block; width: 144px; height: 144px; aspect-ratio: 1;
+  object-fit: cover; border-radius: 50%; border: 1px solid #75589a;
+  background: transparent; box-shadow: none;
+}
+.home-hero-character span { color: #f5efff; font-size: .9rem; font-weight: 700; letter-spacing: .02em; }
+.home-service-identity>img, .home-team-grid .avatar { border-color: #75589a !important; }
+@media (max-width: 620px) {
+  .home-hero-character { margin-bottom: 17px; }
+  .home-hero-character img { width: 112px; height: 112px; }
+}

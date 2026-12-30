@@ -34,7 +34,7 @@ A resource name is not a complete REST specification. Do not invent HTTP paths, 
 
 ## 2. Installation and credentials
 
-The third-party project distributes the Python package `matador-chat`. Its current documentation is external to Bixie; check the dependency version pinned by the application before using a newer method:
+The third-party project distributes the Python package `matador-chat`. Its current documentation is external to this guide; check the dependency version pinned by your application before using a newer method:
 
 ```bash
 python -m pip install "matador-chat[examples]"

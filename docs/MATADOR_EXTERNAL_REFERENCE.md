@@ -71,9 +71,28 @@ Keep interaction handlers responsive. The SDK reference documents a short initia
 
 ## SDK surface and what it means
 
-The upstream library groups operations into helpers for messages, channels, threads, direct messages, voice, files, servers, members, roles, events, invites, webhooks and cache. It also documents cards, buttons, menus, forms, command suggestions and Gateway events.
+The upstream package listing describes the following helpers and features:
 
-These are library capabilities, not a promise that every method is available to every bot or that Bixie currently implements every capability. The platform may reject an operation because the bot lacks access, permissions, hierarchy or a supported payload field.
+| SDK area | Capabilities described upstream | Implementation note |
+| --- | --- | --- |
+| Messages | Send, edit, delete, react, list and search. | Check the selected channel, permissions and message payload before using a write operation. |
+| Channels and threads | Create, edit, delete, typing indicators and pinning. | Channel and thread identifiers must belong to the current server or conversation. |
+| Members and roles | Add, kick, ban, add roles and create roles. | These are separate Matador permissions; never copy Discord permission constants. |
+| Servers, invites and events | Edit, create and list resources. | Check the exact operation and server context in the API documentation. |
+| Webhooks and files | Create/send/edit webhook messages and upload files. | An upload is not the same as sending a message that contains the uploaded file. |
+| Bot account and cache | Edit the bot's name, picture and status; read cached server/channel/role/member data. | Cached data may be incomplete or stale; do not treat cache presence as proof of permission. |
+| Components | Cards, buttons, menus, forms and command suggestions. | Validate component IDs, option values and submitted form fields on the server. |
+| Contextual commands | Person and message commands exposed from the Matador Apps menu. | These handlers receive different target data from ordinary slash commands; inspect the real interaction before relying on it. |
+| Gateway helpers | Event listeners and wait-for helpers for messages and interactions. | Reconnect behaviour and event payloads should be tested against the bot's own application. |
+
+The upstream project also documents optional features that are not part of Bixie Matator's current command catalogue:
+
+- **Voice:** the package provides a voice extra (install with `pip install "matador-chat[voice]"`) for connecting and playing audio. This is an upstream capability, not a Bixie Matator feature.
+- **OAuth:** `OAuthApp` can be used to sign users into a separate website through Matador OAuth2. Bixie Matator does not currently implement this flow.
+- **Sharding:** larger bots can run multiple processes/connections. The upstream guide notes that only shard zero registers the command list. Bixie Matator currently runs as one separately managed process.
+- **Normal-user account automation:** the package exposes a `SelfBot` class, but the upstream project warns that bot accounts should be created in the developer portal and that automating a normal user account can result in a ban. Bixie Matator is a bot application and does not use `SelfBot`.
+
+These are library capabilities, not a promise that every method is available to every bot or that Bixie currently implements every capability. The platform may reject an operation because the bot lacks access, permissions, hierarchy or a supported payload field. The version pinned by a project can also lag behind the live upstream documentation.
 
 An SDK helper name is not a REST route. Check the REST API documentation or OpenAPI specification for the actual HTTP path, method, parameters, request body and response schema. Do not infer route names from helper names or copy Discord endpoint shapes.
 

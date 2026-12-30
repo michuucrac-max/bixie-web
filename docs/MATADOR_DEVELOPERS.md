@@ -8,7 +8,7 @@ For installation and first-run steps, see [MATADOR_SETUP.md](MATADOR_SETUP.md). 
 
 ## Status and external references
 
-Use the [Python package on PyPI](https://pypi.org/project/matador-chat/), the [Python library documentation](https://matador.bjarnos.dev/), its [source repository](https://github.com/Bjarnos/matador-chat/), the [REST API documentation](https://matador.bjarnos.dev/api/) and the [OpenAPI specification](https://matador.bjarnos.dev/api/openapi.json) as external references. The Matador-hosted [Python integration page](http://matador.chat/i/python) is a platform page, not evidence that any third-party SDK or integration is endorsed.
+Use the [Python package on PyPI](https://pypi.org/project/matador-chat/), the [Python library documentation](https://matador.bjarnos.dev/), its [source repository](/matador?doc=sdk), the [REST API documentation](https://matador.bjarnos.dev/api/) and the [OpenAPI specification](https://matador.bjarnos.dev/api/openapi.json) as external references. The Matador-hosted [Python integration page](http://matador.chat/i/python) is a platform page, not evidence that any third-party SDK or integration is endorsed.
 
 These notes are maintained independently. The links and API contracts can change at any time; verify the live reference before relying on a route or payload.
 
@@ -186,4 +186,4 @@ Do not log bot tokens, interaction tokens, Authorization headers or private mess
 - [OpenAPI specification](https://matador.bjarnos.dev/api/openapi.json)
 - [Matador-hosted Python integration page](http://matador.chat/i/python)
 - [Python package](https://pypi.org/project/matador-chat/)
-- [SDK source repository](https://github.com/Bjarnos/matador-chat/)
+- [SDK source repository](/matador?doc=sdk)

@@ -1,0 +1,10 @@
+{
+  "name": "bixie-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent public website and official documentation for Bixie",
+  "type": "module",
+  "scripts": {
+    "check:javascript": "node scripts/check-public-javascript.mjs"
+  }
+}

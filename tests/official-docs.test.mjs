@@ -44,7 +44,10 @@ test("Matador documentation is officially published and keeps accurate SDK attri
         assert.doesNotMatch(document, /not an official Matador publication/i);
     }
 
-    assert.match(portalSetup, /michuucrac-max\/bixie-web/);\n    assert.match(portalSetup, /controllers\/webPortal\.js/);\n    assert.match(portalSetup, /BIXIE_WEB_HOME/);\n    assert.doesNotMatch(portalSetup, /After deploying[\\s\\S]{0,200}execute \\*\\*`\\/bixie-setup`/i);\n    assert.match(sdk, /community-maintained/);
+    assert.match(portalSetup, /michuucrac-max\/bixie-web/);
+    assert.match(portalSetup, /controllers\/webPortal\.js/);
+    assert.match(portalSetup, /BIXIE_WEB_HOME/);
+    assert.match(portalSetup, /El antiguo comando `\/bixie-setup` está retirado/);
     assert.match(sdk, /not presented as an official Matador package/);
     assert.match(python, /Your vote was:/);
     assert.doesNotMatch(python, /Tu voto fue:/i);

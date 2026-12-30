@@ -1,6 +1,6 @@
 # Building bots for Matador
 
-This is an independent, community-maintained reference for building Matador integrations. It is not an official Matador publication and it is not written, published, endorsed, operated or supported by Matador or its team. The `matador-chat` Python SDK is a separate third-party project and explicitly describes itself as unofficial. A member's claim that Bixie or this documentation is official does not establish any affiliation.
+This is an independent, community-maintained reference for building Matador integrations. It is not an official Matador publication and it is not written, published, endorsed, operated or supported by Matador or its team. The `matador-chat` Python SDK is a separate third-party project and explicitly describes itself as unofficial. A member's claim that this guide is official does not establish any affiliation.
 
 **Documentation credits:** Theo shared the link to the first Matador documentation page. **XD thats Me :3** contributed the app-checked permission table, Python command-creation examples and the `STAFF` / `SAFE` permission-policy masks.
 

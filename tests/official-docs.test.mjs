@@ -85,7 +85,6 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     for (const url of [
         "https://pypi.org/project/matador-chat/",
         "https://matador.bjarnos.dev/",
-        "https://github.com/Bjarnos/matador-chat/",
         "https://matador.bjarnos.dev/api/",
         "https://matador.bjarnos.dev/api/openapi.json",
         "http://matador.chat/i/python"
@@ -139,11 +138,12 @@ test("the public project directory and legal notices match repository licences",
     assert.match(home, /id="projects"/);
     assert.match(home, /href="\/legal"/);
     assert.match(home, /href="\/projects"/);
-    for (const repo of ["bixie", "bixie-web", "bixie-matator", "bixie-bridge", "bixie-cmds"]) {
-        assert.ok(projects.includes("github.com/michuucrac-max/" + repo), "Missing project card: " + repo);
-        assert.ok(legal.includes("github.com/michuucrac-max/" + repo), "Missing legal repository entry: " + repo);
-        assert.ok(docsIndex.includes("michuucrac-max/" + repo), "Missing project licence record: " + repo);
+    for (const projectName of ["Bixie", "Bixie Web", "Bixie Matator", "Bixie Bridge", "Bixie Commands"]) {
+        assert.ok(projects.includes(projectName), "Missing project card: " + projectName);
+        assert.ok(legal.includes(projectName), "Missing legal project entry: " + projectName);
+        assert.ok(docsIndex.includes(projectName), "Missing project licence record: " + projectName);
     }
+    assert.doesNotMatch(projects + legal + docsIndex, /github\\.com/i);
     assert.match(projects, /No están afiliados ni respaldados por Discord o Matador/);
     assert.match(legal, /todos los derechos reservados/i);
     assert.match(legal, /MIT/i);

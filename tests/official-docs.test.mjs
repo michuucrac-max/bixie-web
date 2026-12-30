@@ -7,6 +7,10 @@ const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
 test("the public website and its primary assets exist", async () => {
     for (const file of [
         "public/index.html",
+        "public/projects.html",
+        "public/legal.html",
+        "public/terms.html",
+        "public/privacy.html",
         "public/help.html",
         "public/dashboard.html",
         "public/babel.html",
@@ -111,4 +115,51 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     assert.ok(pageScript.includes("reference: { title: \"External references\""));
     assert.ok(pageScript.includes("MATADOR_EXTERNAL_REFERENCE.md"));
     assert.ok(pageScript.includes("MATADOR_EXAMPLES.md"));
+});
+
+
+test("the public project directory and legal notices match repository licences", async () => {
+    const [home, projects, legal, terms, privacy, docsIndex, webPackage] = await Promise.all([
+        read("public/index.html"),
+        read("public/projects.html"),
+        read("public/legal.html"),
+        read("public/terms.html"),
+        read("public/privacy.html"),
+        read("docs/PROJECTS_AND_LICENSING.md"),
+        read("package.json")
+    ]);
+    const meta = JSON.parse(webPackage);
+
+    assert.match(home, /id="projects"/);
+    assert.match(home, /href="\/legal"/);
+    assert.match(home, /href="\/projects"/);
+    for (const repo of ["bixie", "bixie-web", "bixie-matator", "bixie-bridge", "bixie-cmds"]) {
+        assert.ok(projects.includes("github.com/michuucrac-max/" + repo), "Missing project card: " + repo);
+        assert.ok(legal.includes("github.com/michuucrac-max/" + repo), "Missing legal repository entry: " + repo);
+        assert.ok(docsIndex.includes("michuucrac-max/" + repo), "Missing project licence record: " + repo);
+    }
+    assert.match(projects, /No están afiliados ni respaldados por Discord o Matador/);
+    assert.match(legal, /All Rights Reserved/);
+    assert.match(legal, /MIT License/);
+    assert.match(legal, /no constituye asesoramiento legal/i);
+    assert.match(terms, /13\. Proyectos relacionados, licencias y marcas/);
+    assert.match(terms, /no está afiliado a Discord/i);
+    assert.match(privacy, /10\. Proyectos relacionados y tratamiento independiente/);
+    assert.ok(terms.includes("/legal"));
+    assert.ok(privacy.includes("/legal"));
+    assert.doesNotMatch(terms + privacy, /Radio Bixie/);
+    assert.equal(meta.license, "UNLICENSED");
+});
+
+test("Matator Bridge and legal source files are indexed in the documentation manifest", async () => {
+    const docsIndex = await read("docs/README.md");
+    const guide = await read("docs/MATADOR_BIXIE_BRIDGE.md");
+    const legal = await read("docs/PROJECTS_AND_LICENSING.md");
+    assert.ok(docsIndex.includes("MATADOR_BIXIE_BRIDGE.md"));
+    assert.ok(docsIndex.includes("PROJECTS_AND_LICENSING.md"));
+    assert.match(guide, /Bixie Relay \(\/bridge\)/);
+    assert.match(guide, /npm install \.\.\/bixie-bridge/);
+    assert.match(guide, /python -m pip install "\.\[matador\]"/);
+    assert.match(legal, /MIT/);
+    assert.match(legal, /All Rights Reserved/);
 });

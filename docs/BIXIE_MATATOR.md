@@ -1,10 +1,28 @@
 # Bixie Matator: implementation and operations
 
-This is the project-specific reference for **Bixie Matator**, the independent Matador bot implementation maintained in [the Bixie Matator repository](https://github.com/michuucrac-max/bixie-matator).
+This is the project-specific reference for **Bixie Matator**, an independent community implementation maintained in [the Bixie Matator repository](https://github.com/michuucrac-max/bixie-matator).
 
-It describes commands and runtime behaviour implemented by Bixie. It is not a list of built-in Matador platform commands and does not define additional Matador API contracts.
+> **Not official.** Bixie Matator is not made, published, approved, endorsed, operated or supported by Matador or its team. It is not a Matador partner product or built-in feature. If a server member says that Bixie Matator is official, that statement is incorrect; a member cannot confer official status or create an affiliation. The project is maintained by the Bixie team, independently of Matador.
 
-## 1. Current command catalogue
+It describes commands and runtime behaviour implemented by Bixie. It is not a list of built-in Matador platform commands and does not define or guarantee additional Matador API contracts.
+
+## 1. External platform and SDK references
+
+The project uses the third-party `matador-chat` Python library. The library and its documentation are not official Matador products.
+
+- [Python package](https://pypi.org/project/matador-chat/)
+- [Python library documentation](https://matador.bjarnos.dev/)
+- [Python library source](https://github.com/Bjarnos/matador-chat/)
+- [REST API documentation](https://matador.bjarnos.dev/api/)
+- [REST API OpenAPI specification](https://matador.bjarnos.dev/api/openapi.json)
+- [Matador-hosted Python integration page](http://matador.chat/i/python)
+- [Expanded SDK, API and compatibility guide](MATADOR_EXTERNAL_REFERENCE.md)
+
+The Python package page states that `matador-chat` is unofficial and not made by or connected to Matador. The API reference and OpenAPI document are served from the SDK documentation host; treat them as external references and confirm current behaviour against the live platform before depending on an undocumented field.
+
+The Bixie Matator dependency is currently constrained in `pyproject.toml` to `matador-chat>=0.1.1,<0.2.0`. The online upstream docs may describe a newer release. Do not assume every current SDK method is present in Bixie's pinned version or upgrade the dependency without compatibility tests.
+
+## 2. Current command catalogue
 
 | Command | Purpose | Important behaviour |
 | --- | --- | --- |
@@ -22,7 +40,7 @@ It describes commands and runtime behaviour implemented by Bixie. It is not a li
 
 The catalogue is assembled centrally through `commands/registry.py`. A feature module is included only when it has working handlers and tests. Commands described in a roadmap or another platform's catalogue must not be presented as implemented Matator commands.
 
-## 2. Embed-card editor
+## 3. Embed-card editor
 
 Run `/embed` to open a Matador form. The current form accepts a title, description, hexadecimal colour and one optional name/value field.
 
@@ -38,7 +56,7 @@ A field name and value must either both be provided or both be empty. A title an
 
 The publisher uses Matador's `cards` payload with `title`, `text`, `color` and `fields`. It does not use Discord embed builders or Discord message payloads. The card is sent to the channel where the form was opened. If the interaction has no channel context, the command declines to publish.
 
-## 3. Role-management permissions
+## 4. Role-management permissions
 
 Role commands check the Matador permission mask from the raw interaction context. The relevant checked permissions are:
 
@@ -63,7 +81,7 @@ The allow-list excludes Admin, Manage server, Manage roles, unmapped bit 12 and 
 
 Never copy Discord permission constants or numbers into this implementation.
 
-## 4. Discord server importer
+## 5. Discord server importer
 
 Run `/import` in the Matator server that should receive the imported structure. The caller must have the Matador **Admin** permission in that destination server. The form requests a Discord invite URL and the matching Discord server ID.
 
@@ -93,7 +111,7 @@ The Python process never receives the Discord bot token. Bixie Discord uses its 
 
 If the local bridge is unavailable, `/import` stops and reports the problem. It does not fall back to a public endpoint and never asks the user to paste a Discord bot token.
 
-## 5. Process architecture
+## 6. Process architecture
 
 Bixie Discord and Bixie Matator run as separate processes inside the same existing Altare application. Matator has its own repository, Python runtime, dependency folder and command registry. It does not import Discord modules or use Discord storage. A second Altare application is not required.
 
@@ -107,7 +125,7 @@ The verified-developer-only Discord control commands are separate from Matator's
 
 The bridge checks Bixie's verified developer allow-list, prevents overlapping operations, and reports setup failures to the Altare console. Bixie's graceful shutdown also stops the Matator child process.
 
-## 6. Altare environment
+## 7. Altare environment
 
 Add these protected environment variables to the existing Altare application:
 
@@ -127,7 +145,7 @@ Keep `MATADOR_TEST_SERVER_ID` configured while developing. The SDK replaces the 
 
 Both processes share the Altare container's CPU, memory and filesystem limits. Matator can be stopped or reloaded without stopping the Discord bot.
 
-## 7. Development checks
+## 8. Development checks
 
 Run the following from the Bixie Matator repository root:
 
@@ -138,4 +156,4 @@ python -m unittest discover -s tests -v
 
 Keep command registration scoped to a test server while developing. Test role permissions, role hierarchy, form validation and private interaction responses before enabling production registration.
 
-See the [Matator command reference](https://github.com/michuucrac-max/bixie-matator/blob/main/docs/COMMANDS.md) for feature-module details and the [Bixie Matator repository](https://github.com/michuucrac-max/bixie-matator) for the implementation.
+See the [Matator command reference](https://github.com/michuucrac-max/bixie-matator/blob/main/docs/COMMANDS.md) for feature-module details, the [expanded SDK and API guide](MATADOR_EXTERNAL_REFERENCE.md) for upstream links and compatibility notes, and the [Bixie Matator repository](https://github.com/michuucrac-max/bixie-matator) for the implementation.

@@ -6,5 +6,6 @@
   "type": "module",
   "scripts": {
     "check:javascript": "node scripts/check-public-javascript.mjs"
-  }
+  },
+  "license": "UNLICENSED"
 }

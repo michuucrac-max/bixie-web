@@ -19,7 +19,7 @@ test("the public website and its primary assets exist", async () => {
 });
 
 test("Matador docs and the separate Bixie Matator reference are published in English", async () => {
-    const [page, pageScript, guide, sdk, setup, bixie, reference, portalSetup, python, node, docsIndex] = await Promise.all([
+    const [page, pageScript, guide, sdk, setup, bixie, reference, examples, portalSetup, python, node, docsIndex] = await Promise.all([
         read("public/matador-docs.html"),
         read("public/matador-docs.js"),
         read("docs/MATADOR_DEVELOPERS.md"),
@@ -27,6 +27,7 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
         read("docs/MATADOR_SETUP.md"),
         read("docs/BIXIE_MATATOR.md"),
         read("docs/MATADOR_EXTERNAL_REFERENCE.md"),
+        read("docs/MATADOR_EXAMPLES.md"),
         read("docs/PORTAL_SETUP.md"),
         read("docs/examples/python-bot.py"),
         read("docs/examples/node-bot.mjs"),
@@ -39,6 +40,15 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     assert.ok(page.includes("not written, published, endorsed, operated or supported by Matador"));
     assert.ok(page.includes('data-doc="bixie"'));
     assert.ok(pageScript.includes('bixie: { title: "Bixie Matator"'));
+    assert.ok(page.includes('data-doc="examples"'));
+    assert.ok(pageScript.includes('examples: { title: "Command examples"'));
+    assert.match(examples, /Meaning in Spanish/);
+    assert.match(examples, /The Spanish translations below are explanations only/);
+    assert.match(examples, /\/role-create name:Community Helper/);
+    assert.match(examples, /confirm:true/);
+    assert.match(examples, /ten minutes/);
+    assert.match(examples, /running the same import again can create duplicates/i);
+    assert.match(examples, /b;reload matator/);
 
     for (const document of [guide, sdk, setup]) {
         assert.match(document, /not an official Matador publication/i);
@@ -83,10 +93,12 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     assert.doesNotMatch(python, /Tu voto fue:/i);
     assert.ok(docsIndex.includes("BIXIE_MATATOR.md"));
     assert.ok(docsIndex.includes("MATADOR_EXTERNAL_REFERENCE.md"));
+    assert.ok(docsIndex.includes("MATADOR_EXAMPLES.md"));
     assert.ok(docsIndex.includes("PORTAL_SETUP.md"));
     assert.doesNotMatch([guide, sdk, setup, python, node].join("\n"), /Bixie|michuucrac-max\/molly/i);
     assert.doesNotMatch([page, guide, sdk, setup].join("\n"), /Official Matador developer documentation|official Matador developer reference|official Matador setup guide/i);
     assert.ok(page.includes("data-doc=\"reference\""));
     assert.ok(pageScript.includes("reference: { title: \"External references\""));
     assert.ok(pageScript.includes("MATADOR_EXTERNAL_REFERENCE.md"));
+    assert.ok(pageScript.includes("MATADOR_EXAMPLES.md"));
 });

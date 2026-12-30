@@ -138,10 +138,10 @@ The web selector uses compact text rows instead of large cards or buttons. It in
 
 The portal is split between the frontend and the controllers that need Discord access:
 
-- **Independent frontend:** [`michuucrac-max/bixie-web`](https://github.com/michuucrac-max/bixie-web) contains `public/` (HTML, CSS, browser JavaScript, images and icons) and `docs/` (guides and published documentation).
+- **Independent frontend:** [`michuucrac-max/bixie-web`](/projects) contains `public/` (HTML, CSS, browser JavaScript, images and icons) and `docs/` (guides and published documentation).
 - **Discord-side controllers:** `controllers/webPortal.js` contains Express routes, OAuth2, sessions, permission checks and API actions that access Discord modules.
 - **Frontend loader:** `bixieWebRepositoryManager.js` clones or fast-forward updates the `main` branch of Bixie Web into `BIXIE_WEB_HOME` (default: `/tmp/bixie-web`). Express serves the checkout's `public/` directory.
-- **Independent Matator bot:** [`michuucrac-max/bixie-matator`](https://github.com/michuucrac-max/bixie-matator) owns its runtime, commands, dependencies and Matador-specific operation.
+- **Independent Matator bot:** [`michuucrac-max/bixie-matator`](/matador?doc=bixie) owns its runtime, commands, dependencies and Matador-specific operation.
 
 The existing Altare application hosts Bixie Discord and serves the website; a second application is not required. A website update must not modify Discord commands, events or storage. Public paths, the domain and OAuth callback remain unchanged.
 

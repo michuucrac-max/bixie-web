@@ -121,7 +121,7 @@ bot.run(os.environ["MATADOR_BOT_TOKEN"])
 
 Enable the Matador Message Content setting in the developer portal if the bot needs prefix commands that read message text. The intents object is a compatibility surface; it does not change portal-side Matador permissions.
 
-For slash commands, see the maintained [Python app-command example](/matador?doc=bridge#python-run-discordpy-shaped-bot-on-matador).
+For slash commands, see the maintained [Python app-command example](/matador?doc=bridge#python-run-a-discord-py-shaped-bot-on-matador).
 
 ## Inspect a bot before changing it
 

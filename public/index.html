@@ -158,7 +158,7 @@ to{opacity:1;transform:translateY(0)}}
         </div>
       </div>
       <aside class="home-hero-aside" aria-label="Bixie y plataformas compatibles">
-        <div class="home-hero-character"><img src="https://cdn.discordapp.com/attachments/1577415001180737605/1584693384692371546/Gatito_chibi_morado_con_campanita.png?ex=6b2af439&is=6b29a2b9&hm=1e58ab2e66a4e80faf6a79eedc15a6f593c5ce2271b0cef87de005e71c44cc94&" alt="Bixie, the purple cat mascot" width="144" height="144"><span>Bixie</span></div>
+        <div class="home-hero-character"><img id="bixie-hero-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Bixie profile picture" width="144" height="144"><span>Bixie</span></div>
         <p class="home-kicker">PLATFORMS</p>
         <div class="home-platform-row"><strong>Discord</strong><span>Bot y panel de administración</span></div>
         <a href="/matador">Documentación técnica de Matador</a>
@@ -274,13 +274,14 @@ to{opacity:1;transform:translateY(0)}}
       const latency=document.getElementById("latency-value"),guilds=document.getElementById("guild-count-value");
       if(latency)latency.textContent=status.latencyMs==null?"—":status.latencyMs+" ms";
       if(guilds)guilds.textContent=Number(status.guildCount||0).toLocaleString("es-CO");
-      const members=document.getElementById("member-count-value"),uptime=document.getElementById("uptime-value"),avatar=document.getElementById("bot-avatar");
+      const members=document.getElementById("member-count-value"),uptime=document.getElementById("uptime-value"),avatar=document.getElementById("bot-avatar"),heroAvatar=document.getElementById("bixie-hero-avatar");
       if(members)members.textContent=Number(status.memberCount||0).toLocaleString("es-CO");
       if(uptime){const mins=Math.floor(Number(status.uptimeSeconds||0)/60);uptime.textContent=mins>=1440?Math.floor(mins/1440)+" d":mins>=60?Math.floor(mins/60)+" h":mins+" min";}
-      if(avatar){
-        avatar.alt="Imagen de perfil de Bixie";
-        avatar.onerror=()=>{avatar.onerror=null;avatar.src="https://cdn.discordapp.com/embed/avatars/0.png";};
-        avatar.src="https://cdn.discordapp.com/attachments/1577415001180737605/1584693384692371546/Gatito_chibi_morado_con_campanita.png?ex=6b2af439&is=6b29a2b9&hm=1e58ab2e66a4e80faf6a79eedc15a6f593c5ce2271b0cef87de005e71c44cc94&";
+      const profileImage=status.avatarUrl||"https://cdn.discordapp.com/embed/avatars/0.png";
+      for(const image of [avatar,heroAvatar].filter(Boolean)){
+        image.alt=image===heroAvatar?"Bixie profile picture":"Bixie profile picture";
+        image.onerror=()=>{image.onerror=null;image.src="https://cdn.discordapp.com/embed/avatars/0.png";};
+        image.src=profileImage;
       }
     }catch{
       dot.classList.remove("online");title.textContent="Estado no disponible";detail.textContent="No se pudo conectar con el servicio.";

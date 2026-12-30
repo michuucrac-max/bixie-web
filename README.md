@@ -37,3 +37,14 @@ The official Matador developer documentation is presented at `/matador`. The Mat
 The existing Bixie Altare application downloads or fast-forward updates this repository at startup and serves `public/` through the existing public domain. No second Altare application is required.
 
 Use the repository's `main` branch. A web deployment must not modify Bixie Discord commands, Discord storage or the independent Matador process.
+
+
+## Projects, documentation and legal notices
+
+- The public project directory is available at [/projects](https://bixie.go.altare.global/projects).
+- The legal and licence summary is available at [/legal](https://bixie.go.altare.global/legal).
+- The site privacy and service terms are published at [/privacy](https://bixie.go.altare.global/privacy) and [/terms](https://bixie.go.altare.global/terms).
+- [PROJECTS_AND_LICENSING.md](docs/PROJECTS_AND_LICENSING.md) records the repository boundaries, licence choices, third-party notices and credits.
+- [MATADOR_BIXIE_BRIDGE.md](docs/MATADOR_BIXIE_BRIDGE.md) is rendered as the Bixie Bridge tab in the Matador documentation page.
+
+This repository is **All Rights Reserved** unless a file contains a separate licence. See [LICENSE](LICENSE). Its public visibility does not grant a general reuse licence.

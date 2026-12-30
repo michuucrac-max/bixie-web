@@ -1,6 +1,6 @@
 # Bixie Matator: implementation and operations
 
-This is the project-specific reference for **Bixie Matator**, an independent community implementation maintained in [the Bixie Matator repository](https://github.com/michuucrac-max/bixie-matator).
+This is the project-specific reference for **Bixie Matator**, an independent community implementation maintained in [the Bixie Matator repository](/matador?doc=bixie).
 
 > **Not official.** Bixie Matator is not made, published, approved, endorsed, operated or supported by Matador or its team. It is not a Matador partner product or built-in feature. If a server member says that Bixie Matator is official, that statement is incorrect; a member cannot confer official status or create an affiliation. The project is maintained by the Bixie team, independently of Matador.
 
@@ -12,7 +12,7 @@ The project uses the third-party `matador-chat` Python library. The library and 
 
 - [Python package](https://pypi.org/project/matador-chat/)
 - [Python library documentation](https://matador.bjarnos.dev/)
-- [Python library source](https://github.com/Bjarnos/matador-chat/)
+- [Python library source](/matador?doc=sdk)
 - [REST API documentation](https://matador.bjarnos.dev/api/)
 - [REST API OpenAPI specification](https://matador.bjarnos.dev/api/openapi.json)
 - [Matador-hosted Python integration page](http://matador.chat/i/python)
@@ -158,4 +158,4 @@ python -m unittest discover -s tests -v
 
 Keep command registration scoped to a test server while developing. Test role permissions, role hierarchy, form validation and private interaction responses before enabling production registration.
 
-See the [Matator command reference](https://github.com/michuucrac-max/bixie-matator/blob/main/docs/COMMANDS.md) for feature-module details, the [expanded SDK and API guide](MATADOR_EXTERNAL_REFERENCE.md) for upstream links and compatibility notes, and the [Bixie Matator repository](https://github.com/michuucrac-max/bixie-matator) for the implementation.
+See the [Matator command reference](/matador?doc=examples) for feature-module details, the [expanded SDK and API guide](MATADOR_EXTERNAL_REFERENCE.md) for upstream links and compatibility notes, and the [Bixie Matator repository](/matador?doc=bixie) for the implementation.

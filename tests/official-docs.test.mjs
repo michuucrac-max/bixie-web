@@ -19,12 +19,13 @@ test("the public website and its primary assets exist", async () => {
 });
 
 test("Matador documentation is officially published and keeps accurate SDK attribution", async () => {
-    const [page, pageScript, guide, sdk, setup, python, node] = await Promise.all([
+    const [page, pageScript, guide, sdk, setup, portalSetup, python, node] = await Promise.all([
         read("public/matador-docs.html"),
         read("public/matador-docs.js"),
         read("docs/MATADOR_DEVELOPERS.md"),
         read("docs/MATADOR_SDK_REFERENCE.md"),
         read("docs/MATADOR_SETUP.md"),
+        read("docs/PORTAL_SETUP.md"),
         read("docs/examples/python-bot.py"),
         read("docs/examples/node-bot.mjs")
     ]);
@@ -43,7 +44,7 @@ test("Matador documentation is officially published and keeps accurate SDK attri
         assert.doesNotMatch(document, /not an official Matador publication/i);
     }
 
-    assert.match(sdk, /community-maintained/);
+    assert.match(portalSetup, /michuucrac-max\/bixie-web/);\n    assert.match(portalSetup, /controllers\/webPortal\.js/);\n    assert.match(portalSetup, /BIXIE_WEB_HOME/);\n    assert.doesNotMatch(portalSetup, /After deploying[\\s\\S]{0,200}execute \\*\\*`\\/bixie-setup`/i);\n    assert.match(sdk, /community-maintained/);
     assert.match(sdk, /not presented as an official Matador package/);
     assert.match(python, /Your vote was:/);
     assert.doesNotMatch(python, /Tu voto fue:/i);

@@ -143,7 +143,7 @@ test("the public project directory and legal notices match repository licences",
     assert.match(legal, /MIT/i);
     assert.match(legal, /no constituye asesoramiento legal/i);
     assert.match(terms, /13\. Proyectos relacionados, licencias y marcas/);
-    assert.match(terms, /no está afiliado a Discord/i);
+    assert.match(terms, /tampoco está afiliado a Discord/i);
     assert.match(privacy, /10\. Proyectos relacionados y tratamiento independiente/);
     assert.ok(terms.includes("/legal"));
     assert.ok(privacy.includes("/legal"));

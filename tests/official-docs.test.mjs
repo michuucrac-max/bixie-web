@@ -50,6 +50,9 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     assert.ok(bixie.includes("b;ejecutar matator"));
     assert.ok(bixie.includes("b;reload matator"));
     assert.ok(bixie.includes("b;apagar matator"));
+    assert.ok(bixie.includes("`/import`"));
+    assert.ok(bixie.includes("127.0.0.1"));
+    assert.ok(bixie.includes("ten minutes"));
     assert.ok(bixie.includes("role-create"));
     assert.ok(bixie.includes("8244240"));
     assert.doesNotMatch(bixie, /[áéíóúñ¿¡]/i);

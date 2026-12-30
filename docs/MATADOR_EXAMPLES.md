@@ -227,4 +227,4 @@ Those three commands belong to the Discord control layer. They are not part of t
 
 If `/ping` replies, Bixie is awake. That does not mean the API is having a good day. If `/status` shows uptime, it is not a promise that every feature is healthy. And if `/role-delete` asks for confirmation, it is not being dramatic: it is trying to save you from a very avoidable afternoon.
 
-For the full upstream SDK/API links and the dependency compatibility note, see the [external reference guide](https://github.com/michuucrac-max/bixie-web/blob/main/docs/MATADOR_EXTERNAL_REFERENCE.md).
+For the full upstream SDK/API links and the dependency compatibility note, see the [external reference guide](/matador?doc=reference).

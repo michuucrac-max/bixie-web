@@ -99,6 +99,93 @@ Matador has its own permission bitfield. Do not copy Discord permission numbers 
 - Log HTTP status and error codes, but never log tokens or interaction secrets.
 - Respect rate limits and retry only when the API indicates that a retry is appropriate.
 
+
+## 9. Bixie Matator reference implementation
+
+This section describes **Bixie Matator**, the independent bot implementation in [the Bixie Matator repository](https://github.com/michuucrac-max/bixie-matator). It is a project-specific example, not a list of built-in Matador platform commands.
+
+### Implemented commands
+
+| Command | Purpose | Important behaviour |
+| --- | --- | --- |
+| `/ping` | Check that the bot responds. | Private reply. |
+| `/about` | Explain this Matator instance. | Identifies the Matator implementation as separate from Discord. |
+| `/help` | List the available commands. | The list is maintained with the registered catalogue. |
+| `/status` | Show runtime status. | Reports process uptime without exposing host details. |
+| `/embed` | Open the embed-card editor. | Uses a native Matador form and publishes a Matador card in the channel where the form was opened. |
+| `/role-create` | Create a role. | Starts with no permissions; optional permissions must pass the Matator safe allow-list. |
+| `/role-rename` | Rename a role. | Uses a native role selector. |
+| `/role-delete` | Delete a role. | Requires the explicit `confirm=true` option. |
+| `/role-assign` | Assign a role to a member. | Uses native member and role selectors. |
+| `/role-remove` | Remove a role from a member. | Uses native member and role selectors. |
+
+The command catalogue is assembled through `commands/registry.py`. Feature modules are registered centrally, and each registered command must have a working handler and tests. Do not treat commands mentioned in a roadmap or another platform's catalogue as implemented Matator commands.
+
+### Embed-card validation
+
+The Bixie `/embed` form accepts a title, description, hexadecimal colour, and one optional name/value field. Its current validation rules are:
+
+- Title: required, up to 256 characters.
+- Description: optional, up to 4,000 characters.
+- Colour: optional six-digit hexadecimal value; defaults to `#8b5cf6`.
+- Field name: up to 256 characters.
+- Field value: up to 1,000 characters.
+- A field name and value must either both be supplied or both be empty.
+- At least a description or one complete field is required in addition to the title.
+
+The publisher uses Matador's `cards` payload with `title`, `text`, `color` and `fields`. It does not use Discord embed builders or Discord message payloads.
+
+### Role permissions and safety
+
+Matator permission bits are not Discord permission bits. In the checked Matator mapping, the two permissions used to authorise Bixie's role-management commands are:
+
+| Permission | Bit index | Decimal mask |
+| --- | ---: | ---: |
+| Admin | 0 | 1 |
+| Manage roles | 2 | 4 |
+
+Role commands require Admin or Manage roles in the interaction context. The handler reads the server ID and caller permission mask from the raw interaction data. If either value is missing or cannot be parsed, the command fails closed and makes no change. The pinned community SDK does not formally guarantee these raw context field names, so verify the payload in the configured test server before production use.
+
+New roles receive no permissions by default. When an optional permission mask is supplied, every enabled bit must be in this conservative allow-list:
+
+| Bit indexes allowed for new roles | Decimal mask |
+| --- | ---: |
+| 4, 10, 11, 14, 15, 16, 18, 19, 20, 21, 22 | 8,244,240 |
+
+Admin, Manage server, Manage roles, unmapped bit 12 and every unlisted bit are rejected. Matador's API remains responsible for enforcing the bot's own permissions and role hierarchy.
+
+### Running Bixie Matator inside the existing Altare application
+
+Bixie Discord and Bixie Matator run as separate processes in the same existing Altare application. Matator has its own repository, Python runtime, dependency folder and command registry; it does not import Discord modules or use Discord storage. A second Altare application is not required.
+
+The verified-developer-only Discord control commands are separate from Matator's application commands:
+
+| Discord control command | Action |
+| --- | --- |
+| `b;ejecutar matator` | Clone or fast-forward update the Matator repository from `main`, prepare its isolated Python dependencies and start the process. |
+| `b;reload matator` | Stop Matator, update from `main`, refresh its dependencies and restart it. |
+| `b;apagar matator` | Stop only the Matator process; the Discord bot remains online. |
+
+The bridge also stops Matator during Bixie's graceful shutdown. These controls are available only to IDs in Bixie's verified developer allow-list.
+
+Use the following protected Altare environment variables:
+
+~~~env
+MATADOR_TOKEN=
+MATADOR_APP_ID=
+MATADOR_TEST_SERVER_ID=
+MATADOR_ALLOW_GLOBAL_COMMANDS=false
+MATADOR_LOG_LEVEL=INFO
+MATATOR_HOME=/tmp/bixie-matator
+MATATOR_PYTHON=python3
+~~~
+
+Python 3.11 or newer is required. `MATATOR_HOME` must be outside the Discord repository. The bridge installs Python packages into the Matator checkout's `.python-deps` directory rather than changing the container's system Python packages.
+
+Keep `MATADOR_TEST_SERVER_ID` configured while developing. The SDK replaces the application's complete command list when it starts; global registration must remain disabled until the full production catalogue has been reviewed and is ready to replace the live list. Both processes share the Altare container's CPU, memory and filesystem limits.
+
+For command-by-command implementation notes, see [Bixie Matator's command reference](https://github.com/michuucrac-max/bixie-matator/blob/main/docs/COMMANDS.md).
+
 ## Further reading
 
 - [Matador Python SDK reference](MATADOR_SDK_REFERENCE.md)

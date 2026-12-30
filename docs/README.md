@@ -10,3 +10,5 @@ This directory contains the source documents rendered by the Bixie website's Mat
 The documentation is officially published for Matador bot developers. This does not imply that the community-maintained `matador-chat` package is an official Matador SDK.
 
 Credits are retained in the source documents: Theo shared the original SDK reference; XD thats Me :3 contributed the app-checked permission table, Python command examples and STAFF / SAFE permission-policy masks.
+
+Historical documentation snapshots are kept under `archive/` and are not part of the current public site.

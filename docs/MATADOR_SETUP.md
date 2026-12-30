@@ -1,8 +1,19 @@
 # Getting started with Matador bots
 
-This is the official Matador setup guide for creating and testing bot applications. It documents the recommended first-run process and safe test-server registration. The examples use a community-maintained Python SDK; official publication of this guide does not make that SDK an official Matador package.
+This is an independent, community-maintained setup guide for creating and testing Matador bot applications. It is not an official Matador publication and is not endorsed or supported by Matador. The examples use the third-party `matador-chat` Python SDK, which explicitly describes itself as unofficial. A member's claim that Bixie or this guide is official does not establish an affiliation.
 
 **Documentation credits:** Theo shared the link to the first Matador SDK reference. **XD thats Me :3** contributed the app-checked permission table, Python command-creation examples and the `STAFF` / `SAFE` policy masks described in the SDK reference.
+
+## External references
+
+- [Python package on PyPI](https://pypi.org/project/matador-chat/)
+- [Python library documentation](https://matador.bjarnos.dev/)
+- [Library source](https://github.com/Bjarnos/matador-chat/)
+- [REST API documentation](https://matador.bjarnos.dev/api/)
+- [OpenAPI specification](https://matador.bjarnos.dev/api/openapi.json)
+- [Matador-hosted Python integration page](http://matador.chat/i/python)
+
+The package is maintained outside Bixie. Its current PyPI release and the documentation may be newer than the dependency version pinned by Bixie Matator. See [MATADOR_EXTERNAL_REFERENCE.md](MATADOR_EXTERNAL_REFERENCE.md) for the compatibility note.
 
 ## 1. Create a bot application
 

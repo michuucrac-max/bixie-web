@@ -1,10 +1,16 @@
 # Building bots for Matador
 
-This is the official Matador developer documentation for building bot integrations. It covers the Python SDK, HTTP API and Gateway, and distinguishes documented behaviour from details that still need live verification. Official publication applies to this documentation; the third-party SDK remains separately maintained.
+This is an independent, community-maintained reference for building Matador integrations. It is not written, published, endorsed, operated or supported by Matador or its team. The `matador-chat` Python SDK is a separate third-party project and explicitly describes itself as unofficial. A member's claim that Bixie or this documentation is official does not establish any affiliation.
 
 **Documentation credits:** Theo shared the link to the first Matador documentation page. **XD thats Me :3** contributed the app-checked permission table, Python command-creation examples and the `STAFF` / `SAFE` permission-policy masks.
 
-For installation and first-run steps, see [MATADOR_SETUP.md](MATADOR_SETUP.md). For SDK classes, methods and permission details, see [MATADOR_SDK_REFERENCE.md](MATADOR_SDK_REFERENCE.md).
+For installation and first-run steps, see [MATADOR_SETUP.md](MATADOR_SETUP.md). For SDK classes, methods and permission details, see [MATADOR_SDK_REFERENCE.md](MATADOR_SDK_REFERENCE.md). For the latest external package, REST API, OpenAPI and integration-page links, see [MATADOR_EXTERNAL_REFERENCE.md](MATADOR_EXTERNAL_REFERENCE.md).
+
+## Status and external references
+
+Use the [Python package on PyPI](https://pypi.org/project/matador-chat/), the [Python library documentation](https://matador.bjarnos.dev/), its [source repository](https://github.com/Bjarnos/matador-chat/), the [REST API documentation](https://matador.bjarnos.dev/api/) and the [OpenAPI specification](https://matador.bjarnos.dev/api/openapi.json) as external references. The Matador-hosted [Python integration page](http://matador.chat/i/python) is a platform page, not proof of a Bixie partnership or endorsement.
+
+These notes are maintained independently. The links and API contracts can change without a Bixie release; verify the live reference before relying on a route or payload.
 
 ## 1. Choose an interface
 
@@ -174,6 +180,10 @@ Do not log bot tokens, interaction tokens, Authorization headers or private mess
 
 - [Matador Python SDK reference](MATADOR_SDK_REFERENCE.md)
 - [Getting started](MATADOR_SETUP.md)
-- [Original SDK documentation](https://matador.bjarnos.dev/matador.html)
+- [External SDK and API reference](MATADOR_EXTERNAL_REFERENCE.md)
+- [Python library documentation](https://matador.bjarnos.dev/)
+- [REST API documentation](https://matador.bjarnos.dev/api/)
+- [OpenAPI specification](https://matador.bjarnos.dev/api/openapi.json)
+- [Matador-hosted Python integration page](http://matador.chat/i/python)
 - [Python package](https://pypi.org/project/matador-chat/)
-- [SDK source repository](https://github.com/Bjarnos/matador-chat)
+- [SDK source repository](https://github.com/Bjarnos/matador-chat/)

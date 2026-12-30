@@ -7,6 +7,7 @@
     setup: { title: "Getting started", type: "markdown", url: "/matador-docs/source/setup" },
     bixie: { title: "Bixie Matator", type: "markdown", url: "/matador-docs/source/bixie" },
     reference: { title: "External references", type: "markdown", url: "/matador-docs/source/reference" },
+    examples: { title: "Command examples", type: "markdown", url: "/matador-docs/source/examples" },
     node: { title: "JavaScript example", type: "code", language: "JavaScript · Node.js", url: "/matador-docs/source/node" },
     python: { title: "Python example", type: "code", language: "Python · Matador SDK", url: "/matador-docs/source/python" }
   };
@@ -29,7 +30,8 @@
       "MATADOR_DEVELOPERS.md": "guide",
       "MATADOR_SDK_REFERENCE.md": "sdk",
       "MATADOR_SETUP.md": "setup",
-      "MATADOR_EXTERNAL_REFERENCE.md": "reference"
+      "MATADOR_EXTERNAL_REFERENCE.md": "reference",
+      "MATADOR_EXAMPLES.md": "examples"
     };
     if (knownDocs[target]) return { href: "?doc=" + knownDocs[target], doc: knownDocs[target] };
     if (/^(https?:\/\/|mailto:)/i.test(target)) return { href: target, external: true };

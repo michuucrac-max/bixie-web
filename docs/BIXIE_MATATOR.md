@@ -18,6 +18,7 @@ It describes commands and runtime behaviour implemented by Bixie. It is not a li
 | `/role-delete` | Delete a role. | Requires the explicit `confirm=true` option. |
 | `/role-assign` | Assign a role to a member. | Uses native member and role selectors. |
 | `/role-remove` | Remove a role from a member. | Uses native member and role selectors. |
+| `/import` | Import supported roles, channels, categories and permissions from a Discord server. | Requires Matador Admin in the destination; a private preview must be explicitly confirmed. |
 
 The catalogue is assembled centrally through `commands/registry.py`. A feature module is included only when it has working handlers and tests. Commands described in a roadmap or another platform's catalogue must not be presented as implemented Matator commands.
 
@@ -62,7 +63,37 @@ The allow-list excludes Admin, Manage server, Manage roles, unmapped bit 12 and 
 
 Never copy Discord permission constants or numbers into this implementation.
 
-## 4. Process architecture
+## 4. Discord server importer
+
+Run `/import` in the Matator server that should receive the imported structure. The caller must have the Matador **Admin** permission in that destination server. The form requests a Discord invite URL and the matching Discord server ID.
+
+Before showing a preview, Bixie's Discord process verifies that the invite resolves to the supplied server ID, that Bixie is already a member of the source Discord server, and that Bixie has Discord **Administrator** permission there. The preview is private and reports the number of categories, channels, roles, role colours and channel-permission entries. Nothing is created until the caller selects **Import structure**. The preview expires after ten minutes, is tied to its original Matator destination, and its confirmation token is consumed before API operations begin to prevent duplicate imports.
+
+### Imported data
+
+- Non-managed Discord roles, excluding the source server's `@everyone` role.
+- Supported channel types: text, voice, category, announcement, stage, forum and media. Media channels are converted to Matator forum channels.
+- Supported role-level permission bits, translated by documented permission names into Matator's own bit positions.
+- Supported role-based channel overwrites and the source `@everyone` channel overwrite.
+- Discord decimal RGB role colours converted to Matator-style hexadecimal strings such as `#FF0000`.
+
+Unknown or unsupported Discord permission bits are omitted and counted; the importer does not guess equivalent Matator permissions. Source resources are created in source order, but exact Discord role and channel positions are not reproduced.
+
+### Excluded data and safeguards
+
+The importer does **not** copy members, member role assignments, messages, threads, message history or member-specific channel overwrites. It also does not reproduce unsupported platform-specific settings such as role icons, channel topics and slow mode.
+
+Existing Matator roles and channels are not deleted or replaced. Optional role-colour and category-parent fields are attempted, but the pinned Matator SDK does not formally document these fields; Matador's API may reject them. The importer reports omissions rather than pretending the optional setting was applied.
+
+The source `@everyone` channel privacy overwrite is processed first. If Matador rejects that default-role privacy rule, the newly created channel is deleted rather than knowingly left potentially visible. If deletion also fails, the import result reports the resource for manual review.
+
+### Discord–Matator security boundary
+
+The Python process never receives the Discord bot token. Bixie Discord uses its already-authenticated Node.js Discord client to validate the invite, membership, Administrator permission and source structure. It returns a bounded structure snapshot through a bridge bound only to `127.0.0.1`, protected by a random bearer token for the current Bixie process lifetime. This bridge is not a public website API.
+
+If the local bridge is unavailable, `/import` stops and reports the problem. It does not fall back to a public endpoint and never asks the user to paste a Discord bot token.
+
+## 5. Process architecture
 
 Bixie Discord and Bixie Matator run as separate processes inside the same existing Altare application. Matator has its own repository, Python runtime, dependency folder and command registry. It does not import Discord modules or use Discord storage. A second Altare application is not required.
 
@@ -76,7 +107,7 @@ The verified-developer-only Discord control commands are separate from Matator's
 
 The bridge checks Bixie's verified developer allow-list, prevents overlapping operations, and reports setup failures to the Altare console. Bixie's graceful shutdown also stops the Matator child process.
 
-## 5. Altare environment
+## 6. Altare environment
 
 Add these protected environment variables to the existing Altare application:
 
@@ -96,7 +127,7 @@ Keep `MATADOR_TEST_SERVER_ID` configured while developing. The SDK replaces the 
 
 Both processes share the Altare container's CPU, memory and filesystem limits. Matator can be stopped or reloaded without stopping the Discord bot.
 
-## 6. Development checks
+## 7. Development checks
 
 Run the following from the Bixie Matator repository root:
 

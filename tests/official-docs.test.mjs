@@ -48,6 +48,12 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     assert.ok(page.includes('data-doc="examples"'));
     assert.ok(pageScript.includes('examples: { title: "Command examples"'));
     assert.ok(page.includes('data-doc="bridge"'));
+    assert.ok(page.includes('matador-docs.js?v=0.64.0'));
+    assert.doesNotMatch(page + pageScript + bridgeGuide, /github\\.com/i);
+    assert.match(pageScript, /window\.addEventListener\("popstate"/);
+    assert.match(pageScript, /scrollToContent/);
+    assert.match(pageScript, /data-doc-anchor/);
+    assert.doesNotMatch(pageScript, /https:\/\/github\\.com/);
     assert.ok(pageScript.includes('bridge: { title: "Bixie Bridge"'));
     assert.match(examples, /Meaning in Spanish/);
     assert.match(examples, /The Spanish translations below are explanations only/);

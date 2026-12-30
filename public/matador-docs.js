@@ -35,16 +35,62 @@
       "MATADOR_EXAMPLES.md": "examples",
       "MATADOR_BIXIE_BRIDGE.md": "bridge"
     };
-    if (knownDocs[target]) return { href: "/matador?doc=" + encodeURIComponent(knownDocs[target]), doc: knownDocs[target] };
-    if (/^(https?:\/\/|mailto:)/i.test(target)) return { href: target, external: true };
-    if (target.startsWith("#")) return { href: target };
-    if (/^[a-z0-9_./-]+$/i.test(target)) {
+    if (knownDocs[target]) {
+      const doc = knownDocs[target];
+      return { href: "/matador?doc=" + encodeURIComponent(doc), doc };
+    }
+
+    if (target.startsWith("/matador")) {
+      const url = new URL(target, window.location.origin);
+      const doc = url.searchParams.get("doc");
+      return documents[doc]
+        ? { href: url.pathname + url.search + url.hash, doc, anchor: url.hash.slice(1) }
+        : { href: "/matador?doc=guide", doc: "guide" };
+    }
+
+    if (/^https?:\/\/github\.com\//i.test(target)) {
+      const url = new URL(target);
+      const path = url.pathname.toLowerCase();
+      let doc = "reference";
+      let anchor = "";
+
+      if (path.includes("/bixie-bridge")) {
+        doc = "bridge";
+        if (/integration/i.test(path)) anchor = "requirements-and-installation";
+        else if (/migration/i.test(path)) anchor = "inspect-a-bot-before-changing-it";
+        else if (/compatibility|framework/i.test(path)) anchor = "current-capabilities-and-limits";
+        else if (/operations/i.test(path)) anchor = "security-and-operations";
+        else if (/license|credits/i.test(path)) anchor = "attribution-and-licence";
+        else if (/discordpy-app-commands/i.test(path)) anchor = "python-run-discordpy-shaped-bot-on-matador";
+        else anchor = "current-capabilities-and-limits";
+      } else if (path.includes("/bixie-matator")) {
+        doc = "bixie";
+      } else if (path.includes("/bixie-web")) {
+        doc = "reference";
+      } else if (path.includes("/matador-chat")) {
+        doc = "sdk";
+      }
+
+      const hash = anchor ? "#" + anchor : "";
       return {
-        href: "https://github.com/Bjarnos/matador-chat/blob/main/" + target,
-        external: true
+        href: "/matador?doc=" + encodeURIComponent(doc) + hash,
+        doc,
+        anchor
       };
     }
-    return { href: "#" };
+
+    if (target.startsWith("#")) return { href: target, anchor: target.slice(1) };
+    if (/^(https?:\/\/|mailto:)/i.test(target)) return { href: target, external: true };
+
+    const file = target.split(/[?#]/, 1)[0].split("/").pop();
+    if (knownDocs[file]) {
+      const doc = knownDocs[file];
+      return { href: "/matador?doc=" + encodeURIComponent(doc), doc };
+    }
+    if (/python.*\.py$/i.test(file)) return { href: "/matador?doc=python", doc: "python" };
+    if (/node.*\.(mjs|js)$/i.test(file)) return { href: "/matador?doc=node", doc: "node" };
+    if (/^[a-z0-9_./-]+$/i.test(target)) return { href: "/matador?doc=reference", doc: "reference" };
+    return { href: "/matador?doc=guide", doc: "guide" };
   }
 
   function inlineMarkdown(source) {
@@ -62,8 +108,9 @@
       const target = rawTarget.replaceAll("&amp;", "&");
       const link = resolveLink(target);
       const docAttr = link.doc ? ' data-doc-target="' + link.doc + '"' : "";
+      const anchorAttr = link.anchor ? ' data-doc-anchor="' + escapeHtml(link.anchor) + '"' : "";
       const external = link.external ? ' target="_blank" rel="noopener noreferrer"' : "";
-      return hold('<a href="' + escapeHtml(link.href) + '"' + docAttr + external + ">" + label + "</a>");
+      return hold('<a href="' + escapeHtml(link.href) + '"' + docAttr + anchorAttr + external + ">" + label + "</a>");
     });
     value = value.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     value = value.replace(/~~([^~]+)~~/g, "<del>$1</del>");
@@ -275,10 +322,11 @@
     search.value = "";
   }
 
-  function syncDocumentUrl(id, mode = "push") {
+  function syncDocumentUrl(id, mode = "push", anchor = "") {
     const url = new URL("/matador", window.location.origin);
     url.searchParams.set("doc", id);
-    const nextUrl = url.pathname + url.search;
+    if (anchor) url.hash = anchor;
+    const nextUrl = url.pathname + url.search + url.hash;
     if (mode === "push") history.pushState({ matadorDoc: id }, "", nextUrl);
     else if (mode === "replace") history.replaceState({ matadorDoc: id }, "", nextUrl);
   }
@@ -288,7 +336,7 @@
   async function loadDocument(id, options = {}) {
     if (!documents[id]) id = "guide";
     const historyMode = options.historyMode || "push";
-    if (historyMode !== "none") syncDocumentUrl(id, historyMode);
+    if (historyMode !== "none") syncDocumentUrl(id, historyMode, options.anchor || "");
     setActiveTab(id);
     const item = documents[id];
     const loadSequence = ++activeLoadSequence;
@@ -319,18 +367,34 @@
       }
       buildToc();
       applySearch();
+      if (options.anchor) {
+        const anchorId = decodeURIComponent(String(options.anchor).replace(/^#/, ""));
+        const heading = document.getElementById(anchorId);
+        if (heading) heading.scrollIntoView({
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "start"
+        });
+      } else if (options.scrollToContent) {
+        contentRoot.scrollIntoView({
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "start"
+        });
+      }
     } catch (error) {
       if (loadSequence !== activeLoadSequence) return;
       contentRoot.innerHTML = '<div class="doc-empty"><strong>Could not load the documentation.</strong><p>' +
-        escapeHtml(error.message) + '</p><button type="button" data-retry-doc="' + escapeHtml(id) + '">Retry this section</button> <a href="https://github.com/Bjarnos/matador-chat" target="_blank" rel="noopener noreferrer">Open the repository</a></div>';
+        escapeHtml(error.message) + '</p><button type="button" data-retry-doc="' + escapeHtml(id) + '">Retry this section</button></div>';
       toc.replaceChildren();
     }
   }
 
-  tabs.forEach(tab => tab.addEventListener("click", () => loadDocument(tab.dataset.doc, { historyMode: "push" })));
+  tabs.forEach(tab => tab.addEventListener("click", event => {
+    if (tab.matches("a[href]")) event.preventDefault();
+    loadDocument(tab.dataset.doc, { historyMode: "push", scrollToContent: true });
+  }));
   window.addEventListener("popstate", () => {
     const requested = new URLSearchParams(window.location.search).get("doc") || "guide";
-    loadDocument(requested, { historyMode: "none" });
+    loadDocument(requested, { historyMode: "none", anchor: window.location.hash.slice(1) });
   });
   search.addEventListener("input", applySearch);
 
@@ -358,7 +422,11 @@
     const docLink = event.target.closest("[data-doc-target]");
     if (!docLink) return;
     event.preventDefault();
-    loadDocument(docLink.dataset.docTarget, { historyMode: "push" });
+    loadDocument(docLink.dataset.docTarget, {
+      historyMode: "push",
+      anchor: docLink.dataset.docAnchor || new URL(docLink.href).hash.slice(1),
+      scrollToContent: !docLink.dataset.docAnchor
+    });
   });
 
   toc.addEventListener("click", event => {
@@ -372,6 +440,6 @@
   });
 
   const requested = new URLSearchParams(window.location.search).get("doc") || "guide";
-  syncDocumentUrl(documents[requested] ? requested : "guide", "replace");
-  loadDocument(requested, { historyMode: "none" });
+  syncDocumentUrl(documents[requested] ? requested : "guide", "replace", window.location.hash.slice(1));
+  loadDocument(requested, { historyMode: "none", anchor: window.location.hash.slice(1) });
 })();

@@ -49,11 +49,12 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     assert.ok(pageScript.includes('examples: { title: "Command examples"'));
     assert.ok(page.includes('data-doc="bridge"'));
     assert.ok(page.includes('matador-docs.js?v=0.64.0'));
-    assert.doesNotMatch(page + pageScript + bridgeGuide, /github\\.com/i);
+    assert.ok(!page.includes("github.com") && !bridgeGuide.includes("github.com"), "Visible Matador documentation must not link to GitHub.");
+    assert.ok(!pageScript.includes('href: "https://github.com/'), "The navigation script must not emit GitHub destinations.");
     assert.match(pageScript, /window\.addEventListener\("popstate"/);
     assert.match(pageScript, /scrollToContent/);
     assert.match(pageScript, /data-doc-anchor/);
-    assert.doesNotMatch(pageScript, /https:\/\/github\\.com/);
+    
     assert.ok(pageScript.includes('bridge: { title: "Bixie Bridge"'));
     assert.match(examples, /Meaning in Spanish/);
     assert.match(examples, /The Spanish translations below are explanations only/);
@@ -143,7 +144,7 @@ test("the public project directory and legal notices match repository licences",
         assert.ok(legal.includes(projectName), "Missing legal project entry: " + projectName);
         assert.ok(docsIndex.includes(projectName), "Missing project licence record: " + projectName);
     }
-    assert.doesNotMatch(projects + legal + docsIndex, /github\\.com/i);
+    assert.ok(!projects.includes("github.com") && !legal.includes("github.com") && !docsIndex.includes("github.com"));
     assert.match(projects, /No están afiliados ni respaldados por Discord o Matador/);
     assert.match(legal, /todos los derechos reservados/i);
     assert.match(legal, /MIT/i);

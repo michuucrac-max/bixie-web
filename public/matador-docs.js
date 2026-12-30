@@ -5,6 +5,7 @@
     guide: { title: "Development guide", type: "markdown", url: "/matador-docs/source/guide" },
     sdk: { title: "Python SDK", type: "markdown", url: "/matador-docs/source/sdk" },
     setup: { title: "Getting started", type: "markdown", url: "/matador-docs/source/setup" },
+    bixie: { title: "Bixie Matator", type: "markdown", url: "/matador-docs/source/bixie" },
     node: { title: "JavaScript example", type: "code", language: "JavaScript · Node.js", url: "/matador-docs/source/node" },
     python: { title: "Python example", type: "code", language: "Python · Matador SDK", url: "/matador-docs/source/python" }
   };

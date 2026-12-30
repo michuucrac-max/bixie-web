@@ -30,7 +30,7 @@ Verified Bixie developers can manage the public website from Discord:
 
 These commands do not start a second server or a second Altare application. Bixie Web shares the existing Express listener with Bixie's OAuth and dashboard API, so the stop control disables public page and asset requests while leaving the shared health and API routes available. The website's backend controllers remain in the Discord repository.
 
-The official Matador developer documentation is presented at `/matador`. The Matador Python SDK used by the Bixie Matador bot remains a separately maintained dependency; official publication of this documentation does not make that SDK an official Matador package.
+The independent, unofficial community-maintained Matador developer reference is presented at `/matador`. It is not published, endorsed, operated or supported by Matador. The Matador Python SDK used by the Bixie Matator bot is a separately maintained third-party dependency and is not an official Matador package.
 
 ## Deployment
 

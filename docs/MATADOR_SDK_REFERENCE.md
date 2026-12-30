@@ -522,11 +522,11 @@ Syntax checks do not prove that a token works, that a bot has permission or that
 - **Theo** — shared the link to the first Matador SDK documentation page, which provided the starting reference for this guide.
 - **XD thats Me :3** — supplied the app-checked Matador permission table, the Python command-creation examples, and the `STAFF` / `SAFE` policy masks reproduced and explained in this guide.
 
-The contributors are credited only for the material they supplied. This guide is part of the official Matador developer documentation. It summarises the documented SDK surface and community-checked notes; it does not replace the original SDK reference or claim that the community-maintained Python package is an official Matador SDK.
+The contributors are credited only for the material they supplied. This guide is an independent community reference, not an official Matador publication. It summarises the documented SDK surface and community-checked notes; it does not replace the upstream library documentation or claim that the community-maintained Python package is an official Matador SDK.
 
 ## Further reading
 
-- [Matador Python SDK reference](https://matador.bjarnos.dev/matador.html)
+- [Matador Python library documentation](https://matador.bjarnos.dev/)
 - [Developer guide](MATADOR_DEVELOPERS.md)
 - [Getting started](MATADOR_SETUP.md)
 - [Python example](examples/matador/python-bot.py)

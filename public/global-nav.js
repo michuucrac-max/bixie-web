@@ -100,6 +100,67 @@
       @media(max-width:760px){body:not(.babel-page):not(.builder-page) .molly-global-nav{width:calc(100% - 28px);gap:8px}}
     `;
     style.textContent += "\nbody:not(.babel-page):not(.builder-page)>header.molly-site-header{position:sticky!important;top:0!important;background:#111214!important;border-bottom:1px solid #30333a!important}\nbody:not(.babel-page):not(.builder-page) .molly-global-nav{width:min(1100px,calc(100% - 40px));min-height:64px;display:flex;align-items:center;gap:24px;padding:8px 0}\nbody:not(.babel-page):not(.builder-page) .molly-global-brand{color:#e8e9ec!important;font-size:.98rem!important;font-weight:700!important;letter-spacing:-.03em}\nbody:not(.babel-page):not(.builder-page) .molly-global-links{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:clamp(8px,1.25vw,18px);margin-left:auto!important}\nbody:not(.babel-page):not(.builder-page) .molly-global-links>a{min-height:36px;padding:0 2px;color:#aeb0b7!important;font-size:.76rem!important;font-weight:560!important;text-decoration:none!important}\nbody:not(.babel-page):not(.builder-page) .molly-global-links>a:hover{color:#fff!important;text-decoration:underline!important}\nbody:not(.babel-page):not(.builder-page) .molly-profile-trigger{min-height:36px;color:#dfe0e4!important}\nbody:not(.babel-page):not(.builder-page) .molly-profile-menu{width:min(250px,calc(100vw - 24px));padding:9px 12px;background:#191b1f!important;border:1px solid #34363d!important;border-radius:5px!important;box-shadow:none!important}\nbody:not(.babel-page):not(.builder-page) .molly-profile-menu a,body:not(.babel-page):not(.builder-page) .molly-profile-menu button{color:#dedfe3!important;font-size:.8rem!important}\nbody:not(.babel-page):not(.builder-page) .molly-profile-menu .menu-caption{padding:7px 2px 5px;color:#8e919a!important;letter-spacing:.08em}\n@media(max-width:760px){body:not(.babel-page):not(.builder-page) .molly-global-nav{width:calc(100% - 28px);gap:10px;flex-wrap:wrap}body:not(.babel-page):not(.builder-page) .molly-global-links{order:3;flex:1 0 100%;justify-content:flex-start;gap:14px;padding-bottom:5px}body:not(.babel-page):not(.builder-page) .molly-profile{margin-left:auto}}";
+
+    style.textContent += `
+      /* Shared Bixie theme: solid violet surfaces, quiet dividers and no decorative cards. */
+      body:not(.babel-page):not(.builder-page) {
+        background: #160f22 !important;
+        background-image: none !important;
+        color: #f5efff !important;
+      }
+      body:not(.babel-page):not(.builder-page)::before,
+      body:not(.babel-page):not(.builder-page)::after {
+        display: none !important; content: none !important; background-image: none !important;
+      }
+      body:not(.babel-page):not(.builder-page)>header.molly-site-header {
+        background: #160f22 !important; border-bottom: 1px solid #3b2b4d !important;
+        box-shadow: none !important; backdrop-filter: none !important;
+      }
+      body:not(.babel-page):not(.builder-page) .molly-global-brand { color: #d5baff !important; }
+      body:not(.babel-page):not(.builder-page) .molly-global-links>a,
+      body:not(.babel-page):not(.builder-page) .molly-nav-trigger,
+      body:not(.babel-page):not(.builder-page) .molly-profile-trigger { color: #d7c9e8 !important; }
+      body:not(.babel-page):not(.builder-page) .molly-global-links>a:hover,
+      body:not(.babel-page):not(.builder-page) .molly-nav-trigger:hover { color: #fff !important; }
+      body:not(.babel-page):not(.builder-page) .molly-profile-menu,
+      body:not(.babel-page):not(.builder-page) .molly-nav-menu,
+      body:not(.babel-page):not(.builder-page) .molly-profile>.account .profile-menu {
+        background: #1d1429 !important; border: 1px solid #4a3562 !important;
+        border-radius: 4px !important; box-shadow: none !important;
+      }
+      body:not(.babel-page):not(.builder-page) :where(
+        .card,.panel,.panel-card,.feature-card,.server-card,.bot-card,.profile-card,
+        .content-card,.dashboard-card,.settings-card,.stat-card,.support-card,
+        .command-card,.category-card,.info-card,.guild-card,.surface,.widget-card,
+        .gate-card,.tile,.feature,.notice,.callout,.warning,.success,.hint,
+        .connections-card,.settings-group,.profile-editor,.post,.form-section,
+        .faq-item,.section-card,.overview-card,.directory-card
+      ) {
+        background: transparent !important; box-shadow: none !important;
+        backdrop-filter: none !important; border-color: #3b2b4d !important;
+      }
+      body:not(.babel-page):not(.builder-page) :where(button,a.button,.button,.btn,[role="button"]) {
+        background: transparent !important; color: #e7d8ff !important;
+        border: 1px solid #75589a !important; border-radius: 3px !important;
+        box-shadow: none !important; filter: none !important;
+        transition: color .15s,border-color .15s,background-color .15s !important;
+      }
+      body:not(.babel-page):not(.builder-page) :where(button,a.button,.button,.btn,[role="button"]):hover {
+        background: #2b1d3b !important; border-color: #b996eb !important; color: #fff !important;
+        transform: none !important;
+      }
+      body:not(.babel-page):not(.builder-page) :where(input,select,textarea) {
+        background: #1d1429 !important; border: 1px solid #4a3562 !important;
+        color: #f5efff !important; box-shadow: none !important;
+      }
+      body:not(.babel-page):not(.builder-page) a { color: #cbb0ff; }
+      body:not(.babel-page):not(.builder-page) a:hover { color: #eee1ff; }
+      body:not(.babel-page):not(.builder-page) :where(h1,h2,h3,h4) { color: #f5efff; }
+      body:not(.babel-page):not(.builder-page) :where(p,small,.muted,.subtitle,.description) { color: #c1b4d2; }
+      @media(prefers-reduced-motion:reduce) {
+        body:not(.babel-page):not(.builder-page) * { animation: none !important; transition: none !important; }
+      }
+    `;
     document.head.append(style);
   }
 

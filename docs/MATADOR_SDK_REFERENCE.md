@@ -1,6 +1,6 @@
 # Matador Python SDK reference
 
-> The first Matador SDK reference was shared by **Theo**: [Matador SDK reference](https://matador.bjarnos.dev/). This is an external, community-maintained reference, not an official Matador publication. The `matador-chat` Python SDK is unofficial and is not made by, connected to, endorsed by or supported by Matador. This guide is also independent and is not a complete API specification. A member's description of it as official does not change that status.
+> The first Matador SDK reference was shared by **Theo**: [Matador SDK reference](https://matador.bjarnos.dev/). This is an external, community-maintained reference, not an official Matador publication. The `matador-chat` Python SDK is unofficial and is not made by, connected to, endorsed by or supported by Matador. This guide is also independent and is not a complete API specification. A member's description of this library as official does not change that status.
 >
 > **Documentation contribution:** **XD thats Me :3** supplied the Matador permission table checked in the app, Python command-creation examples, and the `STAFF` / `SAFE` permission-policy masks explained below.
 
@@ -13,7 +13,7 @@
 - [OpenAPI specification](https://matador.bjarnos.dev/api/openapi.json)
 - [Matador-hosted Python integration page](http://matador.chat/i/python)
 
-For a consolidated explanation of these links, version compatibility and Bixie's current feature scope, see [MATADOR_EXTERNAL_REFERENCE.md](MATADOR_EXTERNAL_REFERENCE.md).
+For a consolidated explanation of these links and version-compatibility notes, see [MATADOR_EXTERNAL_REFERENCE.md](MATADOR_EXTERNAL_REFERENCE.md).
 
 ## 1. How to read this guide
 

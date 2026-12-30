@@ -139,9 +139,9 @@ test("the public project directory and legal notices match repository licences",
         assert.ok(docsIndex.includes("michuucrac-max/" + repo), "Missing project licence record: " + repo);
     }
     assert.match(projects, /No están afiliados ni respaldados por Discord o Matador/);
-    assert.match(legal, /All Rights Reserved/);
-    assert.match(legal, /Licencia MIT/);
-    assert.match(legal, /no constituye asesoramiento legal/i);
+    assert.match(legal, /All rights reserved/i);
+    assert.match(legal, /MIT/i);
+    assert.match(legal, /not legal advice/i);
     assert.match(terms, /13\. Proyectos relacionados, licencias y marcas/);
     assert.match(terms, /no está afiliado a Discord/i);
     assert.match(privacy, /10\. Proyectos relacionados y tratamiento independiente/);

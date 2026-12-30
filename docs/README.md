@@ -14,6 +14,7 @@ The documents below are rendered by the public documentation page at `/matador`.
 - `MATADOR_SDK_REFERENCE.md`: reference for the community-maintained Python SDK, including documented methods, checked notes and permission contributions.
 - `MATADOR_SETUP.md`: Matador application setup and safe test-server workflow.
 - `BIXIE_MATATOR.md`: separate reference for Bixie's Matator implementation, its current commands, role safeguards and Altare process controls. It contains an explicit non-affiliation notice.
+- `MATADOR_EXAMPLES.md`: practical Bixie Matator command examples, form walkthroughs, Spanish command meanings and troubleshooting.
 - `MATADOR_EXTERNAL_REFERENCE.md`: external Python package, SDK docs, source, REST API, OpenAPI and platform integration links, plus version-compatibility and security notes.
 - `examples/`: Node.js HTTP/Gateway and Python SDK examples.
 

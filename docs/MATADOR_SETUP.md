@@ -1,0 +1,107 @@
+# Getting started with Matador bots
+
+This is the official setup guide for creating and testing Matador bot applications. It documents the recommended first-run process and safe test-server registration. The examples use a community-maintained Python SDK; official publication of this guide does not make that SDK an official Matador package.
+
+**Documentation credits:** Theo shared the link to the first Matador SDK reference. **XD thats Me :3** contributed the app-checked permission table, Python command-creation examples and the `STAFF` / `SAFE` policy masks described in the SDK reference.
+
+## 1. Create a bot application
+
+Create an application in the Matador developer portal, open its bot settings and generate a bot token. Keep the token private: anyone who obtains it can control the application.
+
+Do not use a normal user account as a substitute for a bot application. The SDK documentation warns that automating a user account may violate Matador's terms.
+
+## 2. Install the Python SDK
+
+The documented SDK is distributed as `matador-chat`. Python 3.11 or later is required.
+
+~~~bash
+python -m pip install "matador-chat[examples]"
+~~~
+
+The `examples` extra installs dependencies used by the sample scripts.
+
+## 3. Configure local credentials
+
+Create a local `.env` file and keep it out of version control:
+
+~~~env
+MATADOR_TOKEN=your_bot_token
+MATADOR_APP_ID=your_application_id
+MATADOR_TEST_SERVER_ID=your_test_server_id
+~~~
+
+The application ID and test-server ID are optional constructor settings in the Python SDK. Keep production and test credentials separate.
+
+## 4. Start with a small command
+
+~~~python
+from matador import Bot
+
+bot = Bot.from_env()
+
+@bot.command("ping", "Check whether the bot responds")
+async def ping(ctx):
+    await ctx.reply("Pong.")
+
+bot.run()
+~~~
+
+The SDK's `Bot.from_env()` reads `BOT_TOKEN` by default. To use the variable name shown above, pass the token explicitly:
+
+~~~python
+import os
+from matador import Bot
+
+bot = Bot(os.environ["MATADOR_TOKEN"])
+~~~
+
+## 5. Use a test server first
+
+The SDK accepts a `test_server` argument:
+
+~~~python
+bot = Bot(
+    os.environ["MATADOR_TOKEN"],
+    app=os.getenv("MATADOR_APP_ID"),
+    test_server=os.getenv("MATADOR_TEST_SERVER_ID")
+)
+~~~
+
+**Important:** starting a bot that has commands replaces the application's complete command list. A test application or a dedicated test server is safer than publishing an incomplete command set to a production application.
+
+Matador supports up to 100 application commands. Build and review the complete list before registering it.
+
+## 6. Understand interaction timing
+
+The initial interaction response must be sent within the documented response window. For work that may take longer, acknowledge it with `wait()` and then edit the response with `edit()`.
+
+Use the native helpers for each component type:
+
+- `@bot.button(id)` for buttons.
+- `@bot.menu(id)` for select menus.
+- `@bot.form(id)` for forms.
+- `@bot.suggest(command)` for autocomplete suggestions.
+
+Validate every submitted value on the server. A visible selector is not an authorisation boundary.
+
+## 7. Keep servers and permissions isolated
+
+Use the server ID supplied by each event or interaction. Store configuration per server, resolve roles and channels inside that server, and check the caller's permissions in the same context. Never infer permission from missing data.
+
+Matador has its own permission bitfield. Do not copy Discord permission numbers into Matador. See the [SDK reference](MATADOR_SDK_REFERENCE.md) for the app-checked mapping and the contributed `STAFF` / `SAFE` example policies.
+
+## 8. Deployment checklist
+
+- Keep tokens in a secret manager or protected environment variables.
+- Register the complete command list, not a partial feature group.
+- Test buttons, menus, forms and private responses on a test application.
+- Test permissions and role hierarchy in a server where changes can be reverted.
+- Log HTTP status and error codes, but never log tokens or interaction secrets.
+- Respect rate limits and retry only when the API indicates that a retry is appropriate.
+
+## Further reading
+
+- [Matador Python SDK reference](MATADOR_SDK_REFERENCE.md)
+- [Developer guide](MATADOR_DEVELOPERS.md)
+- [Python package on PyPI](https://pypi.org/project/matador-chat/)
+- [Original SDK reference](https://matador.bjarnos.dev/matador.html)

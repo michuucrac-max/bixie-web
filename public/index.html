@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Bixie reúne herramientas de moderación, verificación y administración para comunidades de Discord.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="google-site-verification" content="qhZ1sceTYTT7eCMcHpt78y-f0lME4zKAPbGrt5ZlHZU">
+  <meta name="google-site-verification" content="l0v-BoUsaD6BYRasE3K1iB_E1RC1TGM4_TS2P-jAuZ0">
+  <link rel="canonical" href="https://bixie.go.altare.global/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bixie">
+  <meta property="og:title" content="Bixie — Administración de servidores de Discord">
+  <meta property="og:description" content="Herramientas de moderación, seguridad y administración para servidores de Discord.">
+  <meta property="og:url" content="https://bixie.go.altare.global/">
+  <meta property="og:image" content="https://cdn.discordapp.com/attachments/1577415001180737605/1584693384692371546/Gatito_chibi_morado_con_campanita.png?ex=6b2af439&is=6b29a2b9&hm=1e58ab2e66a4e80faf6a79eedc15a6f593c5ce2271b0cef87de005e71c44cc94&">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bixie — Administración de servidores de Discord">
+  <meta name="twitter:description" content="Herramientas de moderación, seguridad y administración para servidores de Discord.">
+  <meta name="twitter:image" content="https://cdn.discordapp.com/attachments/1577415001180737605/1584693384692371546/Gatito_chibi_morado_con_campanita.png?ex=6b2af439&is=6b29a2b9&hm=1e58ab2e66a4e80faf6a79eedc15a6f593c5ce2271b0cef87de005e71c44cc94&">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Bixie",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Discord",
+    "description": "Bixie ofrece herramientas de moderación, seguridad y administración para comunidades de Discord.",
+    "url": "https://bixie.go.altare.global/",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <title>Bixie | Administración de servidores de Discord</title>
+  <link rel="preconnect" href="https://cdn.discordapp.com">
+  
+<style id="molly-cookie-style">
+#molly-cookie-backdrop{position:fixed;inset:0;z-index:9998;background:#08040bb8;display:grid;place-items:center;padding:18px;backdrop-filter:none}
+#molly-cookie-backdrop[hidden]{display:none!important}
+#molly-cookie-card{width:min(560px,100%);padding:clamp(20px,4vw,28px);border:1px solid var(--line,#ffffff30);border-radius:var(--molly-radius,18px);background:var(--panel,#21152f);color:var(--text,#fff5ff);box-shadow:none;font:inherit;animation:none}
+#molly-cookie-card h2{font-size:1.15rem;margin:0 0 8px}
+#molly-cookie-card p{margin:0;color:var(--muted,#d3c3dd);font-size:.92rem;line-height:1.7}
+#molly-cookie-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:16px}
+#molly-cookie-actions button{border:1px solid var(--line,#ffffff30);border-radius:11px;padding:10px 14px;background:var(--panel2,#ffffff12);color:var(--text,#fff5ff);font:inherit;font-weight:750;cursor:pointer}
+#molly-cookie-actions button.primary{background:#b9a7e8;border:0;color:#fff}
+to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#molly-cookie-card{animation:none}}
+</style><style id="molly-global-nav-style">
+.molly-global-nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1120px;margin:auto;padding:0 16px}
+.molly-global-brand{font-weight:950;color:#ff9ed2;white-space:nowrap;font-size:1.12rem}
+.molly-global-links{display:flex;align-items:center;gap:8px}
+.molly-global-links>a{display:grid;place-items:center;min-width:42px;height:42px;padding:0 12px;border:1px solid #ffffff20;border-radius:13px;background:#ffffff0b;color:inherit;font-weight:750;font-size:.88rem}
+.molly-global-links>a:hover,.molly-profile-trigger:hover{background:#ed9dcc22}
+.molly-profile{position:relative}
+.molly-profile-trigger{display:flex;align-items:center;gap:8px;height:42px;padding:5px 10px;border:1px solid #ffffff25;border-radius:14px;background:#ffffff0b;color:inherit;font:inherit;cursor:pointer}
+.molly-profile-trigger img{width:29px;height:29px;border-radius:50%;object-fit:cover}
+.molly-profile-menu{position:absolute;right:0;top:calc(100% + 9px);z-index:1001;min-width:220px;max-width:min(280px,calc(100vw - 24px));padding:7px;border:1px solid #ffffff25;border-radius:14px;background:#21152f;box-shadow:0 16px 38px #0008}
+.molly-profile-menu[hidden]{display:none!important}.molly-profile-menu [hidden]{display:none!important}
+.molly-profile-menu a,.molly-profile-menu button{display:block;width:100%;padding:10px 11px;border:0;border-radius:9px;background:transparent;color:#fff5ff;text-align:left;text-decoration:none;font:inherit;cursor:pointer}
+.molly-profile-menu a:hover,.molly-profile-menu button:hover{background:#ffffff12}
+.molly-profile-menu .menu-divider{height:1px;margin:5px 7px;background:#ffffff1c}
+.molly-profile-menu .menu-caption{padding:7px 11px 3px;color:#bdaacb;font-size:.72rem;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+@media(max-width:560px){.molly-global-nav{gap:6px;padding:0 10px}.molly-global-brand{font-size:.95rem}.molly-global-links{gap:4px}.molly-global-links>a{min-width:36px;width:38px;padding:0;font-size:.78rem}.molly-profile-trigger{padding:4px 7px}.molly-profile-trigger span.name{display:none}}
+</style>
+<style id="molly-minimal-refresh">
+  :root{--bg:#17151c;--panel:#201d26;--panel2:#28232f;--ink:#f5f1f7;--muted:#aaa2b2;--pink:#d9a6c8;--purple:#b7a4d8;--line:#ffffff16;--shadow:none}
+  .glow,.orb,.float-tag,.feature:after,.closing-card:before,.closing-card:after{display:none!important}
+  header{position:static!important;top:auto!important;background:#17151cf2!important;backdrop-filter:none!important;border-bottom:1px solid #ffffff14!important}
+  .wrap{width:min(1080px,calc(100% - 40px))}
+  .hero{padding:76px 0 58px}
+  .hero-grid{min-height:0;grid-template-columns:1.15fr .55fr;gap:54px}
+  .eyebrow{padding:0;border:0;background:none;color:#c8b6d8;font-size:.78rem;letter-spacing:.06em}
+  .eyebrow i{width:6px;height:6px;box-shadow:none}
+  h1{font-size:clamp(3rem,6vw,5.1rem);letter-spacing:-.07em;margin:20px 0 16px}
+  .gradient-text{background:none;color:#d9a6c8}
+  .lead{max-width:560px;color:#bdb5c5;font-size:1rem;line-height:1.75}
+  .actions{gap:9px;margin-top:24px}
+  .btn,.nav-cta{border-radius:10px;box-shadow:none!important;transition:background .16s,border-color .16s}
+  .btn.primary,.nav-cta{background:#b88fb5;color:#17121a}
+  .btn.secondary{background:transparent;border:1px solid #ffffff25;color:var(--ink)}
+  .btn:hover,.nav-cta:hover{transform:none;filter:none}
+  .hero-note{margin-top:18px;color:#938b9b}
+  .showcase{min-height:250px}
+  .bot-art{width:min(260px,100%);height:250px;border:0;border-radius:0;filter:none;animation:none}
+  section{padding:58px 0}
+  .section-head{text-align:left;max-width:720px;margin:0 0 28px}
+  .kicker{color:#c49abd;font-size:.72rem;letter-spacing:.12em}
+  h2{font-size:clamp(1.8rem,3.6vw,2.55rem);letter-spacing:-.05em;margin:9px 0}
+  .section-head p{max-width:620px;color:#aaa2b2}
+  .features{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .feature,.dev,.status-panel{background:#201d26!important;border:1px solid #ffffff16!important;border-radius:13px;box-shadow:none!important}
+  .feature{padding:21px;min-height:0;transition:border-color .16s}
+  .feature:hover,.dev:hover{transform:none;border-color:#c49abd66!important;background:#201d26!important}
+  .feature-icon{display:none}
+  .feature h3{margin:0 0 8px;font-size:1rem}
+  .feature p{color:#aaa2b2;font-size:.88rem;line-height:1.65}
+  .status-section{background:none;border-top:1px solid #ffffff14;border-bottom:1px solid #ffffff14}
+  .status-panel{max-width:100%;padding:20px;gap:20px}
+  .status-metrics{flex-wrap:wrap;justify-content:flex-start;gap:20px}
+  .status-metrics span{text-align:left}
+  .status-metrics strong{font-size:.95rem}
+  .status-footnote{margin-top:10px}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .dev{padding:15px}
+  .avatar{width:46px;height:46px;border-radius:12px}
+  .badge{background:#ffffff08;border-color:#ffffff18;color:#cdb6cb}
+  .team-note{color:#938b9b}
+  .closing{padding:38px 0 56px}
+  .closing-card{padding:28px 20px;background:#201d26;border:1px solid #ffffff16;border-radius:14px}
+  .closing-card p{color:#aaa2b2}
+  footer{padding:22px 0;border-top:1px solid #ffffff14;color:#938b9b}
+  .foot strong{color:#d9a6c8}
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  @media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:10px}.showcase{min-height:210px}.bot-art{height:210px;width:220px}.features{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{text-align:left}.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.wrap{width:calc(100% - 30px)}.hero{padding:52px 0 42px}h1{font-size:3.25rem}.showcase{min-height:170px}.bot-art{height:170px;width:180px}section{padding:44px 0}.features,.team{grid-template-columns:1fr}.status-panel{align-items:flex-start;flex-direction:column}.status-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.actions .btn{flex:1 1 auto}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  /* La imagen principal de Bixie se presenta como una foto de perfil circular. */
+  .bot-art{width:min(250px,100%);height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%!important}
+  .brand img,.status-identity>img{border-radius:50%!important}
+  .avatar{border-radius:50%!important}
+</style>
+
+
+
+  <link rel="stylesheet" href="/site-minimal.css?v=0.61.0">
+  <link rel="stylesheet" href="/homepage-redesign.css?v=0.60.4">
+  <link rel="stylesheet" href="/homepage-structure.css?v=0.60.4">
+</head>
+<body class="home-page">
+<header class="home-header">
+  <nav class="wrap home-nav" aria-label="Navegación principal">
+    <a class="molly-global-brand" href="/" aria-label="Inicio de Bixie">Bixie</a>
+    <div class="home-nav-links">
+      <a href="#features">Funciones</a>
+      <a href="#services">Servicios</a>
+      <a href="#contributors">Colaboradores</a>
+    </div>
+    <div class="home-nav-actions">
+      <a class="home-nav-help" href="/matador">Documentación de Matador</a>
+      <a class="home-nav-help" href="/help">Documentación</a>
+      <a class="home-primary" href="/dashboard">Panel de control</a>
+    </div>
+  </nav>
+</header>
+
+<main class="home-main">
+  <section class="home-hero" id="overview">
+    <div class="wrap home-hero-grid">
+      <div class="home-hero-copy">
+        <p class="home-kicker">BIXIE · DISCORD</p>
+        <h1>Herramientas para administrar tu <span>servidor de Discord.</span></h1>
+        <p class="home-lead">Moderación, verificación, roles y herramientas para tu comunidad, todo desde un mismo panel.</p>
+        <div class="home-hero-actions">
+          <a class="home-primary" href="/dashboard">Abrir panel</a>
+          <a class="home-secondary" id="molly-invite-button" href="#" hidden>Añadir Bixie a un servidor</a>
+          <a class="home-secondary" id="molly-user-install-button" href="#" hidden>Instalar en tu cuenta</a>
+          <a class="home-secondary" href="/help">Leer documentación</a>
+        </div>
+      </div>
+      <aside class="home-hero-aside" aria-label="Plataformas compatibles">
+        <p class="home-kicker">PLATAFORMAS</p>
+        <div class="home-platform-row"><strong>Discord</strong><span>Bot y panel de administración</span></div>
+        <a href="/matador">Documentación técnica de Matador</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="home-section" id="services">
+    <div class="wrap">
+      <div class="home-section-heading">
+        <div><p class="home-kicker">ESTADO DEL SERVICIO</p><h2>Discord</h2></div>
+        <p>Estado de conexión del bot de Discord y su almacenamiento.</p>
+      </div>
+      <div class="home-service-grid">
+        <article class="home-service">
+          <div class="home-service-head">
+            <div class="home-service-identity">
+              <img id="bot-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Imagen de perfil de Bixie">
+              <div>
+                <h3>Discord</h3>
+                <p class="status-label"><span class="dot" id="status-dot"></span><span id="status-title">Comprobando estado…</span></p>
+                <p class="status-sub" id="status-detail">Comprobando la conexión del bot y el almacenamiento.</p>
+              </div>
+            </div>
+            <button class="home-refresh" id="refresh" type="button">Actualizar</button>
+          </div>
+          <div class="status-metrics">
+            <span><strong id="latency-value">—</strong><small>Latencia</small></span>
+            <span><strong id="guild-count-value">—</strong><small>Servidores</small></span>
+            <span><strong id="member-count-value">—</strong><small>Miembros alcanzados*</small></span>
+            <span><strong id="uptime-value">—</strong><small>Tiempo activo</small></span>
+          </div>
+          <p class="home-status-foot">*El total de miembros es aproximado y puede incluir personas que están en más de un servidor.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section" id="features">
+    <div class="wrap">
+      <div class="home-section-heading">
+        <div><p class="home-kicker">FUNCIONES</p><h2>Funciones del servidor</h2></div>
+        <p>Cada servidor mantiene sus propios ajustes y permisos de comandos.</p>
+      </div>
+      <div class="home-feature-grid">
+        <article class="home-feature"><span class="home-feature-mark">01</span><div><h3>Moderación y protección</h3><p>Moderación de miembros, AutoMod, Honeypot, registros y medidas de protección del servidor.</p></div></article>
+        <article class="home-feature"><span class="home-feature-mark">02</span><div><h3>Verificación de miembros</h3><p>Métodos CAPTCHA, asignación de roles, tiempos de expiración y paneles de verificación.</p></div></article>
+        <article class="home-feature"><span class="home-feature-mark">03</span><div><h3>Roles y permisos</h3><p>Roles por reacción, roles voluntarios, cambios programados y roles por actividad.</p></div></article>
+        <article class="home-feature"><span class="home-feature-mark">04</span><div><h3>Comunidad</h3><p>Mensajes de bienvenida, sugerencias, publicaciones anónimas, eventos y sorteos.</p></div></article>
+        <article class="home-feature"><span class="home-feature-mark">05</span><div><h3>Soporte</h3><p>Paneles de tickets, solicitudes privadas, postulaciones y formularios.</p></div></article>
+        <article class="home-feature"><span class="home-feature-mark">06</span><div><h3>Actividad y economía</h3><p>Experiencia, niveles, trabajos, colecciones, saldos y clasificaciones del servidor.</p></div></article>
+        <article class="home-feature"><span class="home-feature-mark">07</span><div><h3>Torre de Babel</h3><p>Un muro compartido de mensajes enviados por los visitantes.</p><a href="/babel">Abrir Torre de Babel</a></div></article>
+        <article class="home-feature"><span class="home-feature-mark">08</span><div><h3>Herramientas del servidor</h3><p>Embeds, contadores, respuestas automáticas, salas de voz y comandos de utilidad.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section" id="documentation">
+    <div class="wrap">
+      <div class="home-section-heading">
+        <div><p class="home-kicker">RECURSOS</p><h2>Documentación y acceso</h2></div>
+        <p>Guías y herramientas para cada área de Bixie.</p>
+      </div>
+      <div class="home-resource-grid">
+        <a class="home-resource" href="/help"><strong>Documentación general</strong><span>Instrucciones de instalación, lista de comandos y guías de funciones.</span><em>Abrir documentación</em></a>
+        <a class="home-resource" href="/matador"><strong>Documentación de Matador</strong><span>Referencia independiente del SDK, comandos, interacciones, eventos, permisos y API.</span><em>Ver guía de Matador</em></a>
+        <a class="home-resource" href="/dashboard"><strong>Panel del servidor</strong><span>Configura funciones y revisa los ajustes de un servidor conectado.</span><em>Abrir panel</em></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-team-section" id="contributors">
+    <div class="wrap">
+      <div class="home-section-heading">
+        <div><p class="home-kicker">EQUIPO</p><h2>Equipo de desarrollo</h2></div>
+        <p>Personas que colaboran en el desarrollo de Bixie.</p>
+      </div>
+      <div class="home-team-grid" id="developers"><div class="home-team-loading">Cargando información de colaboradores.</div></div>
+    </div>
+  </section>
+
+  <section class="home-closing">
+    <div class="wrap home-closing-inner">
+      <div><p class="home-kicker">ADMINISTRACIÓN DEL SERVIDOR</p><h2>Configura Bixie en tu servidor.</h2><p>Abre el panel para administrar las funciones disponibles.</p></div>
+      <a class="home-primary" href="/dashboard">Abrir panel</a>
+    </div>
+  </section>
+</main>
+
+<footer class="home-footer">
+  <div class="wrap home-footer-inner">
+    <a class="molly-global-brand" href="/">Bixie</a>
+    <div><a href="/help">Documentación</a><a href="/matador">Documentación de Matador</a><a href="/donate">Donaciones</a><a href="/terms">Términos</a><a href="/privacy">Privacidad</a></div>
+    <span>© <span id="year"></span> Bixie</span>
+  </div>
+</footer>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  async function refreshStatus(){
+    const dot=document.getElementById("status-dot"),title=document.getElementById("status-title"),detail=document.getElementById("status-detail");
+    try{
+      const response=await fetch("/api/public-status",{cache:"no-store"});
+      const status=await response.json();
+      const inviteButton=document.getElementById("molly-invite-button");
+      if(inviteButton&&status.inviteUrl){inviteButton.href=status.inviteUrl;inviteButton.hidden=false;}
+      const userInstallButton=document.getElementById("molly-user-install-button");
+      if(userInstallButton&&status.userInstallUrl){userInstallButton.href=status.userInstallUrl;userInstallButton.hidden=false;}
+      const online=response.ok&&status.status==="online";
+      dot.classList.toggle("online",online);
+      title.textContent=online?"Bixie está en línea":"Bixie está iniciando";
+      detail.textContent=online?"Discord y la base de datos están conectados.":"Uno o más servicios aún no están listos.";
+      const latency=document.getElementById("latency-value"),guilds=document.getElementById("guild-count-value");
+      if(latency)latency.textContent=status.latencyMs==null?"—":status.latencyMs+" ms";
+      if(guilds)guilds.textContent=Number(status.guildCount||0).toLocaleString("es-CO");
+      const members=document.getElementById("member-count-value"),uptime=document.getElementById("uptime-value"),avatar=document.getElementById("bot-avatar");
+      if(members)members.textContent=Number(status.memberCount||0).toLocaleString("es-CO");
+      if(uptime){const mins=Math.floor(Number(status.uptimeSeconds||0)/60);uptime.textContent=mins>=1440?Math.floor(mins/1440)+" d":mins>=60?Math.floor(mins/60)+" h":mins+" min";}
+      if(avatar){
+        avatar.alt="Imagen de perfil de Bixie";
+        avatar.onerror=()=>{avatar.onerror=null;avatar.src="https://cdn.discordapp.com/embed/avatars/0.png";};
+        avatar.src="https://cdn.discordapp.com/attachments/1577415001180737605/1584693384692371546/Gatito_chibi_morado_con_campanita.png?ex=6b2af439&is=6b29a2b9&hm=1e58ab2e66a4e80faf6a79eedc15a6f593c5ce2271b0cef87de005e71c44cc94&";
+      }
+    }catch{
+      dot.classList.remove("online");title.textContent="Estado no disponible";detail.textContent="No se pudo conectar con el servicio.";
+    }
+  }
+
+
+  async function loadDevelopers(){
+    const root=document.getElementById("developers");
+    try{
+      const response=await fetch("/api/developers",{cache:"no-store"});
+      if(!response.ok)throw new Error("No disponible");
+      const data=await response.json();root.replaceChildren();
+      for(const dev of (data.developers||[])){
+        const card=document.createElement("article");card.className="dev";
+        const avatar=document.createElement("img");avatar.className="avatar";avatar.alt="";avatar.src=dev.avatar||"https://cdn.discordapp.com/embed/avatars/0.png";
+        const info=document.createElement("div");info.style.minWidth="0";
+        const name=document.createElement("div");name.className="dev-name";name.textContent=dev.name||"Colaborador de Bixie";
+        const badges=document.createElement("div");badges.className="badges";
+        const labels={verified:"Verificado",developer:"Desarrollador",security:"Seguridad","molly-worker":"Equipo de Bixie"};
+        for(const key of ["verified","developer","security","molly-worker"]){if(!(dev.badges||[]).includes(key))continue;const badge=document.createElement("span");badge.className="badge";badge.textContent=labels[key];badges.append(badge);}
+        info.append(name,badges);card.append(avatar,info);root.append(card);
+      }
+      
+    }catch{root.textContent="La información de colaboradores no está disponible." ;}
+  }
+
+
+  document.getElementById("refresh").addEventListener("click",refreshStatus);
+  refreshStatus();loadDevelopers();
+
+  
+</script>
+<div id="molly-cookie-backdrop" role="dialog" aria-modal="true" aria-labelledby="molly-cookie-title" hidden><section id="molly-cookie-card"><h2 id="molly-cookie-title">Aviso sobre cookies y almacenamiento</h2><p>Bixie utiliza cookies esenciales para mantener tu sesión e iniciar sesión con Discord. También guarda preferencias de visualización y avisos en el almacenamiento local de tu navegador.</p><p style="margin-top:12px">Este aviso es informativo. Al seleccionar «Entendido» se cerrará. Consulta las políticas oficiales para conocer qué datos utiliza Bixie.</p><p style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap"><a href="/terms">Términos del servicio</a><a href="/privacy#cookies">Política de cookies</a><a href="/privacy">Política de privacidad</a></p><div id="molly-cookie-actions"><button type="button" class="primary" id="molly-cookie-accept">Entendido</button></div></section></div>
+<script>(function(){const key="molly_cookie_notice_v2";const box=document.getElementById("molly-cookie-backdrop");if(!box)return;let seen=false;try{seen=localStorage.getItem(key)==="accepted";}catch(_){}if(!seen){box.hidden=false;box.style.removeProperty("display");}function closeNotice(event){if(event){event.preventDefault();event.stopPropagation();}try{localStorage.setItem(key,"accepted");}catch(_){}box.hidden=true;box.style.setProperty("display","none","important");box.setAttribute("aria-hidden","true");box.removeAttribute("aria-modal");}document.getElementById("molly-cookie-accept")?.addEventListener("click",closeNotice,true);document.getElementById("molly-cookie-essential")?.addEventListener("click",closeNotice,true);})();</script>
+<script defer src="/global-nav.js?v=0.60.4"></script>
+<script defer src="/language-preferences.js?v=0.60.4"></script>
+</body>
+</html>

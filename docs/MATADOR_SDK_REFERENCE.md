@@ -1,0 +1,523 @@
+# Matador Python SDK reference
+
+> The first Matador SDK reference was shared by **Theo**: [Matador SDK reference](https://matador.bjarnos.dev/matador.html). This official Matador developer reference summarises documented SDK behaviour and includes community-checked notes. It is a practical reference, not a complete API specification. The underlying `matador-chat` Python SDK remains community-maintained and is not presented as an official Matador package.
+>
+> **Documentation contribution:** **XD thats Me :3** supplied the Matador permission table checked in the app, Python command-creation examples, and the `STAFF` / `SAFE` permission-policy masks explained below.
+
+## 1. How to read this guide
+
+The linked page documents the Python package imported as `matador`. Its main types include:
+
+- `ApiError`: an exception returned by the API.
+- `Bot`: a client for an application created in the developer portal.
+- `Interaction`: the context for a command, button, menu, form or suggestion.
+- `SelfBot`: a client that signs in as a normal user account.
+
+The reference also lists resources inherited from `matador.core.Core`, including `messages`, `channels`, `threads`, `dms`, `voice`, `files`, `servers`, `members`, `roles`, `events`, `invites` and `hooks`.
+
+A resource name is not a complete REST specification. Do not invent HTTP paths, parameters or response fields merely because they resemble Discord's API. Use the labels below:
+
+- **Documented:** the method, property or behaviour appears in the shared SDK reference or source.
+- **Example:** illustrative code showing how a documented SDK method may be used.
+- **Needs live verification:** an API call that has not been confirmed with a bot application in a live Matador server.
+
+## 2. Installation and credentials
+
+The example project uses the Python package `matador-chat`:
+
+```bash
+python -m pip install "matador-chat[examples]"
+```
+
+The `examples` extra installs dependencies used by the sample project, including `python-dotenv`. The examples target Python 3.11 or later.
+
+Use a bot token created in the Matador developer portal. Keep it in a local environment file:
+
+```env
+MATADOR_TOKEN=your_bot_token
+MATADOR_TEST_SERVER_ID=your_test_server_id
+```
+
+Never commit the environment file or paste a token into logs, screenshots or messages. A Discord token and a Matador token are separate credentials.
+
+The documented constructor is:
+
+```python
+Bot(token, *, app=None, test_server=None, **options)
+```
+
+The `test_server` argument limits command registration to one server while developing. Use a test application or test server before publishing a complete command list to production.
+
+## 3. The Bot class
+
+A `Bot` instance exposes:
+
+- `commands`: command registration resources.
+- `interactions`: interaction response resources.
+- `app`: the application associated with the bot.
+- `test_server`: the configured test server.
+
+The documented `me()` method obtains the application and the bot user:
+
+```python
+await bot.me()
+```
+
+### Command registration replaces the list
+
+The `Bot.command` reference warns that starting a bot replaces the application's entire command list. It is not a series of independent additions.
+
+Before production registration:
+
+1. Declare the complete set of commands.
+2. Test with `test_server="YOUR_TEST_SERVER_ID"`.
+3. Inspect the list that Matador receives.
+4. Publish globally only when the list is complete.
+5. Do not start a partial test bot against the production application.
+
+## 4. Commands and options
+
+The documented decorator is:
+
+```python
+@bot.command(name, about=None, *, options=(), **fields)
+```
+
+Each option is a dictionary with these documented fields:
+
+| Field | Purpose |
+|---|---|
+| `name` | Option identifier. |
+| `about` | Short description. |
+| `kind` | `text`, `number`, `flag`, `person`, `channel` or `role`. |
+| `required` | Whether the option must be supplied. |
+| `choices` | A list of allowed values. |
+| `suggest` | Requests suggestions while the person types. |
+
+An omitted option is passed to the handler as `None`, unless the handler provides a default value.
+
+Example:
+
+```python
+@bot.command(
+    "report",
+    "Create a report for the team",
+    options=[
+        {"name": "title", "about": "Report title", "kind": "text", "required": True},
+        {"name": "priority", "about": "Report priority", "kind": "number", "choices": [1, 2, 3]},
+        {"name": "anonymous", "about": "Hide the author's name", "kind": "flag"}
+    ]
+)
+async def report(interaction, title, priority=None, anonymous=None):
+    priority = 2 if priority is None else priority
+    anonymous = False if anonymous is None else anonymous
+    await interaction.reply(
+        f"Report received: {title}. Priority: {priority}. Anonymous: {anonymous}.",
+        private=True
+    )
+```
+
+The SDK also documents `kind="message"` and `kind="person"` for contextual commands. The complete target payload is not described in that section. Inspect a real interaction before building a handler that depends on the target object.
+
+For ordinary commands, omit `kind`. Do not send `kind="chat"` by analogy with Discord.js.
+
+## 5. Interaction responses
+
+Command, button, menu and form handlers receive an `Interaction` object.
+
+The documented properties include:
+
+| Property | Meaning |
+|---|---|
+| `bot` | The bot instance. |
+| `data` | Data sent by Matador. |
+| `id` | Interaction ID. |
+| `token` | Response token. |
+| `kind` | Interaction type. |
+| `name` | Command name or component ID. |
+| `options` | Command or form values. |
+| `values` | Selected menu values. |
+| `argument` | The part of a component ID after the colon. |
+| `channel_id` | Channel where the interaction occurred. |
+
+The documented interaction kinds include `button`, `menu`, `form` and `suggest`. A regular command may use another value or no explicit kind.
+
+### Response methods
+
+- `answer(**fields)`: low-level response using fields accepted by `Messages.send`.
+- `reply(content=None, **fields)`: sends a response.
+- `wait(**fields)`: acknowledges work in progress.
+- `update(content=None, **fields)`: edits the message that contained the component.
+- `show_form(id, title, fields)`: opens a form.
+- `suggest(choices)`: returns suggestions.
+- `edit(content=None, **fields)`: edits the bot's response.
+- `delete()`: removes the bot's response.
+
+Responses support `private=True` for a response visible only to the person who started the interaction.
+
+### Response timing
+
+The SDK reference sets an initial response window of five seconds. For longer work, call `wait()` first, then send the result with `edit()`. The documented window after waiting is up to fifteen minutes.
+
+```python
+@bot.command("status", "Check the service")
+async def status(interaction):
+    await interaction.wait(content="Checking the service…")
+    result = "The service is available."
+    await interaction.edit(content=result)
+```
+
+Use `reply()` for a new response, `update()` to edit the message that contained a component, and `edit()` to change a response already sent by the bot. These methods are not interchangeable.
+
+## 6. Buttons
+
+The documented decorator is:
+
+```python
+@bot.button("vote")
+async def vote(interaction):
+    choice = interaction.argument
+    if choice not in {"yes", "no"}:
+        await interaction.reply("Invalid option.", private=True)
+        return
+    await interaction.reply("Your answer: " + choice, private=True)
+```
+
+A handler registered for `"vote"` also receives IDs such as `"vote:yes"` and `"vote:no"`. The part after the colon is available as `interaction.argument`.
+
+To edit the original component message, use `update()`:
+
+```python
+@bot.button("close")
+async def close_panel(interaction):
+    await interaction.update("Panel closed.")
+```
+
+Treat component IDs as stable internal identifiers. Validate the argument instead of relying on the visible button label.
+
+## 7. Menus
+
+The documented decorator is `@bot.menu(id)`. Selected items arrive in `interaction.values`.
+
+```python
+@bot.command("sections", "Choose a section")
+async def sections(interaction):
+    await interaction.reply(
+        "Select a section:",
+        menus=[{
+            "id": "section-picker",
+            "hint": "Choose a section",
+            "choices": [
+                {"value": "community", "label": "Community"},
+                {"value": "security", "label": "Security"},
+                {"value": "tools", "label": "Tools"}
+            ]
+        }]
+    )
+
+@bot.menu("section-picker")
+async def section_selected(interaction):
+    allowed = {"community", "security", "tools"}
+    selected = [value for value in interaction.values if value in allowed]
+    if not selected:
+        await interaction.reply("Select a valid section.", private=True)
+        return
+    await interaction.reply("Selected: " + ", ".join(selected), private=True)
+```
+
+Validate every submitted value on the server. A selector is not an authorisation boundary.
+
+## 8. Forms
+
+The documented decorator is `@bot.form(id)`. Open a form with `interaction.show_form(id, title, fields)`. The reference shows fields with an `id`, `label` and optional `long` property; submitted values are available through `interaction.options`.
+
+```python
+@bot.command("feedback", "Send feedback")
+async def feedback(interaction):
+    await interaction.show_form(
+        "feedback-form",
+        "Send feedback",
+        [{"id": "comment", "label": "What would you like to tell us?", "long": True}]
+    )
+
+@bot.form("feedback-form")
+async def receive_feedback(interaction):
+    comment = str(interaction.options.get("comment") or "").strip()
+    if not comment:
+        await interaction.reply("The comment is empty.", private=True)
+        return
+    if len(comment) > 2000:
+        await interaction.reply("The comment is too long.", private=True)
+        return
+    await interaction.reply("Your feedback has been received.", private=True)
+```
+
+Do not assume additional form properties are supported unless the installed SDK version or a live response confirms them.
+
+## 9. Suggestions
+
+The bot has a `suggest(command)` handler and an interaction has `suggest(choices)`. Enable suggestions on a text option with `"suggest": True`.
+
+```python
+@bot.command(
+    "lookup",
+    "Find a section",
+    options=[{"name": "query", "about": "Section name", "kind": "text", "suggest": True}]
+)
+async def lookup(interaction, query):
+    await interaction.reply("Searching for: " + str(query), private=True)
+
+@bot.suggest("lookup")
+async def lookup_suggestions(interaction):
+    await interaction.suggest(["community", "security", "tickets", "tools"])
+```
+
+Suggestions improve the interface; they do not replace server-side validation.
+
+## 10. Gateway events and lifecycle
+
+The SDK's `Core.on` reference lists these member events:
+
+- `MEMBER_JOIN`
+- `MEMBER_LEAVE`
+- `MEMBER_UPDATE`
+
+It also lists message, reaction, user, channel, server, typing and voice events.
+
+The documented member event shapes include:
+
+| Event | Useful fields |
+|---|---|
+| `MEMBER_JOIN` | `server_id`, `member` |
+| `MEMBER_UPDATE` | `server_id`, `member` |
+| `MEMBER_LEAVE` | `server_id`, `user_id` |
+
+For joins and updates, the member object contains the user information. A leave event may only provide the user ID. Preserve the previous member snapshot if the handler needs to send a farewell or compare state.
+
+```python
+@bot.on("MEMBER_JOIN")
+async def member_joined(data):
+    member = data.get("member") or {}
+    user = member.get("user") or {}
+    print("Member joined:", user.get("id"), "server:", data.get("server_id"))
+
+@bot.on("MEMBER_LEAVE")
+async def member_left(data):
+    print("Member left:", data.get("user_id"), "server:", data.get("server_id"))
+```
+
+The reference also lists `dispatch`, `prepare`, `me`, `on`, `listen`, `start`, `cancel_handlers`, `run` and `close`. The SDK may call `prepare()` more than once during reconnects; make its work idempotent.
+
+## 11. Direct messages
+
+The Python SDK exposes a `dms` resource. Its documented method is:
+
+```python
+dm = await bot.dms.open(users=[user_id])
+```
+
+The resource source maps this to `POST /dms` with a `users` array. Send a message to the returned conversation using the messages resource.
+
+**Live verification caveat:** the API audit referenced during preparation did not complete a successful bot-DM delivery test. Confirm this route with the actual application before relying on it for critical private content. Do not disclose private information in a public channel if DM delivery fails.
+
+## 12. ApiError
+
+The documented exception exposes:
+
+| Field | Meaning |
+|---|---|
+| `status` | HTTP status, such as `403`. |
+| `code` | Short API error code, such as `forbidden`, or `None`. |
+| `message` | Human-readable explanation. |
+
+Do not retry every error. A `403` generally requires a permission check. Respect rate-limit responses and do not log authorisation headers or tokens.
+
+## 13. Resources inherited from Core
+
+The reference lists these resource groups:
+
+| Resource | Area |
+|---|---|
+| `messages` | Messages |
+| `channels` | Channels |
+| `threads` | Threads |
+| `dms` | Direct messages |
+| `voice` | Voice |
+| `files` | Files and media |
+| `servers` | Servers |
+| `members` | Members |
+| `roles` | Roles |
+| `events` | Events |
+| `invites` | Invites |
+| `hooks` | Hooks |
+| `http` | HTTP client |
+
+The resource list is an inventory, not a promise that every operation is available to bots. For example, the API source documents `Dms.open`, but the bot DM flow still needs a live test. Inspect the installed package and confirm the operation before relying on it.
+
+## 14. Permissions
+
+Matador has its own permission bitfield. **Do not copy Discord's permission numbers or assume the two systems are compatible.**
+
+The first column below is the **bit index**. The decimal value is the actual single-bit permission mask, calculated as `1 << bit_index`. For example, bit 11 is the mask `2048`; the number `11` by itself is not the permission mask.
+
+The mapping below was supplied by **XD thats Me :3** and checked in the Matador app. Bit 12 is not assigned a confirmed permission name. Its mathematical mask is shown for reference only; do not treat it as a usable permission.
+
+| Permission | Bit index | Decimal mask |
+|---|---:|---:|
+| Admin | 0 | 1 |
+| Manage server | 1 | 2 |
+| Manage roles | 2 | 4 |
+| Manage channels | 3 | 8 |
+| Create invites | 4 | 16 |
+| Kick members | 5 | 32 |
+| Ban members | 6 | 64 |
+| Time out members | 7 | 128 |
+| View audit log | 8 | 256 |
+| Manage webhooks | 9 | 512 |
+| View channel | 10 | 1,024 |
+| Send messages | 11 | 2,048 |
+| Unmapped — no confirmed name | 12 | 4,096 (unmapped) |
+| Manage messages | 13 | 8,192 |
+| Embed links | 14 | 16,384 |
+| Attach files | 15 | 32,768 |
+| Read history | 16 | 65,536 |
+| Mention everyone | 17 | 131,072 |
+| Add reactions | 18 | 262,144 |
+| Use app commands | 19 | 524,288 |
+| Connect | 20 | 1,048,576 |
+| Speak | 21 | 2,097,152 |
+| Share screen and camera | 22 | 4,194,304 |
+| Mute members | 23 | 8,388,608 |
+| Move members | 24 | 16,777,216 |
+| Manage events | 25 | 33,554,432 |
+| Manage nicknames | 26 | 67,108,864 |
+
+### Python permission masks
+
+This example preserves the permission groups shared by the contributor. The mapping dictionary is keyed by **bit index**, while the constants are **bit masks**.
+
+```python
+# Matador permission bit positions, checked in the app.
+PERMISSIONS = {
+    0: 'Admin', 1: 'Manage server', 2: 'Manage roles', 3: 'Manage channels', 4: 'Create invites',
+    5: 'Kick members', 6: 'Ban members', 7: 'Time out members', 8: 'View audit log', 9: 'Manage webhooks',
+    10: 'View channel', 11: 'Send messages', 13: 'Manage messages', 14: 'Embed links',
+    15: 'Attach files', 16: 'Read history', 17: 'Mention everyone', 18: 'Add reactions',
+    19: 'Use app commands', 20: 'Connect', 21: 'Speak', 22: 'Share screen and camera',
+    23: 'Mute members', 24: 'Move members', 25: 'Manage events', 26: 'Manage nicknames',
+}
+
+ADMIN, SERVER, ROLES, CHANNELS = (1 << bit for bit in (0, 1, 2, 3))
+KICK, BAN, TIMEOUT, AUDIT, WEBHOOKS = (1 << bit for bit in (5, 6, 7, 8, 9))
+SEND, MESSAGES = 1 << 11, 1 << 13
+
+# Local policy: members with any of these bits are treated as staff.
+# This is a bot/community policy, not a built-in Matador 'staff' flag.
+STAFF = (
+    ADMIN | SERVER | ROLES | CHANNELS | KICK | BAN | TIMEOUT | AUDIT | WEBHOOKS | MESSAGES
+    | (1 << 23) | (1 << 24)  # mute and move members in voice
+)
+
+# Only these permissions are allowed on roles the bot is permitted to grant.
+# Unlisted bits, including future bits and unmapped bit 12, are rejected.
+SAFE = sum(1 << bit for bit in (4, 10, 11, 14, 15, 16, 18, 19, 20, 21, 22))
+
+
+def is_staff(permission_mask: int) -> bool:
+    return bool(permission_mask & STAFF)
+
+
+def contains_only_safe_permissions(permission_mask: int) -> bool:
+    return (permission_mask & ~SAFE) == 0
+```
+
+Combine permissions with bitwise OR (`|`). Check whether a permission is present with bitwise AND (`&`). For a conservative role-assignment policy, reject a role whenever `contains_only_safe_permissions(mask)` returns `False`.
+
+**Important:** `STAFF` and `SAFE` are community-supplied policy groupings, not native Matador permission categories. `STAFF` identifies permissions that this example treats as staff-level. `SAFE` is an allow-list for role permissions a bot may grant. It deliberately excludes unmapped and unlisted bits; update it only after a permission has been identified and checked. Do not silently add unknown bits to the allow-list.
+
+Bit 12 remains unmapped in the supplied table. Do not invent a permission name for it or map it to a broader capability.
+## 15. SelfBot and account safety
+
+The SDK reference includes `SelfBot`, but also warns that automating a normal user account can violate Matador's terms and lead to a ban. Use `Bot` with an application token from the developer portal. Do not use a user account to avoid creating a bot application.
+
+## 16. Adapting a Discord bot
+
+| Discord concept | Matador approach | What to check |
+|---|---|---|
+| Slash command | `@bot.command(...)` | Map the command and its options. |
+| String option | `kind="text"` | Validate length and content. |
+| Integer or number | `kind="number"` | Validate ranges. |
+| Boolean | `kind="flag"` | Handle `None` when omitted. |
+| User option | `kind="person"` | Inspect the object or ID received. |
+| Channel option | `kind="channel"` | Check the channel belongs to the current server. |
+| Role option | `kind="role"` | Use Matador's own permission model. |
+| Button | `@bot.button(id)` | Keep IDs stable and validate arguments. |
+| Select menu | `@bot.menu(id)` | Validate selected values. |
+| Modal | `@bot.form(id)` | Validate submitted fields. |
+| Autocomplete | `@bot.suggest(command)` | Return only relevant options. |
+| Private reply | `private=True` | Do not copy Discord flags. |
+| Deferred response | `wait()` then `edit()` | Respect the response window. |
+
+Business logic can be shared when the platform interface is explicit. Platform clients, events, components, command registries, permissions and API payloads must remain separate.
+
+## 17. Multi-server design
+
+For a multi-server bot:
+
+1. Preserve the server ID from every event and interaction.
+2. Store each server's configuration under its own server ID.
+3. Check the caller's permissions in the server where the command was used.
+4. Keep each server's channels, roles and members separate.
+5. Treat missing data as unknown, not as permission.
+6. Keep test registration separate from the global application catalogue.
+
+Each Matador server has its own channels, roles and permission context. Do not assume that resource IDs or structures can be reused across communities.
+
+## 18. Confirmed behaviour and open questions
+
+| Area | Status |
+|---|---|
+| Python `Bot` and `Interaction` | Documented in the shared SDK reference. |
+| Commands, buttons, menus, forms and suggestions | Documented. |
+| Five-second initial interaction window | Documented. |
+| Member lifecycle events | Documented: `MEMBER_JOIN`, `MEMBER_LEAVE`, `MEMBER_UPDATE`. |
+| `dms.open(users=[...])` | Present in the SDK source; bot DM delivery still needs a live test. |
+| Full REST endpoint list | Not provided by the SDK reference page. |
+| Every response schema | Not exhaustively documented. |
+| Discord permission equivalences | Not provided; use Matador's native bitfield. |
+| Official JavaScript SDK | Not documented by this Python reference. |
+
+## 19. Recommended tests before production
+
+- [ ] Use a test bot application and test server.
+- [ ] Confirm the complete command catalogue before global registration.
+- [ ] Test a command with no options and each option type used by the project.
+- [ ] Test optional values arriving as `None`.
+- [ ] Test valid and invalid button arguments.
+- [ ] Test menus with valid and invalid values.
+- [ ] Open a form and validate its contents.
+- [ ] Test suggestions and then execute the selected command.
+- [ ] Test a private interaction response.
+- [ ] Test `wait()` followed by `edit()`.
+- [ ] Test `dms.open` with the actual bot application.
+- [ ] Test `MEMBER_JOIN`, `MEMBER_LEAVE` and `MEMBER_UPDATE` in a test server.
+- [ ] Reconnect the Gateway and check that `prepare()` does not duplicate work.
+- [ ] Test role, channel and permission operations in a server where changes can be reverted.
+
+Syntax checks do not prove that a token works, that a bot has permission or that every endpoint is available to the application.
+
+## 20. Community credits
+
+- **Theo** — shared the link to the first Matador SDK documentation page, which provided the starting reference for this guide.
+- **XD thats Me :3** — supplied the app-checked Matador permission table, the Python command-creation examples, and the `STAFF` / `SAFE` policy masks reproduced and explained in this guide.
+
+The contributors are credited only for the material they supplied. These notes are independent documentation and are not an official Matador specification.
+
+## Further reading
+
+- [Matador Python SDK reference](https://matador.bjarnos.dev/matador.html)
+- [Developer guide](MATADOR_DEVELOPERS.md)
+- [Getting started](MATADOR_SETUP.md)
+- [Python example](examples/matador/python-bot.py)
+- [Node.js example](examples/matador/node-bot.mjs)
+- [Python package](https://pypi.org/project/matador-chat/)

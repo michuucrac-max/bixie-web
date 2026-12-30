@@ -1,0 +1,179 @@
+# Building bots for Matador
+
+This is the official Matador developer documentation for building bot integrations. It covers the Python SDK, HTTP API and Gateway, and distinguishes documented behaviour from details that still need live verification. Official publication applies to this documentation; the third-party SDK remains separately maintained.
+
+**Documentation credits:** Theo shared the link to the first Matador documentation page. **XD thats Me :3** contributed the app-checked permission table, Python command-creation examples and the `STAFF` / `SAFE` permission-policy masks.
+
+For installation and first-run steps, see [MATADOR_SETUP.md](MATADOR_SETUP.md). For SDK classes, methods and permission details, see [MATADOR_SDK_REFERENCE.md](MATADOR_SDK_REFERENCE.md).
+
+## 1. Choose an interface
+
+There are two distinct ways to build an application:
+
+1. The **Python SDK** documented at [matador.bjarnos.dev/matador.html](https://matador.bjarnos.dev/matador.html). It provides a `Bot` class, decorators and resource helpers.
+2. The **HTTP API and Gateway**, which an application can use directly with an HTTP client and a WebSocket connection.
+
+The shared SDK reference documents Python. It does not define an official JavaScript SDK or promise compatibility with Discord.js classes. Do not copy Python decorators into JavaScript or assume that Discord endpoints and permissions exist unchanged on Matador.
+
+## 2. Create an application and protect its token
+
+Create a bot application in the Matador developer portal and use the token issued for that application.
+
+For local development, keep credentials in an environment file that is not committed:
+
+~~~env
+MATADOR_TOKEN=your_matador_bot_token
+MATADOR_APP_ID=your_application_id
+MATADOR_TEST_SERVER_ID=your_test_server_id
+~~~
+
+Never expose bot tokens, interaction tokens or Authorization headers in logs, screenshots or issue reports.
+
+## 3. Organise a multi-server bot
+
+A useful application structure separates platform transport, feature logic and storage:
+
+~~~text
+src/
+  transport/
+    http-client.js
+    gateway.js
+    dispatcher.js
+  features/
+    moderation.js
+    community.js
+    profiles.js
+  storage/
+    servers.js
+~~~
+
+Keep feature rules separate from raw HTTP and Gateway payloads. Each event or interaction should retain its own server ID.
+
+For every operation:
+
+1. Resolve the current server ID from the event or interaction.
+2. Resolve the relevant member, channel or role inside that server.
+3. Check the caller's permissions in that same server.
+4. Validate the requested action and resource hierarchy.
+5. Update only the configuration and cache belonging to that server.
+
+Missing data must be treated as unknown, not as permission. Do not reuse one server's roles or channels as a template for another community.
+
+## 4. Make an authenticated HTTP request
+
+The API uses a bot token in the Authorization header. A basic identity request can be tested with:
+
+~~~bash
+curl https://matador.chat/api/v1/bot \
+  -H "Authorization: Bot $MATADOR_TOKEN" \
+  -H "Accept: application/json"
+~~~
+
+A successful identity response confirms HTTP authentication. It does not prove that the Gateway is connected, commands are registered or every resource is available to the application.
+
+## 5. Node.js without an official JavaScript SDK
+
+A minimal Node.js client needs:
+
+- an authenticated HTTP client;
+- a WebSocket connection to the Gateway;
+- a dispatcher that routes events to application handlers.
+
+A small structural example is available in the JavaScript example tab. It illustrates transport separation only; it is not an official Matador package or a complete production client. Add bounded reconnection, rate-limit handling, input validation and structured error handling before using a custom client in production.
+
+## 6. Python SDK commands
+
+The documented decorator is:
+
+~~~python
+@bot.command(name, about=None, *, options=(), **fields)
+~~~
+
+The SDK documents option types such as text, number, flag, person, channel and role. Optional values may arrive as `None`; handlers should validate both the value and its expected type.
+
+Matador supports up to 100 application commands. Registration replaces the application's command list, so always build and review the complete catalogue before publishing it. Test changes with a separate application or a dedicated test server.
+
+## 7. Messages and components
+
+Do not assume that a payload built for another chat platform can be sent unchanged to Matador. Use the native SDK or API shapes.
+
+The Python SDK documents:
+
+- `@bot.button(id)` and `interaction.argument` for button IDs with suffixes;
+- `@bot.menu(id)` and `interaction.values` for selected menu values;
+- `@bot.form(id)` and `interaction.options` for submitted form values;
+- `@bot.suggest(command)` for autocomplete choices.
+
+Keep component IDs stable, separate them from visible labels, and validate all received arguments server-side.
+
+Use `interaction.update()` when the original component message should change. Use `reply()` when a separate response is required.
+
+## 8. Private and long-running responses
+
+Use the SDK's `private=True` field for a private response. The initial response must meet the documented time limit. For longer work, call `wait()` first and then use `edit()` to provide the result.
+
+Do not reveal verification codes, private application data or moderation details in a public channel if a private delivery method fails. Return a safe error instead.
+
+## 9. Gateway events
+
+The SDK reference documents events including:
+
+- `READY`
+- `MESSAGE_CREATE` and `MESSAGE_UPDATE`
+- `MEMBER_JOIN`, `MEMBER_LEAVE` and `MEMBER_UPDATE`
+- `USER_UPDATE`
+- `CHANNEL_CREATE` and `CHANNEL_DELETE`
+- `SERVER_CREATE`, `SERVER_UPDATE` and `SERVER_DELETE`
+- `REACTION_ADD` and `REACTION_REMOVE`
+- `VOICE`, `VOICE_END` and `VOICE_MOVE`
+
+Treat `READY` as the initial snapshot supplied by Matador, not as a complete database. It may not contain every member, role or channel. Merge later partial updates without discarding unrelated cached fields.
+
+A leave event may contain only a user ID. If a feature needs the previous member details, retain a suitable snapshot and scope it to the relevant server.
+
+## 10. Direct messages
+
+The SDK exposes `bot.dms.open(users=[user_id])`, which maps to `POST /dms`. The returned conversation can then be used as the channel for sending a message.
+
+The API audit referenced in this documentation did not complete a successful bot-DM delivery test. Treat the route as requiring live verification with the actual application before depending on it for critical private content.
+
+## 11. Channels, roles and permissions
+
+The SDK exposes resources for channels, roles, members and servers, but a resource name alone does not specify every method or response shape. Confirm an operation before depending on it.
+
+Matador permissions use a native bitfield. Never reuse Discord permission numbers or infer unknown bits. The app-checked mapping and the community-contributed `STAFF` / `SAFE` example policies are in [MATADOR_SDK_REFERENCE.md](MATADOR_SDK_REFERENCE.md).
+
+For private channels and role assignment, verify the full permission mapping and hierarchy. Reject unknown permissions rather than treating them as broader access.
+
+## 12. Media and files
+
+The SDK documents media upload separately from sending a message. A successful upload does not, by itself, publish the media to a channel. Confirm the returned URL and the message payload format before relying on uploaded images or attachments.
+
+## 13. Errors and diagnostics
+
+The documented `ApiError` exposes `status`, `code` and `message`. Log those fields with the route and server ID where appropriate.
+
+Do not log bot tokens, interaction tokens, Authorization headers or private message content. A 403 normally requires a permissions review; repeating the same request will not grant access. Respect rate-limit responses and back off rather than creating repeated requests.
+
+## 14. Test before production
+
+- Use a test application or server.
+- Test authentication and the Gateway READY event.
+- Test a fast command and a private response.
+- Test one button, menu and form.
+- Test role and channel operations where changes can be reverted.
+- Simulate an expired interaction and a rate-limit response.
+- Confirm that command registration does not overwrite the production catalogue with a partial list.
+
+## Community credits
+
+- **Theo** — shared the link to the first Matador SDK documentation page.
+- **XD thats Me :3** — supplied the app-checked permission mapping, Python command-creation examples and conservative `STAFF` / `SAFE` role-policy masks.
+
+## Further reading
+
+- [Matador Python SDK reference](MATADOR_SDK_REFERENCE.md)
+- [Getting started](MATADOR_SETUP.md)
+- [Original SDK documentation](https://matador.bjarnos.dev/matador.html)
+- [Python package](https://pypi.org/project/matador-chat/)
+- [SDK source repository](https://github.com/Bjarnos/matador-chat)

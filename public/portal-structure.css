@@ -1,0 +1,221 @@
+/* Shared page structure for Bixie's public portal. Babel Tower keeps its own layout. */
+:root {
+  --portal-bg: #111214;
+  --portal-surface: #191b1f;
+  --portal-surface-raised: #202329;
+  --portal-line: #30343b;
+  --portal-text: #e8e9ec;
+  --portal-muted: #a7abb3;
+  --portal-accent: #c1b4d8;
+}
+html { background: var(--portal-bg); }
+body:not(.babel-page):not(.builder-page):not(.home-page) {
+  background: var(--portal-bg) !important;
+  background-image: none !important;
+  color: var(--portal-text) !important;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page)::before,
+body:not(.babel-page):not(.builder-page):not(.home-page)::after {
+  display: none !important;
+  content: none !important;
+  animation: none !important;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) > header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  min-height: 62px;
+  background: #111214 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--portal-line) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) > header > nav,
+body:not(.babel-page):not(.builder-page):not(.home-page) > header > .top,
+body:not(.babel-page):not(.builder-page):not(.home-page) > header nav.wrap {
+  width: min(1120px, calc(100% - 40px)) !important;
+  min-height: 62px !important;
+  margin-inline: auto !important;
+  padding: 8px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 18px !important;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) > header .brand,
+body:not(.babel-page):not(.builder-page):not(.home-page) > header .molly-global-brand {
+  color: var(--portal-text) !important;
+  font-size: .95rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -.025em !important;
+  text-decoration: none !important;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) > header .nav,
+body:not(.babel-page):not(.builder-page):not(.home-page) > header .navlinks,
+body:not(.babel-page):not(.builder-page):not(.home-page) > header .links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(8px, 1.4vw, 18px);
+  flex-wrap: wrap;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) > header .nav a:not(.btn),
+body:not(.babel-page):not(.builder-page):not(.home-page) > header .navlinks a:not(.btn),
+body:not(.babel-page):not(.builder-page):not(.home-page) > header .links a:not(.btn) {
+  color: var(--portal-muted) !important;
+  font-size: .8rem !important;
+  text-decoration: none !important;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) > header .nav a:hover,
+body:not(.babel-page):not(.builder-page):not(.home-page) > header .navlinks a:hover,
+body:not(.babel-page):not(.builder-page):not(.home-page) > header .links a:hover { color: var(--portal-text) !important; }
+body:not(.babel-page):not(.builder-page):not(.home-page) main {
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+  padding-top: clamp(28px, 4vw, 48px);
+  padding-bottom: 64px;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) main.wrap { width: min(1120px, calc(100% - 40px)); }
+body:not(.babel-page):not(.builder-page):not(.home-page) main > .wrap {
+  width: 100%;
+  max-width: none;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(.hero,.head,.page-head,.editor-heading,.section-head) {
+  max-width: 820px;
+  margin: 0 0 28px;
+  padding: 0 0 22px;
+  border-bottom: 1px solid var(--portal-line);
+  text-align: left;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(.hero,.head,.page-head) h1,
+body:not(.babel-page):not(.builder-page):not(.home-page) main > h1 {
+  margin: 0;
+  color: var(--portal-text) !important;
+  font-size: clamp(2rem, 4.2vw, 3.35rem) !important;
+  font-weight: 650 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.055em !important;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(.hero,.head,.page-head) p,
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(.lead,.subtitle,.description) {
+  max-width: 720px;
+  color: var(--portal-muted) !important;
+  font-size: .94rem !important;
+  line-height: 1.75 !important;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(.eyebrow,.kicker,.editor-kicker) {
+  color: var(--portal-muted) !important;
+  font-size: .68rem !important;
+  font-weight: 650 !important;
+  letter-spacing: .12em !important;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(.panel,.card,.section,.surface,.mini,.stat-card,.stat,.tile,.feature,.server-card,.bot-card,.profile-card,.content-card,.editor-group,.notice,.callout,.warning,.success,.info-card) {
+  background: var(--portal-surface) !important;
+  border: 1px solid var(--portal-line) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(.panel,.card,.surface,.mini,.stat-card,.stat,.tile,.feature,.server-card,.bot-card,.profile-card,.content-card,.editor-group,.info-card) {
+  padding: clamp(15px, 2vw, 22px) !important;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(.panel,.card,.section,.surface,.editor-group) + :is(.panel,.card,.section,.surface,.editor-group) {
+  margin-top: 16px;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(.layout,.grid,.grid2,.grid3,.form-grid,.overview-grid,.directory-grid,.feature-grid,.tiles,.stats,.team,.donate-grid,.server-grid,.home-service-grid) {
+  gap: clamp(12px, 1.6vw, 18px) !important;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) .layout {
+  align-items: start;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(.muted,.hint,.note,.subtle,.description,.subtitle,.empty,.status-sub) {
+  color: var(--portal-muted) !important;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(button,.btn,.button,a.action,[role=button]) {
+  min-height: 36px;
+  border-radius: 4px !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  font-weight: 600;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(.btn,.button,a.action) {
+  border: 1px solid var(--portal-line) !important;
+  background: var(--portal-surface-raised) !important;
+  color: var(--portal-text) !important;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(.btn,.button,a.action):hover {
+  border-color: #555b65 !important;
+  background: #292d34 !important;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(input,select,textarea) {
+  min-height: 38px;
+  border: 1px solid #3a3e46 !important;
+  border-radius: 4px !important;
+  background: #111316 !important;
+  color: var(--portal-text) !important;
+  box-shadow: none !important;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) textarea { min-height: 110px; }
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(label,.field label) {
+  color: #d4d6dc !important;
+  font-size: .82rem;
+  font-weight: 600;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(.field,.form-field) { gap: 7px; }
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(.stat,.stat-card,.detail-stat) {
+  border-radius: 4px !important;
+  text-align: left;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(.chip,.badge,.tag,.pill) {
+  border-radius: 3px !important;
+  background: #202329 !important;
+  border: 1px solid var(--portal-line) !important;
+  color: #c7c9cf !important;
+  box-shadow: none !important;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(.reveal,.dev,.feature,.stat-card,.server-card,.bot-card) {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(.server-list,.list,.command-list) {
+  gap: 8px;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(table,th,td) {
+  border-color: var(--portal-line) !important;
+}
+body:not(.babel-page):not(.builder-page):not(.home-page) :is(.profile-menu,.dropdown-menu,.popover,.modal,.modal-card) {
+  border: 1px solid var(--portal-line) !important;
+  border-radius: 5px !important;
+  background: var(--portal-surface) !important;
+  box-shadow: 0 14px 38px #0008 !important;
+}
+@media (max-width: 760px) {
+  body:not(.babel-page):not(.builder-page):not(.home-page) main,
+  body:not(.babel-page):not(.builder-page):not(.home-page) main.wrap {
+    width: calc(100% - 28px);
+    padding-top: 24px;
+    padding-bottom: 44px;
+  }
+  body:not(.babel-page):not(.builder-page):not(.home-page) > header > nav,
+  body:not(.babel-page):not(.builder-page):not(.home-page) > header > .top,
+  body:not(.babel-page):not(.builder-page):not(.home-page) > header nav.wrap {
+    width: calc(100% - 28px) !important;
+    gap: 8px !important;
+  }
+  body:not(.babel-page):not(.builder-page):not(.home-page) > header .navlinks a,
+  body:not(.babel-page):not(.builder-page):not(.home-page) > header .links a {
+    font-size: .72rem !important;
+  }
+  body:not(.babel-page):not(.builder-page):not(.home-page) :is(.layout,.overview-grid,.donate-grid) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body:not(.babel-page):not(.builder-page):not(.home-page) :is(.grid,.grid2,.grid3,.form-grid,.stats,.team,.server-grid,.directory-grid) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(.babel-page):not(.builder-page):not(.home-page) * { animation: none !important; transition: none !important; }
+}

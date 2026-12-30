@@ -1,0 +1,915 @@
+/* Molly — minimal cosmic presentation. Shared by every public page. */
+:root,
+:root[data-theme="light"] {
+  color-scheme: dark !important;
+  --bg: #000000 !important;
+  --panel: transparent !important;
+  --panel2: transparent !important;
+  --line: rgba(220, 225, 255, .13) !important;
+  --glass: transparent !important;
+  --shadow: none !important;
+  --ink: #f0f1f8 !important;
+  --text: #f0f1f8 !important;
+  --muted: #aaaebe !important;
+  --accent: #d5d9f5 !important;
+  --accent2: #b9c2e8 !important;
+  --pink: #d5d9f5 !important;
+  --purple: #b9c2e8 !important;
+  --violet: #9eaad7 !important;
+  --molly-block-bg: transparent !important;
+  --molly-block-border: transparent !important;
+  --molly-block-shadow: none !important;
+}
+
+html,
+html:root {
+  min-height: 100%;
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+  color-scheme: dark !important;
+}
+
+html body {
+  position: relative;
+  min-height: 100vh;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #f0f1f8 !important;
+  isolation: isolate;
+}
+
+/* A quiet star map: connected constellations and small distant stars. */
+html body::before {
+  content: "";
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  display: block !important;
+  pointer-events: none !important;
+  opacity: .96 !important;
+  background-color: transparent !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201600%20900'%3E%0A%3Cg%20fill%3D'none'%20stroke%3D'%238791b4'%20stroke-width%3D'1.15'%20stroke-opacity%3D'.40'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%0A%3Cpath%20d%3D'M120%20180%20L205%20240%20L300%20215%20L390%20290%20L485%20365%20L565%20330%20L650%20385'%2F%3E%0A%3Cpath%20d%3D'M205%20240%20L230%20125%20L315%2075%20L405%20110%20L390%20290'%2F%3E%0A%3Cpath%20d%3D'M825%20170%20L925%20215%20L1015%20185%20L1100%20265%20L1155%20365%20L1245%20330'%2F%3E%0A%3Cpath%20d%3D'M925%20215%20L960%2095%20L1055%2065%20L1130%20120%20L1100%20265'%2F%3E%0A%3Cpath%20d%3D'M1260%20580%20L1350%20525%20L1440%20565%20L1510%20500%20L1550%20420'%2F%3E%0A%3Cpath%20d%3D'M1260%20580%20L1325%20680%20L1435%20730%20L1510%20665%20L1440%20565'%2F%3E%0A%3Cpath%20d%3D'M580%20660%20L675%20600%20L760%20655%20L850%20610%20L930%20680'%2F%3E%0A%3Cpath%20d%3D'M675%20600%20L720%20500%20L810%20470%20L850%20610'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20fill%3D'%23e8eaff'%3E%0A%3Ccircle%20cx%3D'120'%20cy%3D'180'%20r%3D'2.7'%2F%3E%3Ccircle%20cx%3D'205'%20cy%3D'240'%20r%3D'2.2'%2F%3E%3Ccircle%20cx%3D'300'%20cy%3D'215'%20r%3D'2.2'%2F%3E%3Ccircle%20cx%3D'390'%20cy%3D'290'%20r%3D'2.5'%2F%3E%3Ccircle%20cx%3D'485'%20cy%3D'365'%20r%3D'2.3'%2F%3E%3Ccircle%20cx%3D'565'%20cy%3D'330'%20r%3D'2.1'%2F%3E%3Ccircle%20cx%3D'650'%20cy%3D'385'%20r%3D'2.4'%2F%3E%0A%3Ccircle%20cx%3D'230'%20cy%3D'125'%20r%3D'2.1'%2F%3E%3Ccircle%20cx%3D'315'%20cy%3D'75'%20r%3D'2.5'%2F%3E%3Ccircle%20cx%3D'405'%20cy%3D'110'%20r%3D'2.1'%2F%3E%0A%3Ccircle%20cx%3D'825'%20cy%3D'170'%20r%3D'2.3'%2F%3E%3Ccircle%20cx%3D'925'%20cy%3D'215'%20r%3D'2.4'%2F%3E%3Ccircle%20cx%3D'1015'%20cy%3D'185'%20r%3D'2.2'%2F%3E%3Ccircle%20cx%3D'1100'%20cy%3D'265'%20r%3D'2.6'%2F%3E%3Ccircle%20cx%3D'1155'%20cy%3D'365'%20r%3D'2.3'%2F%3E%3Ccircle%20cx%3D'1245'%20cy%3D'330'%20r%3D'2.1'%2F%3E%0A%3Ccircle%20cx%3D'960'%20cy%3D'95'%20r%3D'2.1'%2F%3E%3Ccircle%20cx%3D'1055'%20cy%3D'65'%20r%3D'2.4'%2F%3E%3Ccircle%20cx%3D'1130'%20cy%3D'120'%20r%3D'2.2'%2F%3E%0A%3Ccircle%20cx%3D'1260'%20cy%3D'580'%20r%3D'2.2'%2F%3E%3Ccircle%20cx%3D'1350'%20cy%3D'525'%20r%3D'2.6'%2F%3E%3Ccircle%20cx%3D'1440'%20cy%3D'565'%20r%3D'2.3'%2F%3E%3Ccircle%20cx%3D'1510'%20cy%3D'500'%20r%3D'2.4'%2F%3E%3Ccircle%20cx%3D'1550'%20cy%3D'420'%20r%3D'2.2'%2F%3E%0A%3Ccircle%20cx%3D'1325'%20cy%3D'680'%20r%3D'2.1'%2F%3E%3Ccircle%20cx%3D'1435'%20cy%3D'730'%20r%3D'2.6'%2F%3E%3Ccircle%20cx%3D'1510'%20cy%3D'665'%20r%3D'2.2'%2F%3E%0A%3Ccircle%20cx%3D'580'%20cy%3D'660'%20r%3D'2.4'%2F%3E%3Ccircle%20cx%3D'675'%20cy%3D'600'%20r%3D'2.3'%2F%3E%3Ccircle%20cx%3D'760'%20cy%3D'655'%20r%3D'2.1'%2F%3E%3Ccircle%20cx%3D'850'%20cy%3D'610'%20r%3D'2.5'%2F%3E%3Ccircle%20cx%3D'930'%20cy%3D'680'%20r%3D'2.2'%2F%3E%0A%3Ccircle%20cx%3D'720'%20cy%3D'500'%20r%3D'2.2'%2F%3E%3Ccircle%20cx%3D'810'%20cy%3D'470'%20r%3D'2.4'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"),
+    radial-gradient(1.4px 1.4px at 8% 12%, rgba(245,247,255,.85) 98%, transparent),
+    radial-gradient(1px 1px at 18% 72%, rgba(220,228,255,.72) 98%, transparent),
+    radial-gradient(1.6px 1.6px at 29% 42%, rgba(245,247,255,.75) 98%, transparent),
+    radial-gradient(1px 1px at 38% 85%, rgba(220,228,255,.7) 98%, transparent),
+    radial-gradient(1.4px 1.4px at 48% 18%, rgba(245,247,255,.8) 98%, transparent),
+    radial-gradient(1px 1px at 57% 52%, rgba(220,228,255,.68) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 67% 9%, rgba(245,247,255,.8) 98%, transparent),
+    radial-gradient(1px 1px at 76% 82%, rgba(220,228,255,.68) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 87% 33%, rgba(245,247,255,.82) 98%, transparent),
+    radial-gradient(1px 1px at 94% 68%, rgba(220,228,255,.72) 98%, transparent);
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Remove seasonal overlays and ornamental glow effects. */
+#molly-cosmic-meteors,
+.glow,
+[class*="glow-orb"],
+[class*="ambient-glow"] {
+  display: none !important;
+  opacity: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* Headers and navigation stay transparent and light. */
+html body header,
+html body nav,
+html body footer,
+html body .top,
+html body .nav,
+html body .subnav,
+html body .links,
+html body .navlinks {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* All page containers are plain content, never cards or filled panels. */
+html body main,
+html body main > *,
+html body main :is(div, section, article, aside, li, details, fieldset, figure, pre),
+html body :is(
+  .card, .panel, .tile, .server-card, .stat-card, .category-card, .chart-wrap,
+  .user-summary, .preview, .placeholder-item, .toast, .notice, .background-preview,
+  .feature, .dev, .status-section, .status-panel, .status-extra-card, .command-item,
+  .closing-card, .moon-phase-widget, .connections-card, .connection-user,
+  .race-panel, .profile-data-item, .race-slot, .race-roll-results, .race-replace-panel,
+  .race-result-option, .race-replace-option, .race-essence-pill, .race-catalog-item,
+  .command, .mini, .note, .warning, .success, .callout, .toc, .side, .art,
+  .donor-empty, .empty, .question, .faq details, .profile-menu, .bot, .tag, .chip,
+  .section, .settings-group, .profile-editor, .post, .stat, .form-section,
+  .guild-card, .server-tile, .overview-card, .info-card, .directory-card,
+  .faq-item, .molly-page-info, .molly-info-card
+),
+html body [role="dialog"],
+html body dialog,
+html body [class*="modal-card"],
+html body [class*="popup-card"],
+html body [class*="dialog-card"],
+html body #server-modal-card,
+html body #molly-cookie-card,
+html body #molly-diary-card,
+html body #molly-diary-paper {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Remove decorative surfaces generated by pseudo-elements on content blocks. */
+html body main :is(div, section, article, aside, li, details)::before,
+html body main :is(div, section, article, aside, li, details)::after,
+html body :is(
+  .card, .panel, .tile, .server-card, .stat-card, .category-card,
+  .feature, .dev, .notice, .preview, .mini, .command, .section,
+  .settings-group, .profile-editor, .post, .info-card, .directory-card
+)::before,
+html body :is(
+  .card, .panel, .tile, .server-card, .stat-card, .category-card,
+  .feature, .dev, .notice, .preview, .mini, .command, .section,
+  .settings-group, .profile-editor, .post, .info-card, .directory-card
+)::after {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Buttons are labels with actions: no fill, border, shadow or button-shaped box. */
+html body button,
+html body input[type="button"],
+html body input[type="submit"],
+html body input[type="reset"],
+html body .btn,
+html body .nav-cta,
+html body .button,
+html body a[class*="button"],
+html body a[class*="btn"],
+html body a[role="button"],
+html body [role="button"],
+html body summary[role="button"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  cursor: pointer !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+html body button:hover,
+html body input[type="button"]:hover,
+html body input[type="submit"]:hover,
+html body input[type="reset"]:hover,
+html body .btn:hover,
+html body .nav-cta:hover,
+html body .button:hover,
+html body a[class*="button"]:hover,
+html body a[class*="btn"]:hover,
+html body a[role="button"]:hover,
+html body [role="button"]:hover {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  opacity: .76 !important;
+  text-decoration: underline !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+html body button:focus-visible,
+html body input[type="button"]:focus-visible,
+html body input[type="submit"]:focus-visible,
+html body input[type="reset"]:focus-visible,
+html body .btn:focus-visible,
+html body a[role="button"]:focus-visible,
+html body [role="button"]:focus-visible {
+  outline: 1px dotted currentColor !important;
+  outline-offset: 4px !important;
+  text-decoration: underline !important;
+}
+
+html body button:disabled,
+html body input:disabled,
+html body [aria-disabled="true"] {
+  opacity: .42 !important;
+  cursor: not-allowed !important;
+}
+
+/* Keep form fields usable without returning to filled cards. */
+html body input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+html body textarea,
+html body select {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(220,225,255,.28) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #f0f1f8 !important;
+}
+
+html body input:focus,
+html body textarea:focus,
+html body select:focus {
+  outline: 1px solid rgba(210,218,255,.5) !important;
+  outline-offset: 3px !important;
+}
+
+html body input::placeholder,
+html body textarea::placeholder {
+  color: #858ba0 !important;
+}
+
+/* Text and code remain readable without chips, gradient titles or text panels. */
+html body .gradient-text,
+html body .brand span {
+  background: none !important;
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: #f0f1f8 !important;
+  text-shadow: none !important;
+}
+
+html body h1,
+html body h2,
+html body h3,
+html body h4,
+html body strong,
+html body .brand,
+html body .eyebrow {
+  text-shadow: none !important;
+}
+
+html body p,
+html body li,
+html body td,
+html body .muted,
+html body .lead {
+  color: #b8bdce !important;
+}
+
+html body a {
+  color: #d8dcf2 !important;
+  text-decoration-color: rgba(216,220,242,.45);
+}
+
+html body code,
+html body pre,
+html body table,
+html body th,
+html body td {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html body code,
+html body pre {
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+html body table th,
+html body table td {
+  border-color: rgba(220,225,255,.13) !important;
+}
+
+/* Dialog backdrops remain legible; their inner panels do not regain a surface. */
+html body #molly-cookie-backdrop,
+html body #molly-release-backdrop,
+html body #server-modal {
+  background: rgba(0,0,0,.78) !important;
+  backdrop-filter: blur(3px) !important;
+}
+
+/* Preserve visible keyboard focus and respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Molly cosmic minimal: final override for page-specific and inline component skins. */
+:root,
+html,
+html[data-theme="light"],
+html[data-theme="dark"] {
+  color-scheme: dark !important;
+  --bg: #000000 !important;
+  --panel: transparent !important;
+  --panel2: transparent !important;
+  --glass: transparent !important;
+  --line: transparent !important;
+  --shadow: none !important;
+  --ink: #f2f3fa !important;
+  --text: #f2f3fa !important;
+  --muted: #aeb4c6 !important;
+  --accent: #d8def8 !important;
+  --accent2: #c4cbe8 !important;
+  --pink: #d8def8 !important;
+  --purple: #c4cbe8 !important;
+  --violet: #aeb9e4 !important;
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+
+html,
+html body {
+  min-height: 100%;
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+
+html body {
+  color: #f2f3fa !important;
+  isolation: isolate !important;
+}
+
+/* Keep only the black sky and the constellation map behind the whole site. */
+html body::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  display: block !important;
+  pointer-events: none !important;
+  opacity: .96 !important;
+  background-color: transparent !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201600%20900'%3E%3Cg%20fill%3D'none'%20stroke%3D'%2395a1d0'%20stroke-width%3D'1.2'%20stroke-opacity%3D'.42'%20stroke-linecap%3D'round'%3E%3Cpath%20d%3D'M90%20220%20L180%20150%20L280%20195%20L365%20115%20L470%20155%20L555%20245%20L660%20205'%2F%3E%3Cpath%20d%3D'M180%20150%20L205%2055%20L300%2045%20L365%20115'%2F%3E%3Cpath%20d%3D'M800%20125%20L895%20190%20L1000%20145%20L1100%20215%20L1190%20155%20L1290%20215'%2F%3E%3Cpath%20d%3D'M895%20190%20L920%2090%20L1025%2055%20L1100%20215'%2F%3E%3Cpath%20d%3D'M210%20635%20L300%20570%20L390%20615%20L490%20535%20L590%20610%20L700%20565'%2F%3E%3Cpath%20d%3D'M300%20570%20L325%20465%20L425%20420%20L490%20535'%2F%3E%3Cpath%20d%3D'M900%20645%20L995%20570%20L1090%20615%20L1190%20535%20L1290%20600%20L1400%20545%20L1510%20605'%2F%3E%3Cpath%20d%3D'M1090%20615%20L1115%20505%20L1210%20465%20L1290%20600'%2F%3E%3C/g%3E%3Cg%20fill%3D'%23eef1ff'%3E%3Ccircle%20cx%3D'90'%20cy%3D'220'%20r%3D'2.8'/%3E%3Ccircle%20cx%3D'180'%20cy%3D'150'%20r%3D'2.5'/%3E%3Ccircle%20cx%3D'280'%20cy%3D'195'%20r%3D'2.3'/%3E%3Ccircle%20cx%3D'365'%20cy%3D'115'%20r%3D'2.8'/%3E%3Ccircle%20cx%3D'470'%20cy%3D'155'%20r%3D'2.3'/%3E%3Ccircle%20cx%3D'555'%20cy%3D'245'%20r%3D'2.6'/%3E%3Ccircle%20cx%3D'660'%20cy%3D'205'%20r%3D'2.3'/%3E%3Ccircle%20cx%3D'205'%20cy%3D'55'%20r%3D'2.4'/%3E%3Ccircle%20cx%3D'300'%20cy%3D'45'%20r%3D'2.5'/%3E%3Ccircle%20cx%3D'800'%20cy%3D'125'%20r%3D'2.6'/%3E%3Ccircle%20cx%3D'895'%20cy%3D'190'%20r%3D'2.6'/%3E%3Ccircle%20cx%3D'1000'%20cy%3D'145'%20r%3D'2.4'/%3E%3Ccircle%20cx%3D'1100'%20cy%3D'215'%20r%3D'2.8'/%3E%3Ccircle%20cx%3D'1190'%20cy%3D'155'%20r%3D'2.4'/%3E%3Ccircle%20cx%3D'1290'%20cy%3D'215'%20r%3D%272.6%27/%3E%3Ccircle%20cx%3D'920'%20cy%3D'90'%20r%3D'2.3'/%3E%3Ccircle%20cx%3D'1025'%20cy%3D'55'%20r%3D'2.6'/%3E%3Ccircle%20cx%3D'210'%20cy%3D'635'%20r%3D'2.5'/%3E%3Ccircle%20cx%3D'300'%20cy%3D'570'%20r%3D'2.5'/%3E%3Ccircle%20cx%3D'390'%20cy%3D'615'%20r%3D'2.4'/%3E%3Ccircle%20cx%3D'490'%20cy%3D'535'%20r%3D'2.7'/%3E%3Ccircle%20cx%3D'590'%20cy%3D'610'%20r%3D'2.4'/%3E%3Ccircle%20cx%3D'700'%20cy%3D'565'%20r%3D'2.5'/%3E%3Ccircle%20cx%3D'325'%20cy%3D'465'%20r%3D'2.3'/%3E%3Ccircle%20cx%3D'425'%20cy%3D'420'%20r%3D'2.5'/%3E%3Ccircle%20cx%3D'900'%20cy%3D'645'%20r%3D'2.5'/%3E%3Ccircle%20cx%3D'995'%20cy%3D'570'%20r%3D'2.4'/%3E%3Ccircle%20cx%3D'1090'%20cy%3D'615'%20r%3D'2.6'/%3E%3Ccircle%20cx%3D'1190'%20cy%3D'535'%20r%3D'2.7'/%3E%3Ccircle%20cx%3D'1290'%20cy%3D'600'%20r%3D'2.4'/%3E%3Ccircle%20cx%3D'1400'%20cy%3D'545'%20r%3D'2.6'/%3E%3Ccircle%20cx%3D'1510'%20cy%3D'605'%20r%3D'2.7'/%3E%3Ccircle%20cx%3D'1115'%20cy%3D'505'%20r%3D'2.4'/%3E%3Ccircle%20cx%3D'1210'%20cy%3D'465'%20r%3D'2.5'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(1.5px 1.5px at 7% 13%, #f4f6ff 98%, transparent),
+    radial-gradient(1px 1px at 14% 84%, #dce3ff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 24% 47%, #f4f6ff 98%, transparent),
+    radial-gradient(1px 1px at 34% 25%, #dce3ff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 44% 76%, #f4f6ff 98%, transparent),
+    radial-gradient(1px 1px at 53% 11%, #dce3ff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 62% 43%, #f4f6ff 98%, transparent),
+    radial-gradient(1px 1px at 73% 88%, #dce3ff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 82% 29%, #f4f6ff 98%, transparent),
+    radial-gradient(1px 1px at 94% 72%, #dce3ff 98%, transparent) !important;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Remove every decorative surface, including classes that older pages invented locally. */
+html body * {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: transparent !important;
+}
+
+/* Decorative pseudo-elements must not recreate a card, pill or colored button. */
+html body *::before,
+html body *::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+/* Buttons and button-like links keep only their readable, clickable labels. */
+html body button,
+html body input[type="button"],
+html body input[type="submit"],
+html body input[type="reset"],
+html body .btn,
+html body .button,
+html body .nav-cta,
+html body a[class*="button"],
+html body a[class*="btn"],
+html body a[role="button"],
+html body [role="button"],
+html body summary[role="button"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+html body button:hover,
+html body input[type="button"]:hover,
+html body input[type="submit"]:hover,
+html body input[type="reset"]:hover,
+html body .btn:hover,
+html body .button:hover,
+html body .nav-cta:hover,
+html body a[role="button"]:hover,
+html body [role="button"]:hover {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  opacity: .76 !important;
+  text-decoration: underline !important;
+  transform: none !important;
+}
+
+/* Neutralize gradient lettering so no text disappears on a flat black canvas. */
+html body .gradient,
+html body .gradient-text,
+html body [class*="gradient-text"],
+html body .brand,
+html body .brand span {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #f2f3fa !important;
+  color: #f2f3fa !important;
+  text-shadow: none !important;
+}
+
+/* Keep modal scrims dark while their dialog contents remain unboxed. */
+html body #molly-cookie-backdrop,
+html body #molly-release-backdrop,
+html body #server-modal,
+html body .connections-modal {
+  background: rgba(0,0,0,.82) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Retain clear keyboard focus without restoring button shapes. */
+html body button:focus-visible,
+html body input:focus-visible,
+html body a:focus-visible,
+html body [role="button"]:focus-visible {
+  outline: 1px dotted currentColor !important;
+  outline-offset: 4px !important;
+}
+
+
+
+/* Opaque black surfaces are reserved for the diary and modal windows. */
+html body #molly-diary-backdrop,
+html body #molly-cookie-backdrop,
+html body #molly-release-backdrop,
+html body #server-modal,
+html body .connections-modal {
+  background: rgba(0,0,0,.94) !important;
+  background-color: rgba(0,0,0,.94) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html body #molly-diary-card,
+html body #molly-diary-paper,
+html body #molly-cookie-card,
+html body #molly-release-card,
+html body #server-modal-card,
+html body .connections-card,
+html body .pet-modal-inner,
+html body .race-catalog-inner,
+html body .developer-metrics-modal,
+html body [class*="modal-card"],
+html body [class*="modal-inner"],
+html body [class*="popup-card"],
+html body [class*="dialog-card"] {
+  background: #050505 !important;
+  background-color: #050505 !important;
+  background-image: none !important;
+  color: #f2f3fa !important;
+  border-color: rgba(220,225,255,.18) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Any custom native dialog also uses an opaque black sheet, never the starfield. */
+html body dialog,
+html body [role="dialog"] > section,
+html body [role="dialog"] > article,
+html body [role="dialog"] > .modal-content,
+html body [role="dialog"] > .modal-inner {
+  background: #050505 !important;
+  background-color: #050505 !important;
+  background-image: none !important;
+  color: #f2f3fa !important;
+  border-color: rgba(220,225,255,.18) !important;
+  box-shadow: none !important;
+}
+
+/* Preserve readable diary typography on its black paper. */
+html body #molly-diary-paper :is(h1,h2,h3,h4,p,span,div),
+html body #molly-diary-paper #molly-diary-kicker,
+html body #molly-diary-paper #molly-diary-title,
+html body #molly-diary-paper #molly-diary-intro,
+html body #molly-diary-paper #molly-diary-entry-title,
+html body #molly-diary-paper #molly-diary-entry,
+html body #molly-diary-paper #molly-diary-page {
+  color: #e5e7f0 !important;
+  -webkit-text-fill-color: #e5e7f0 !important;
+}
+
+/* Modal content may scroll, but it stays on a solid black surface. */
+html body #molly-diary-card,
+html body #molly-cookie-card,
+html body #server-modal-card,
+html body .connections-card,
+html body dialog,
+html body [class*="modal-inner"],
+html body [class*="modal-card"] {
+  overflow: auto;
+  scrollbar-color: #555 #050505;
+}
+
+
+/* Soft distant stars beneath the animated, atlas-style constellation layer. */
+html body::before {
+  z-index: -1 !important;
+  background-image:
+    radial-gradient(1.5px 1.5px at 5% 9%, rgba(246,248,255,.88) 98%, transparent),
+    radial-gradient(1px 1px at 13% 38%, rgba(213,224,255,.72) 98%, transparent),
+    radial-gradient(1.3px 1.3px at 21% 79%, rgba(246,248,255,.78) 98%, transparent),
+    radial-gradient(1px 1px at 32% 18%, rgba(213,224,255,.68) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 43% 57%, rgba(246,248,255,.82) 98%, transparent),
+    radial-gradient(1px 1px at 52% 88%, rgba(213,224,255,.7) 98%, transparent),
+    radial-gradient(1.4px 1.4px at 61% 27%, rgba(246,248,255,.8) 98%, transparent),
+    radial-gradient(1px 1px at 72% 69%, rgba(213,224,255,.7) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 83% 13%, rgba(246,248,255,.84) 98%, transparent),
+    radial-gradient(1px 1px at 94% 47%, rgba(213,224,255,.72) 98%, transparent) !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  pointer-events: none !important;
+}
+
+#molly-cosmic-sky {
+  display: block !important;
+  visibility: visible !important;
+  opacity: .94 !important;
+  pointer-events: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body::before,
+  #molly-cosmic-sky {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+
+/* Absolute button-state reset: hover/focus/active must never restore a surface or glow. */
+html body :is(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  a,
+  .btn,
+  .button,
+  .nav-cta,
+  .nav-icon,
+  .icon-link,
+  [role="button"],
+  summary
+):is(:hover, :active, :focus) {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  outline: none !important;
+  opacity: .78 !important;
+  text-decoration: underline !important;
+  text-decoration-color: currentColor !important;
+  transform: none !important;
+}
+
+html body :is(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  a,
+  .btn,
+  .button,
+  .nav-cta,
+  .nav-icon,
+  .icon-link,
+  [role="button"],
+  summary
+):is(:hover, :active, :focus)::before,
+html body :is(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  a,
+  .btn,
+  .button,
+  .nav-cta,
+  .nav-icon,
+  .icon-link,
+  [role="button"],
+  summary
+):is(:hover, :active, :focus)::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+html body :is(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  a,
+  .btn,
+  .button,
+  .nav-cta,
+  .nav-icon,
+  .icon-link,
+  [role="button"],
+  summary
+):focus-visible {
+  outline: 1px dotted currentColor !important;
+  outline-offset: 4px !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  text-decoration: underline !important;
+}
+
+
+
+/* Keep the page in one horizontal scroll context so the top navigation can stick. */
+html,
+html body {
+  overflow-x: clip !important;
+}
+
+html body > header.molly-site-header {
+  position: static !important;
+  top: auto !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 10000 !important;
+  align-self: flex-start !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  transform: none !important;
+  contain: none !important;
+}
+
+/* No zooming the sky when scrolling: its position may drift, its scale stays fixed. */
+#molly-cosmic-sky,
+html body::before {
+  scale: 1 !important;
+  zoom: 1 !important;
+}
+
+/* Remove hover flashes, lifts and glow from content blocks and section controls. */
+html body main :is(
+  section, article, aside, .card, .panel, .tile, .feature, .stat-card,
+  .category-card, .server-card, .info-card, .molly-page-info, .molly-info-card,
+  .settings-group, .profile-editor, .post, .command, .mini, .notice, .callout,
+  .warning, .success, .faq-item, .section, .widget, .chart-wrap, .guild-card
+):is(:hover, :focus, :active) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  outline: none !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+html body main :is(
+  section, article, aside, .card, .panel, .tile, .feature, .stat-card,
+  .category-card, .server-card, .info-card, .molly-page-info, .molly-info-card,
+  .settings-group, .profile-editor, .post, .command, .mini, .notice, .callout,
+  .warning, .success, .faq-item, .section, .widget, .chart-wrap, .guild-card
+):is(:hover, :focus, :active)::before,
+html body main :is(
+  section, article, aside, .card, .panel, .tile, .feature, .stat-card,
+  .category-card, .server-card, .info-card, .molly-page-info, .molly-info-card,
+  .settings-group, .profile-editor, .post, .command, .mini, .notice, .callout,
+  .warning, .success, .faq-item, .section, .widget, .chart-wrap, .guild-card
+):is(:hover, :focus, :active)::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Prevent inherited hover rules from changing button size or adding visual flashes. */
+html body :is(button, a, [role="button"], summary, .btn, .button):is(:hover, :active) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* Star twinkling is driven by steady opacity changes, not scale changes. */
+@media (prefers-reduced-motion: reduce) {
+  html body > header.molly-site-header {
+    position: static !important;
+  }
+  #molly-cosmic-sky,
+  html body::before {
+    scale: 1 !important;
+    zoom: 1 !important;
+  }
+}
+
+
+/* Global block hover reset, including pages whose sections sit outside main. */
+html body :is(
+  section, article, aside, .card, .panel, .tile, .feature, .stat-card,
+  .category-card, .server-card, .info-card, .molly-page-info, .molly-info-card,
+  .settings-group, .profile-editor, .post, .command, .mini, .notice, .callout,
+  .warning, .success, .faq-item, .section, .widget, .chart-wrap, .guild-card,
+  .server-tile, .overview-card, .directory-card, .status-panel, .profile-menu
+):is(:hover, :active, :focus) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  outline: none !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+html body :is(
+  section, article, aside, .card, .panel, .tile, .feature, .stat-card,
+  .category-card, .server-card, .info-card, .molly-page-info, .molly-info-card,
+  .settings-group, .profile-editor, .post, .command, .mini, .notice, .callout,
+  .warning, .success, .faq-item, .section, .widget, .chart-wrap, .guild-card,
+  .server-tile, .overview-card, .directory-card, .status-panel, .profile-menu
+):is(:hover, :active, :focus)::before,
+html body :is(
+  section, article, aside, .card, .panel, .tile, .feature, .stat-card,
+  .category-card, .server-card, .info-card, .molly-page-info, .molly-info-card,
+  .settings-group, .profile-editor, .post, .command, .mini, .notice, .callout,
+  .warning, .success, .faq-item, .section, .widget, .chart-wrap, .guild-card,
+  .server-tile, .overview-card, .directory-card, .status-panel, .profile-menu
+):is(:hover, :active, :focus)::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+html body > header.molly-site-header,
+html body > header.molly-site-header:hover {
+  position: static !important;
+  top: auto !important;
+  z-index: 10000 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+
+/* Presentación editorial: navegación normal y contenido sin tarjetas pesadas. */
+html,
+html body {
+  overflow-x: clip !important;
+}
+
+html body > header,
+html body > header.molly-site-header {
+  position: static !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  z-index: 1000 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  transform: none !important;
+  contain: none !important;
+}
+
+html body main :is(
+  section, article, aside, .card, .panel, .tile, .feature, .stat-card,
+  .category-card, .server-card, .info-card, .molly-page-info, .molly-info-card,
+  .settings-group, .profile-editor, .post, .command, .mini, .section,
+  .section-card, .widget, .chart-wrap, .guild-card, .server-tile,
+  .overview-card, .directory-card, .status-panel, .race-panel,
+  .connection-card, .race-slot, .race-roll-results, .form-section, .faq-item
+) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html body main :is(
+  .card, .panel, .tile, .feature, .stat-card, .category-card,
+  .server-card, .info-card, .molly-page-info, .molly-info-card,
+  .settings-group, .profile-editor, .post, .command, .mini,
+  .section-card, .widget, .guild-card, .server-tile, .overview-card,
+  .directory-card, .status-panel, .race-panel, .connection-card,
+  .race-slot, .race-roll-results, .form-section, .faq-item
+) {
+  padding-block: clamp(12px, 1.5vw, 18px) !important;
+  border-bottom: 1px solid rgba(220, 225, 255, .09) !important;
+}
+
+html body main :is(h1, h2, h3, h4) {
+  letter-spacing: -.035em;
+  text-shadow: none !important;
+}
+
+html body main h1 {
+  font-size: clamp(1.9rem, 4.8vw, 3.5rem);
+}
+
+html body main p {
+  line-height: 1.7;
+}
+
+html body main :is(.card, .panel, .feature, .tile, .server-card):is(:hover, :focus, :active) {
+  background: transparent !important;
+  border-color: rgba(220, 225, 255, .09) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+}

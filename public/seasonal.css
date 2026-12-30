@@ -1,0 +1,1062 @@
+:root{
+ --molly-block-bg:rgba(31,22,43,.82);
+ --molly-block-border:rgba(242,222,255,.22);
+ --molly-block-shadow:0 16px 42px rgba(5,2,14,.34);
+ --molly-season-accent:#e8a8d8;
+ --molly-season-background:url("/assets/winter.webp");
+ --molly-season-image:var(--molly-season-background);
+ --molly-season-tint:rgba(160,190,255,.08);
+}
+html[data-season="winter"]{--molly-season-tint:rgba(180,215,255,.12)}
+html[data-season="spring"]{--molly-season-tint:rgba(255,170,220,.10)}
+html[data-season="summer"]{--molly-season-tint:rgba(255,210,120,.10)}
+html[data-season="autumn"]{--molly-season-tint:rgba(220,135,75,.12)
+}
+html,body{width:100%;max-width:100%;min-height:100%;overflow-x:clip!important}
+html{
+ background-color:#10091e!important;background-image:none!important;
+ background-attachment:fixed!important;
+}
+body{position:relative;isolation:isolate;min-height:100vh;background:transparent!important}
+body::before{
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background-image:linear-gradient(180deg,rgba(12,8,20,.72),rgba(12,8,20,.82)),radial-gradient(ellipse at 12% 8%,var(--molly-season-tint),transparent 42%),var(--molly-season-image)!important;
+ background-position:center,center,center!important;background-size:cover,cover,cover!important;background-repeat:no-repeat!important;
+ transition:background-image .5s ease;
+}
+#molly-seasonal-particles{position:fixed;inset:0;z-index:0;pointer-events:none;contain:strict}
+#molly-season-particles{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden;contain:strict}
+.molly-season-particle{position:absolute;top:-12vh;left:var(--x);font-size:var(--size);opacity:0;animation:molly-season-fall var(--duration) linear var(--delay) infinite;will-change:transform,opacity;filter:drop-shadow(0 2px 5px #0002)}
+@keyframes molly-season-fall{0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}10%{opacity:var(--alpha)}90%{opacity:var(--alpha)}100%{transform:translate3d(var(--drift),115vh,0) rotate(var(--spin));opacity:0}}
+html[data-animation="none"] #molly-season-particles{display:none!important}
+body>header,body>main,body>footer,main,.wrap,.site-shell{position:relative;z-index:1}
+body>header.molly-site-header{position:static!important;top:auto!important;z-index:1000!important}
+main{min-width:0;max-width:100%;background:transparent!important}
+main>*{min-width:0;max-width:100%}
+main :is(article,.panel,.card,.section,.section-card,.feature,.tile,.settings-group,.profile-editor,.post,.category-card,.stat-card,.server-card,.info-card,.notice,.callout,.warning,.success,.chart-wrap,.closing-card,.race-panel,.form-section,.guild-card,.server-tile,.overview-card,.stat){
+ background:var(--molly-block-bg)!important;
+ border:1px solid var(--molly-block-border)!important;
+ box-shadow:var(--molly-block-shadow)!important;
+ backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px);
+ border-radius:16px
+}
+.molly-page-info,.molly-info-card{
+ background:var(--molly-block-bg)!important;border-color:var(--molly-block-border)!important;
+ box-shadow:var(--molly-block-shadow)!important;backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px)
+}
+button,.btn,.button,input[type=button],input[type=submit]{
+ border:1px solid color-mix(in srgb,var(--molly-season-accent) 45%,#ffffff28);
+ border-radius:12px;
+ background:linear-gradient(135deg,color-mix(in srgb,var(--molly-season-accent) 26%,#271a36),rgba(32,22,45,.92));
+ color:#fff5ff;box-shadow:0 7px 20px #05020d35;
+ transition:transform .17s ease,border-color .17s ease,background .17s ease,box-shadow .17s ease
+}
+button:not(:disabled):hover,.btn:not(:disabled):hover,.button:not([aria-disabled=true]):hover,input[type=button]:hover,input[type=submit]:hover{
+ transform:translateY(-2px);border-color:var(--molly-season-accent);
+ background:linear-gradient(135deg,color-mix(in srgb,var(--molly-season-accent) 38%,#332040),rgba(45,29,61,.97));
+ box-shadow:0 0 0 3px color-mix(in srgb,var(--molly-season-accent) 15%,transparent),0 10px 26px #05020d45
+}
+button:disabled,.btn:disabled{opacity:.55;cursor:not-allowed}
+input,textarea,select{accent-color:var(--molly-season-accent)}
+.molly-enter{opacity:1;transform:none;transition:none}
+@media(max-width:760px){html{background-attachment:scroll!important}main{min-width:0}main>*{max-width:100%}}
+@media(prefers-reduced-motion:reduce){
+ #molly-seasonal-particles{display:none!important}
+ *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+
+
+/* BIXIE · estilo minimalista dibujado */
+:root{
+  color-scheme:dark!important;
+  --bg:#111522!important;
+  --panel:#1b2032!important;
+  --panel2:#22243c!important;
+  --ink:#edf7fb!important;
+  --text:#edf7fb!important;
+  --muted:#b8c4d7!important;
+  --accent:#75dfd2!important;
+  --accent2:#aa9af2!important;
+  --pink:#75dfd2!important;
+  --purple:#aa9af2!important;
+  --violet:#8275e8!important;
+  --line:rgba(173,190,226,.19)!important;
+  --glass:rgba(130,220,215,.055)!important;
+  --molly-season-accent:#75dfd2;
+  --molly-block-bg:rgba(25,31,49,.74);
+  --molly-block-border:rgba(143,173,223,.22);
+  --molly-block-shadow:none;
+}
+body{
+  color:#edf7fb!important;
+  background:#111522!important;
+}
+body::before{
+  background-image:
+    linear-gradient(180deg,rgba(13,18,31,.55),rgba(14,17,34,.69)),
+    radial-gradient(ellipse at 14% 12%,rgba(91,220,207,.13),transparent 43%),
+    radial-gradient(ellipse at 88% 36%,rgba(150,119,235,.16),transparent 44%),
+    var(--molly-season-image)!important;
+  background-position:center,center,center,center!important;
+  background-size:cover,cover,cover,cover!important;
+  filter:saturate(.78);
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.22;
+  mix-blend-mode:screen;
+  background-image:
+    linear-gradient(120deg,rgba(92,225,211,.13),rgba(155,130,239,.08)),
+    none;
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  filter:saturate(.72) hue-rotate(12deg);
+}
+a{color:#83e2d7}
+a:hover{color:#b6a9ff}
+main :is(article,.panel,.card,.section,.section-card,.feature,.tile,.settings-group,.profile-editor,.post,.category-card,.stat-card,.server-card,.info-card,.notice,.callout,.warning,.success,.chart-wrap,.closing-card,.race-panel,.form-section,.guild-card,.server-tile,.overview-card,.stat){
+  background:var(--molly-block-bg)!important;
+  border:1px solid var(--molly-block-border)!important;
+  box-shadow:none!important;
+  border-radius:15px!important;
+  backdrop-filter:blur(9px);
+  -webkit-backdrop-filter:blur(9px);
+}
+.molly-page-info,.molly-info-card{
+  background:rgba(28,35,54,.82)!important;
+  border-color:var(--molly-block-border)!important;
+  border-radius:13px!important;
+  box-shadow:none!important;
+}
+button,.btn,.button,input[type=button],input[type=submit],.nav-cta{
+  border:1px solid rgba(125,220,213,.28)!important;
+  border-radius:12px!important;
+  background:linear-gradient(125deg,rgba(77,190,184,.20),rgba(130,111,221,.22))!important;
+  color:#effbff!important;
+  box-shadow:none!important;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease!important;
+}
+button:not(:disabled):hover,.btn:not(:disabled):hover,.button:not([aria-disabled=true]):hover,input[type=button]:hover,input[type=submit]:hover,.nav-cta:hover{
+  border-color:rgba(126,226,217,.68)!important;
+  background:linear-gradient(125deg,rgba(77,190,184,.30),rgba(145,122,235,.32))!important;
+  box-shadow:0 0 0 2px rgba(117,223,210,.08)!important;
+  transform:translateY(-1px);
+}
+.btn.secondary{
+  border-color:var(--line)!important;
+  background:rgba(255,255,255,.035)!important;
+  color:#dbe7f5!important;
+}
+input,textarea,select{
+  color:#edf7fb!important;
+  background:rgba(15,22,37,.83)!important;
+  border-color:rgba(151,174,216,.24)!important;
+  accent-color:#75dfd2;
+}
+input:focus,textarea:focus,select:focus{
+  outline:2px solid rgba(117,223,210,.30)!important;
+  border-color:#75dfd2!important;
+}
+.molly-global-nav{border-bottom:1px solid rgba(151,174,216,.13)}
+.molly-global-brand{color:#80e1d6!important}
+.molly-global-links>a,.molly-nav-trigger,.molly-profile-trigger,
+.molly-profile>.account summary{color:#e7f2fa!important}
+.molly-nav-menu,.molly-profile-menu,.molly-profile>.account .profile-menu{
+  background:rgba(24,30,49,.97)!important;
+  border:1px solid rgba(151,174,216,.22)!important;
+  border-radius:13px!important;
+  box-shadow:0 14px 38px rgba(3,8,20,.28)!important;
+}
+.molly-nav-menu a,.molly-profile-menu a,.molly-profile-menu button{color:#e7f2fa!important}
+.molly-profile-menu .menu-caption{color:#83ddd5!important}
+.nav-icon,.icon-link{
+  border-color:rgba(151,174,216,.2)!important;
+  background:rgba(255,255,255,.035)!important;
+  color:#dff9f6!important;
+}
+.gradient-text,.brand span{
+  background:linear-gradient(100deg,#79e1d5 4%,#a99af3 92%)!important;
+  background-clip:text!important;
+  -webkit-background-clip:text!important;
+  color:transparent!important;
+}
+.eyebrow,.kicker{color:#7fe0d5!important}
+.feature-icon,.about-art{
+  border-color:rgba(151,174,216,.2)!important;
+  background:linear-gradient(135deg,rgba(94,218,203,.13),rgba(143,119,231,.14))!important;
+}
+.feature:hover,.tile:hover,.category-card:hover,.server-card:hover,.info-card:hover{
+  border-color:rgba(117,223,210,.42)!important;
+  box-shadow:none!important;
+  transform:translateY(-2px);
+}
+.status-section{
+  background:linear-gradient(110deg,rgba(86,211,198,.08),rgba(146,121,231,.10))!important;
+  border-color:var(--line)!important;
+}
+.closing-card{
+  background:linear-gradient(120deg,rgba(72,185,178,.17),rgba(132,108,221,.22))!important;
+  border-color:var(--molly-block-border)!important;
+}
+.bixie-action-button{
+  display:inline-flex!important;align-items:center!important;justify-content:center;gap:.58em!important;
+  min-width:0;max-width:100%;white-space:normal;text-align:center;vertical-align:middle;
+}
+.bixie-action-label{display:inline;min-width:0;font-size:inherit!important;line-height:inherit!important;color:inherit!important}
+.bixie-theme-icon{display:inline-block;width:1.08em;height:1.08em;flex:0 0 auto;vertical-align:-.16em;color:currentColor;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bixie-action-icon{width:1.12em;height:1.12em;vertical-align:middle;color:currentColor;flex:0 0 auto}
+.feature-icon .bixie-theme-icon{width:1.55em;height:1.55em;vertical-align:middle}
+button.bixie-action-button,.btn.bixie-action-button{font-size:inherit!important;line-height:1.35}
+.bixie-action-button:focus-visible{outline:2px solid #75dfd5!important;outline-offset:3px!important}
+@media(prefers-reduced-motion:reduce){
+  body::after{filter:none}
+  button,.btn,.button{transition:none!important}
+}
+
+
+/* Bixie: fondo liso y ambiente muy sutil. */
+:root{
+  --molly-season-background:none!important;
+  --molly-season-image:none!important;
+  --molly-season-tint:transparent!important;
+}
+html,html[data-background]{
+  min-height:100%;
+  background-color:#111522!important;
+  background-image:none!important;
+  background-attachment:scroll!important;
+  animation:none!important;
+}
+body{
+  min-height:100vh;
+  background:#111522!important;
+  background-image:none!important;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 14% 12%,rgba(100,220,210,.045),transparent 42%),
+    radial-gradient(ellipse at 88% 70%,rgba(151,126,233,.055),transparent 44%)!important;
+  background-image:
+    radial-gradient(ellipse at 14% 12%,rgba(100,220,210,.045),transparent 42%),
+    radial-gradient(ellipse at 88% 70%,rgba(151,126,233,.055),transparent 44%)!important;
+  opacity:1;
+  filter:none!important;
+  animation:none!important;
+}
+body::after,#molly-seasonal-particles{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  background-image:none!important;
+}
+#molly-season-particles{
+  opacity:.75!important;
+}
+.molly-season-particle{
+  color:#d9e9f1!important;
+  text-shadow:none!important;
+  filter:none!important;
+}
+
+
+/* Bixie Aurora Gradient · centrar iconos y tooltips */
+:root{
+  color-scheme:dark!important;
+  --bg:#0a0910!important;
+  --panel:rgba(21,17,31,.91)!important;
+  --panel2:rgba(35,27,49,.91)!important;
+  --ink:#fbf8ff!important;
+  --text:#fbf8ff!important;
+  --muted:#c9bfd8!important;
+  --accent:#c7b0fb!important;
+  --accent2:#a78cf0!important;
+  --pink:#e9b9dc!important;
+  --purple:#b99df4!important;
+  --violet:#9478dc!important;
+  --line:rgba(229,211,255,.20)!important;
+  --molly-season-accent:#c7b0fb;
+  --molly-block-bg:rgba(17,14,27,.86);
+  --molly-block-border:rgba(214,191,249,.21);
+  --molly-block-shadow:none;
+}
+html,html[data-background]{background:#09080e!important;background-image:none!important}
+body,body[data-molly-profile-page]{color:#fbf8ff!important;background:#09080e!important;background-image:none!important}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(180deg,rgba(8,7,14,.25),rgba(8,7,14,.66)),
+    linear-gradient(132deg,#fbf7ff 0%,#e7dcff 13%,#c5b0f3 27%,#9a82dc 41%,#b77aa9 56%,#e3a16d 70%,#c65a58 82%,#48283e 93%,#08080d 100%)!important;
+  background-size:cover,cover!important;background-position:center!important;
+  opacity:.82;filter:saturate(.88)!important;animation:none!important;
+}
+body::after,#molly-seasonal-particles{display:none!important;content:none!important;background:none!important;background-image:none!important}
+#molly-season-particles{opacity:.62!important}
+.molly-season-particle{color:rgba(255,248,255,.54)!important;text-shadow:none!important;filter:none!important}
+main :is(article,.panel,.card,.section,.section-card,.feature,.tile,.settings-group,.profile-editor,.post,.category-card,.stat-card,.server-card,.info-card,.notice,.callout,.warning,.success,.chart-wrap,.closing-card,.race-panel,.form-section,.guild-card,.server-tile,.overview-card,.stat),
+.molly-page-info,.molly-info-card{
+  background:linear-gradient(145deg,rgba(21,17,33,.93),rgba(11,10,18,.89))!important;
+  border-color:rgba(218,196,249,.20)!important;box-shadow:none!important;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+a{color:#e5d3ff!important}a:hover{color:#ffc39d!important}
+.gradient-text,.brand span{
+  background:linear-gradient(100deg,#fffaff 0%,#d8c7ff 30%,#a58be9 55%,#f1b0cb 75%,#f0a16c 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+}
+.eyebrow,.kicker{color:#e3c8f5!important}
+button,.btn,.button,input[type=button],input[type=submit],.nav-cta{
+  border:1px solid rgba(214,191,249,.30)!important;border-radius:12px!important;
+  background:linear-gradient(115deg,rgba(207,188,248,.22),rgba(150,119,218,.27),rgba(220,129,95,.20))!important;
+  color:#fffaff!important;box-shadow:none!important;
+}
+button:not(:disabled):hover,.btn:not(:disabled):hover,.button:not([aria-disabled=true]):hover,input[type=button]:hover,input[type=submit]:hover,.nav-cta:hover{
+  border-color:rgba(255,216,205,.66)!important;
+  background:linear-gradient(115deg,rgba(220,203,255,.32),rgba(171,135,235,.34),rgba(232,145,105,.27))!important;
+  box-shadow:0 0 0 2px rgba(215,184,248,.10)!important;
+}
+/* Bixie underwater palette: soft colored surfaces, bubbles and mascot motion */
+:root{
+  --molly-block-bg:rgba(22,17,34,.90);
+  --molly-block-border:rgba(215,196,246,.27);
+  --molly-block-shadow:0 12px 36px rgba(8,5,16,.16);
+}
+body :is(article,.panel,.card,.section,.section-card,.feature,.tile,.settings-group,.profile-editor,.post,.category-card,.stat-card,.server-card,.info-card,.notice,.callout,.warning,.success,.chart-wrap,.closing-card,.race-panel,.form-section,.guild-card,.server-tile,.overview-card,.stat,.connections-card,.editor-group,.profile-glass-toggle){
+  background:
+    linear-gradient(128deg,
+      rgba(228,215,255,.15) 0%,
+      rgba(186,161,235,.13) 29%,
+      rgba(135,108,194,.13) 52%,
+      rgba(205,131,153,.12) 74%,
+      rgba(222,151,103,.09) 100%),
+    linear-gradient(150deg,rgba(24,19,37,.96),rgba(11,10,17,.94))!important;
+  border:1px solid rgba(218,198,247,.23)!important;
+  box-shadow:0 12px 34px rgba(6,5,14,.15)!important;
+  backdrop-filter:blur(13px) saturate(1.12);
+  -webkit-backdrop-filter:blur(13px) saturate(1.12);
+  border-radius:17px;
+}
+body :is(.feature,.tile,.category-card,.server-card,.stat-card,.info-card,.connections-card):hover{
+  border-color:rgba(230,205,255,.43)!important;
+}
+body :is(.feature-icon,.status-extra-card,.command-item,.placeholder-item,.mini,.notice,.callout,.hint){
+  background:linear-gradient(135deg,rgba(207,190,244,.13),rgba(121,95,169,.12),rgba(185,111,122,.08))!important;
+  border-color:rgba(216,194,246,.22)!important;
+}
+#molly-season-particles{
+  display:block!important;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  pointer-events:none;
+  overflow:hidden;
+  contain:strict;
+  opacity:1!important;
+}
+.molly-season-particle.molly-water-bubble{
+  position:absolute!important;
+  top:auto!important;
+  bottom:-18px!important;
+  left:var(--x)!important;
+  display:block;
+  width:var(--bubble-size,6px)!important;
+  height:var(--bubble-size,6px)!important;
+  min-width:0;
+  padding:0;
+  border:1px solid rgba(230,242,255,.25);
+  border-radius:50%;
+  background:radial-gradient(circle at 32% 27%,rgba(255,255,255,.28),rgba(180,207,246,.07) 58%,rgba(176,145,225,.025) 100%);
+  box-shadow:inset 0 0 3px rgba(255,255,255,.14),0 0 5px rgba(171,201,243,.035);
+  opacity:0;
+  font-size:0;
+  line-height:0;
+  filter:none!important;
+  animation:bixie-water-rise var(--duration,32s) linear var(--delay,0s) infinite!important;
+  will-change:transform,opacity;
+}
+.molly-season-particle.molly-water-bubble::after{
+  content:"";
+  position:absolute;
+  left:27%;
+  top:22%;
+  width:2px;
+  height:2px;
+  border-radius:50%;
+  background:rgba(255,255,255,.48);
+}
+@keyframes bixie-water-rise{
+  0%{transform:translate3d(0,0,0) scale(.72);opacity:0}
+  12%{opacity:var(--bubble-opacity,.17)}
+  78%{opacity:var(--bubble-opacity,.17)}
+  100%{transform:translate3d(var(--drift,18px),-112vh,0) scale(1.12);opacity:0}
+}
+/* Underwater atmosphere: layered bubbles, fish, distant sharks and passing ship shadows. */
+#molly-season-particles{z-index:0!important;isolation:isolate}
+.molly-season-particle.molly-water-bubble{
+  top:auto;bottom:-12vh;left:var(--x);width:var(--bubble-size);height:var(--bubble-size);
+  display:block;border:1px solid rgba(218,239,255,.34);border-radius:50%;
+  font-size:0;opacity:0;z-index:1;
+  background:radial-gradient(circle at 32% 27%,rgba(255,255,255,.46),rgba(169,219,255,.12) 58%,rgba(176,145,225,.025) 100%);
+  box-shadow:inset 0 0 4px rgba(255,255,255,.2),0 0 8px rgba(171,201,243,.08);
+  animation:molly-underwater-bubble-rise var(--duration,38s) linear var(--delay,0s) infinite;
+}
+@keyframes molly-underwater-bubble-rise{
+  0%{transform:translate3d(0,12vh,0) scale(.72);opacity:0}
+  12%{opacity:var(--bubble-opacity,.15)}
+  82%{opacity:var(--bubble-opacity,.15)}
+  100%{transform:translate3d(var(--drift,18px),-112vh,0) scale(1.12);opacity:0}
+}
+.molly-underwater-creature{
+  position:absolute;z-index:2;top:var(--y,50vh);left:-20vw;
+  width:clamp(34px,5vw,82px);height:auto;display:block;
+  color:rgba(170,205,231,.42);opacity:0;pointer-events:none;
+  filter:drop-shadow(0 4px 9px rgba(0,12,26,.2));
+  animation:molly-underwater-swim var(--duration,42s) linear var(--delay,0s) infinite;
+  animation-direction:var(--swim,normal);will-change:transform,opacity;
+}
+.molly-underwater-creature svg{display:block;width:100%;height:auto;overflow:visible}
+.molly-underwater-creature[data-direction="right"] svg{transform:scaleX(-1)}
+.molly-underwater-creature[data-direction="left"] svg{transform:none}
+.molly-underwater-fish{color:rgba(178,211,235,.45)}
+.molly-underwater-fish:nth-of-type(3n){color:rgba(206,188,230,.38)}
+.molly-underwater-shark{
+  width:clamp(90px,13vw,210px);color:rgba(23,39,57,.26);
+  filter:blur(.25px) drop-shadow(0 10px 18px rgba(0,8,20,.22));
+}
+.molly-underwater-ship{
+  position:absolute;z-index:1;top:7vh;left:-55vw;width:clamp(340px,58vw,920px);height:clamp(90px,16vw,220px);
+  opacity:0;pointer-events:none;filter:blur(2px);
+  animation:molly-ship-shadow var(--ship-duration,125s) linear var(--ship-delay,0s) infinite;
+}
+.molly-underwater-ship::before{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,transparent 0 27%,rgba(0,9,22,.08) 28% 32%,transparent 34%),
+    radial-gradient(ellipse at 52% 48%,rgba(0,8,22,.2),transparent 68%);
+  clip-path:polygon(8% 30%,22% 30%,27% 8%,36% 8%,40% 30%,72% 30%,81% 48%,94% 48%,88% 75%,19% 75%,4% 56%);
+}
+@keyframes molly-underwater-swim{
+  0%{transform:translate3d(0,0,0) scale(var(--scale,.8));opacity:0}
+  8%{opacity:var(--opacity,.25)}
+  48%{transform:translate3d(var(--mid-x,65vw),var(--mid-y,0),0) scale(var(--scale,.8));opacity:var(--opacity,.25)}
+  90%{opacity:var(--opacity,.25)}
+  100%{transform:translate3d(var(--travel-x,145vw),var(--travel-y,-5vh),0) scale(var(--scale,.8));opacity:0}
+}
+@keyframes molly-ship-shadow{
+  0%{transform:translate3d(-8vw,0,0);opacity:0}
+  12%{opacity:.5}
+  82%{opacity:.5}
+  100%{transform:translate3d(170vw,5vh,0);opacity:0}
+}
+@media(max-width:760px){
+  .molly-underwater-shark{width:clamp(72px,22vw,130px)}
+  .molly-underwater-creature{width:clamp(30px,9vw,56px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .molly-underwater-creature,.molly-underwater-ship{display:none!important;animation:none!important}
+}
+
+
+/* MOLLY · paleta nocturna unificada con acentos astrales y profundidad marina */
+:root{
+  --bg:#10091e!important;
+  --panel:#1b1429!important;
+  --panel2:#251b38!important;
+  --ink:#f5efff!important;
+  --text:#f5efff!important;
+  --muted:#c5b8d8!important;
+  --accent:#c7a5ff!important;
+  --accent2:#e8a8d8!important;
+  --pink:#e8a8d8!important;
+  --purple:#b99aff!important;
+  --violet:#9272dc!important;
+  --line:rgba(202,177,242,.19)!important;
+  --glass:rgba(185,154,255,.055)!important;
+  --molly-season-accent:#c7a5ff!important;
+  --molly-block-bg:rgba(25,17,39,.82)!important;
+  --molly-block-border:rgba(202,177,242,.20)!important;
+}
+body{color:#f5efff!important;background:#10091e!important}
+body::before{
+  background-image:
+    linear-gradient(180deg,rgba(9,6,17,.60),rgba(10,7,19,.76)),
+    radial-gradient(ellipse at 14% 12%,rgba(150,112,220,.14),transparent 43%),
+    radial-gradient(ellipse at 88% 36%,rgba(62,124,157,.10),transparent 44%),
+    var(--molly-season-image)!important;
+  filter:saturate(.72);
+}
+body::after{
+  background-image:
+    linear-gradient(120deg,rgba(135,103,197,.10),rgba(67,126,160,.07)),
+    none;
+  filter:saturate(.62);
+}
+a{color:#d2b8ff!important}
+a:hover{color:#f0c5e4!important}
+button,.btn,.button,input[type=button],input[type=submit],.nav-cta{
+  border-color:rgba(199,165,255,.30)!important;
+  background:linear-gradient(125deg,rgba(131,92,187,.23),rgba(39,26,59,.88))!important;
+}
+button:not(:disabled):hover,.btn:not(:disabled):hover,.button:not([aria-disabled=true]):hover,input[type=button]:hover,input[type=submit]:hover,.nav-cta:hover{
+  border-color:rgba(221,190,255,.68)!important;
+  background:linear-gradient(125deg,rgba(151,110,211,.34),rgba(55,34,77,.96))!important;
+  box-shadow:0 0 0 2px rgba(199,165,255,.10)!important;
+}
+input,textarea,select{accent-color:#c7a5ff!important}
+input:focus,textarea:focus,select:focus{outline-color:rgba(199,165,255,.3)!important;border-color:#c7a5ff!important}
+.molly-global-brand,.molly-profile-menu .menu-caption,.eyebrow,.kicker{color:#d4b8ff!important}
+.molly-nav-menu,.molly-profile-menu,.molly-profile>.account .profile-menu{
+  background:rgba(24,16,38,.97)!important;border-color:rgba(202,177,242,.22)!important;
+}
+.gradient-text,.brand span{
+  background:linear-gradient(100deg,#c7a5ff 4%,#e8a8d8 92%)!important;
+  background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;
+}
+.feature-icon,.about-art{background:linear-gradient(135deg,rgba(148,111,209,.15),rgba(63,125,160,.12))!important}
+.feature:hover,.tile:hover,.category-card:hover,.server-card:hover,.info-card:hover{border-color:rgba(199,165,255,.42)!important}
+
+
+/* Bixie Ocean 2026 · superficie luminosa y profundidad bioluminiscente */
+body::before{
+  background-image:
+    linear-gradient(180deg,
+      rgba(107,232,225,.10) 0%,
+      rgba(53,190,196,.13) 16%,
+      rgba(14,104,132,.22) 34%,
+      rgba(7,43,73,.40) 58%,
+      rgba(5,18,39,.68) 79%,
+      rgba(3,8,22,.82) 100%),
+    radial-gradient(ellipse at 18% 4%,rgba(255,238,190,.32),transparent 35%),
+    radial-gradient(ellipse at 78% 16%,rgba(99,239,226,.25),transparent 38%),
+    linear-gradient(180deg,#79d9d1 0%,#278eaa 28%,#123c65 58%,#081b39 82%,#030817 100%)!important;
+  background-size:cover!important;
+  background-position:center!important;
+  filter:saturate(1.2) contrast(1.04)!important;
+  opacity:1!important;
+}
+body::after{
+  display:block!important;
+  opacity:.26!important;
+  mix-blend-mode:screen!important;
+  background-image:
+    radial-gradient(ellipse at 50% 18%,rgba(202,255,242,.16),transparent 52%),
+    none!important;
+  background-position:center,center!important;
+  background-size:cover,cover!important;
+  filter:saturate(.9)!important;
+}
+#molly-season-particles{z-index:0!important;opacity:1!important}
+.molly-underwater-creature{
+  opacity:0;
+  filter:drop-shadow(0 0 7px currentColor) drop-shadow(0 0 16px currentColor)!important;
+  animation-timing-function:cubic-bezier(.42,0,.58,1)!important;
+}
+.molly-underwater-fish{
+  color:rgba(115,239,226,.76)!important;
+  filter:drop-shadow(0 0 5px rgba(90,245,229,.65)) drop-shadow(0 0 16px rgba(70,220,225,.34))!important;
+  animation-name:bixie-fish-current!important;
+  animation-duration:var(--duration,38s)!important;
+}
+.molly-underwater-fish:nth-of-type(3n){
+  color:rgba(191,160,255,.78)!important;
+  filter:drop-shadow(0 0 6px rgba(191,160,255,.7)) drop-shadow(0 0 18px rgba(160,120,255,.35))!important;
+}
+.molly-underwater-shark{
+  color:rgba(13,35,63,.42)!important;
+  filter:drop-shadow(0 0 18px rgba(34,112,157,.25))!important;
+}
+.molly-underwater-jellyfish{
+  width:clamp(28px,4vw,66px)!important;
+  color:rgba(174,255,244,.9)!important;
+  filter:drop-shadow(0 0 9px rgba(107,255,237,.95)) drop-shadow(0 0 25px rgba(65,230,226,.55))!important;
+  animation-name:bixie-jelly-drift!important;
+}
+.molly-underwater-ray{
+  width:clamp(72px,10vw,150px)!important;
+  color:rgba(157,197,255,.72)!important;
+  filter:drop-shadow(0 0 8px rgba(113,169,255,.65)) drop-shadow(0 0 22px rgba(83,130,255,.32))!important;
+  animation-name:bixie-ray-glide!important;
+}
+@keyframes bixie-fish-current{
+  0%{transform:translate3d(0,0,0) scale(var(--scale,.8)) rotate(0deg);opacity:0}
+  7%{opacity:var(--opacity,.55)}
+  24%{transform:translate3d(calc(var(--mid-x,60vw)*.34),calc(var(--mid-y,0vh) - 1.2vh),0) scale(var(--scale,.8)) rotate(-2deg)}
+  49%{transform:translate3d(var(--mid-x,60vw),calc(var(--mid-y,0vh) + 1.4vh),0) scale(var(--scale,.8)) rotate(1.5deg)}
+  74%{transform:translate3d(calc(var(--mid-x,60vw) + var(--mid-x,60vw)*.55),calc(var(--mid-y,0vh) - 1vh),0) scale(var(--scale,.8)) rotate(-1deg)}
+  93%{opacity:var(--opacity,.55)}
+  100%{transform:translate3d(var(--travel-x,145vw),var(--travel-y,-5vh),0) scale(var(--scale,.8)) rotate(0deg);opacity:0}
+}
+@keyframes bixie-jelly-drift{
+  0%{transform:translate3d(0,0,0) scale(var(--scale,.8));opacity:0}
+  10%{opacity:.82}
+  30%{transform:translate3d(var(--mid-x,30vw),-3vh,0) scale(var(--scale,.8))}
+  55%{transform:translate3d(calc(var(--mid-x,30vw)*1.5),2vh,0) scale(var(--scale,.8))}
+  80%{transform:translate3d(calc(var(--mid-x,30vw)*2),-2vh,0) scale(var(--scale,.8));opacity:.82}
+  100%{transform:translate3d(var(--travel-x,145vw),-5vh,0) scale(var(--scale,.8));opacity:0}
+}
+@keyframes bixie-ray-glide{
+  0%{transform:translate3d(0,0,0) scale(var(--scale,.8));opacity:0}
+  10%{opacity:.64}
+  28%{transform:translate3d(var(--mid-x,35vw),-1.5vh,0) scale(var(--scale,.8)) rotate(-3deg)}
+  58%{transform:translate3d(calc(var(--mid-x,35vw)*1.7),2vh,0) scale(var(--scale,.8)) rotate(3deg)}
+  90%{opacity:.64}
+  100%{transform:translate3d(var(--travel-x,145vw),-1vh,0) scale(var(--scale,.8));opacity:0}
+}
+/* El barco navega sobre la superficie, se detiene a pescar y continúa su ruta. */
+.molly-underwater-ship{
+  top:clamp(34px,7vh,88px)!important;
+  left:0!important;
+  width:clamp(230px,34vw,490px)!important;
+  height:clamp(82px,11vw,142px)!important;
+  opacity:0!important;
+  filter:drop-shadow(0 7px 7px rgba(3,22,39,.28))!important;
+  animation:bixie-fishing-boat var(--ship-duration,115s) cubic-bezier(.42,0,.58,1) var(--ship-delay,0s) infinite!important;
+}
+.molly-underwater-ship::before{
+  inset:27% 2% 8% 0!important;
+  clip-path:polygon(4% 10%,96% 10%,84% 83%,20% 83%)!important;
+  background:linear-gradient(180deg,#f3f1e8 0%,#c9d7d5 30%,#355b70 31%,#163a54 100%)!important;
+  border-bottom:4px solid rgba(8,29,48,.7);
+  filter:drop-shadow(0 3px 4px rgba(2,15,28,.35));
+}
+.molly-underwater-ship::after{
+  content:"";
+  position:absolute;
+  left:42%;top:0;width:23%;height:48%;
+  background:linear-gradient(90deg,#e8e7db,#fff8dc 48%,#c4d6d7);
+  clip-path:polygon(8% 100%,8% 28%,22% 28%,22% 0,78% 0,78% 28%,94% 28%,94% 100%);
+  box-shadow:0 0 0 1px rgba(19,48,67,.28);
+}
+@keyframes bixie-fishing-boat{
+  0%{transform:translate3d(-65vw,0,0) scale(.82);opacity:0}
+  8%{opacity:.96}
+  23%{transform:translate3d(18vw,0,0) scale(1);opacity:1}
+  31%{transform:translate3d(22vw,1px,0) scale(1);opacity:1}
+  59%{transform:translate3d(22vw,1px,0) scale(1);opacity:1}
+  67%{transform:translate3d(34vw,-1px,0) scale(1);opacity:1}
+  94%{opacity:.96}
+  100%{transform:translate3d(115vw,0,0) scale(.94);opacity:0}
+}
+@media(max-width:760px){
+  .molly-underwater-ship{width:clamp(190px,54vw,290px)!important;height:82px!important;top:34px!important}
+  .molly-underwater-ray{width:clamp(64px,18vw,105px)!important}
+  .molly-underwater-jellyfish{width:clamp(24px,7vw,42px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .molly-underwater-creature,.molly-underwater-ship{display:none!important;animation:none!important}
+}
+
+.molly-ship-fishing-line{
+  position:absolute;left:63%;top:38%;width:1.5px;height:clamp(58px,8vw,104px);
+  background:linear-gradient(180deg,rgba(245,255,255,.95),rgba(201,246,242,.48));
+  transform-origin:top center;animation:bixie-fishing-line-sway 3.2s ease-in-out infinite;
+}
+.molly-ship-lure{
+  position:absolute;left:-3px;bottom:-5px;width:7px;height:7px;border-radius:50%;
+  background:#ffcf78;box-shadow:0 0 8px #fff0b0,0 0 17px rgba(255,201,104,.75);
+}
+@keyframes bixie-fishing-line-sway{
+  0%,100%{transform:rotate(-2deg)}
+  50%{transform:rotate(3deg)}
+}
+@media(prefers-reduced-motion:reduce){.molly-ship-fishing-line{animation:none!important}}
+
+
+/* Bixie: fondo oceánico más oscuro y criaturas limitadas a la zona abisal inferior del documento. */
+body{position:relative!important;isolation:isolate}
+body::before{
+  /* Fondo continuo: fixed evita que se corte entre secciones largas o zonas con contenido dinámico. */
+  position:fixed!important;
+  inset:0!important;
+  width:100%!important;
+  height:100vh!important;
+  min-height:100vh!important;
+  background-image:
+    linear-gradient(180deg,rgba(5,10,22,.34) 0%,rgba(4,9,22,.48) 26%,rgba(2,6,18,.72) 58%,rgba(0,3,12,.94) 100%),
+    radial-gradient(ellipse at 18% 8%,rgba(99,197,204,.09),transparent 38%),
+    radial-gradient(ellipse at 82% 24%,rgba(104,91,165,.08),transparent 42%),
+    linear-gradient(180deg,#164657 0%,#0b263d 30%,#06172b 66%,#01040d 100%)!important;
+  background-size:100% 100%!important;
+  background-position:center top!important;
+  background-repeat:no-repeat!important;
+  opacity:1!important;
+  filter:saturate(.78) brightness(.78)!important;
+}
+#molly-season-particles{
+  position:fixed!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100vh!important;
+  min-height:100vh!important;
+  overflow:hidden!important;
+  contain:layout paint!important;
+  z-index:0!important;
+  pointer-events:none!important;
+}
+.molly-underwater-creature{
+  top:var(--y,90%)!important;
+}
+.molly-underwater-ship{
+  top:4vh!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #molly-season-particles{display:none!important}
+}
+
+
+/* Bixie · ajustes de la escena oceánica y elementos sin placas decorativas. */
+.molly-underwater-surface-fish{
+  color:rgba(161,185,204,.27)!important;
+  opacity:.42!important;
+  filter:none!important;
+  text-shadow:none!important;
+}
+.molly-underwater-surface-fish svg{
+  filter:none!important;
+}
+body .closing-card{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+body .feature-icon,
+body .about-art{
+  background:transparent!important;
+  background-image:none!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+
+/* Los peces siempre apuntan hacia la dirección en la que nadan. */
+.molly-underwater-creature[data-direction="left"] svg{transform:scaleX(1);transform-origin:center}
+.molly-underwater-creature[data-direction="right"] svg{transform:scaleX(-1);transform-origin:center}
+.molly-underwater-surface-fish{animation-name:bixie-fish-current!important}
+
+/* Eventos oceánicos esporádicos: fauna grande y bancos que cruzan el fondo. */
+.molly-ocean-event{
+  position:absolute!important;top:var(--event-y,48%)!important;left:0;
+  width:clamp(180px,25vw,420px);height:auto;color:rgba(139,245,232,.25);
+  opacity:0;pointer-events:none;
+  filter:drop-shadow(0 0 12px currentColor) drop-shadow(0 0 28px rgba(99,225,229,.18));
+  animation:bixie-ocean-event-drift var(--event-duration,42s) linear both;
+  will-change:transform,opacity;
+}
+.molly-ocean-event svg{display:block;width:100%;height:auto;transform:scaleX(var(--event-face,1));fill:currentColor;stroke:none}
+.molly-ocean-event-whale{width:clamp(250px,34vw,540px);color:rgba(129,210,220,.17)}
+.molly-ocean-event-school{width:clamp(180px,24vw,330px);color:rgba(146,231,225,.34)}
+.molly-ocean-event-deep-ray{width:clamp(150px,20vw,280px);color:rgba(172,181,255,.25)}
+@keyframes bixie-ocean-event-drift{
+  0%{transform:translate3d(0,0,0) scale(.82);opacity:0}
+  9%{opacity:.82}
+  22%{transform:translate3d(var(--event-mid,50vw),-1vh,0) scale(1)}
+  50%{transform:translate3d(var(--event-mid-2,105vw),1vh,0) scale(1.02)}
+  91%{opacity:.7}
+  100%{transform:translate3d(var(--event-travel),-1vh,0) scale(.9);opacity:0}
+}
+@media(max-width:760px){
+  .molly-ocean-event-whale{width:clamp(210px,70vw,340px)}
+  .molly-ocean-event-school{width:clamp(160px,48vw,230px)}
+  .molly-ocean-event-deep-ray{width:clamp(135px,40vw,210px)}
+}
+@media(prefers-reduced-motion:reduce){.molly-ocean-event{display:none!important;animation:none!important}}
+
+
+
+
+/* Bixie · mar abierto por franjas de profundidad; fauna y eventos ligados al documento. */
+html,html[data-background]{
+  min-height:100%;
+  background:#010711!important;
+  background-image:none!important;
+  background-attachment:scroll!important;
+}
+body{
+  position:relative!important;
+  isolation:isolate!important;
+  min-height:100vh;
+  color:#eaf4f8!important;
+  background-color:#010711!important;
+  background-image:
+    radial-gradient(ellipse 90vw 190px at 50% 0%,rgba(104,226,217,.18),transparent 100%),
+    repeating-linear-gradient(112deg,transparent 0 9.8%,rgba(126,226,226,.022) 10%,transparent 10.3% 20%),
+    linear-gradient(180deg,
+      transparent 15.6%,
+      rgba(116,211,217,.07) 16%,
+      transparent 16.4% 39.6%,
+      rgba(78,160,196,.055) 40%,
+      transparent 40.4% 67.6%,
+      rgba(48,109,167,.06) 68%,
+      transparent 68.4% 100%),
+    linear-gradient(180deg,
+      #1b5260 0%,
+      #174656 8%,
+      #123a50 18%,
+      #0d3049 31%,
+      #092642 45%,
+      #071e39 60%,
+      #05162e 75%,
+      #020e22 89%,
+      #010711 100%)!important;
+  background-position:center top,center top,center top,center top!important;
+  background-size:auto,100% 100%,100% 100%,100% 100%!important;
+  background-repeat:no-repeat,repeat,no-repeat,no-repeat!important;
+  background-attachment:scroll,scroll,scroll,scroll!important;
+  background-blend-mode:screen,screen,screen,normal!important;
+}
+/* Elimina las antiguas capas de fondo que se fijaban a la ventana. */
+body::before,body::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  background-image:none!important;
+  animation:none!important;
+  transform:none!important;
+}
+/* La capa de fauna ocupa el documento completo: no queda pegada al viewport. */
+#molly-season-particles{
+  position:absolute!important;
+  top:0!important;
+  right:0!important;
+  bottom:0!important;
+  left:0!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:100vh!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  overflow:hidden!important;
+  contain:layout paint!important;
+}
+/* La bioluminiscencia queda reservada a la franja abisal. */
+.molly-underwater-fish[data-depth="abyss"]{
+  color:rgba(99,239,224,.96)!important;
+  opacity:.88!important;
+  filter:drop-shadow(0 0 7px rgba(76,245,226,.92)) drop-shadow(0 0 20px rgba(40,204,213,.60))!important;
+}
+.molly-underwater-fish:nth-of-type(3n)[data-depth="abyss"]{
+  color:rgba(183,162,255,.94)!important;
+  filter:drop-shadow(0 0 7px rgba(183,162,255,.88)) drop-shadow(0 0 20px rgba(121,105,230,.55))!important;
+}
+.molly-underwater-surface-fish{
+  color:rgba(158,190,202,.20)!important;
+  opacity:.28!important;
+  filter:none!important;
+}
+.molly-underwater-surface-fish svg{filter:none!important}
+body>header,body>main,body>footer,main,.wrap,.site-shell{
+  position:relative!important;
+  z-index:1!important;
+}
+.molly-underwater-creature,.molly-underwater-ship,.molly-ocean-event{
+  pointer-events:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #molly-season-particles{display:none!important}
+}
+
+
+/* Bixie: respiración mínima del retrato propio, sin reutilizar el sprite de Molly. */
+.bixie-main-portrait{
+  animation:bixie-portrait-breathe 7.2s ease-in-out infinite!important;
+  transform-origin:50% 82%!important;
+  will-change:transform;
+  filter:drop-shadow(0 16px 26px rgba(3,8,22,.38))!important;
+}
+@keyframes bixie-portrait-breathe{
+  0%,100%{transform:translate3d(0,0,0) rotate(-.12deg) scale(1)}
+  50%{transform:translate3d(0,-3px,0) rotate(.12deg) scale(1.004)}
+}
+@media(prefers-reduced-motion:reduce){
+  .bixie-main-portrait{
+    animation:none!important;
+    transform:none!important;
+    will-change:auto!important;
+  }
+}
+
+
+
+/* Bixie · fauna marina, profundidad y dirección de nado. */
+.molly-underwater-fish[data-depth="upper-water"]{
+  color:rgba(119,213,211,.62)!important;
+  opacity:.72!important;
+  filter:drop-shadow(0 1px 4px rgba(74,194,195,.14))!important;
+}
+.molly-underwater-fish[data-depth="surface"]{
+  color:rgba(194,229,224,.56)!important;
+  opacity:.62!important;
+  filter:none!important;
+}
+.molly-underwater-fish[data-depth="abyss"]{
+  color:rgba(99,247,228,.98)!important;
+  opacity:.94!important;
+  filter:drop-shadow(0 0 8px rgba(76,245,226,.95)) drop-shadow(0 0 22px rgba(40,204,213,.68))!important;
+}
+.molly-underwater-creature[data-direction="right"] svg{
+  transform:scaleX(-1)!important;
+  transform-origin:center;
+}
+.molly-underwater-creature[data-direction="left"] svg{
+  transform:scaleX(1)!important;
+  transform-origin:center;
+}
+.molly-ocean-event{z-index:3!important}
+.molly-ocean-event svg{
+  transform:scaleX(var(--event-face,1))!important;
+  transform-origin:center;
+}
+.molly-ocean-event-dolphins{
+  width:clamp(205px,28vw,410px)!important;
+  color:rgba(145,218,222,.34)!important;
+}
+.molly-ocean-event-turtle{
+  width:clamp(100px,13vw,176px)!important;
+  color:rgba(127,194,168,.42)!important;
+}
+@media(max-width:760px){
+  .molly-ocean-event-dolphins{width:clamp(185px,62vw,300px)!important}
+  .molly-ocean-event-turtle{width:clamp(90px,28vw,140px)!important}
+}
+
+
+/* Medusas: ascenso corto, descenso suave y repetición en el mismo punto. */
+.molly-underwater-jellyfish{
+  opacity:var(--opacity,.27);
+  animation:molly-jellyfish-float var(--jelly-duration,10s) ease-in-out var(--jelly-delay,0s) infinite!important;
+  transform-origin:50% 30%;
+  will-change:transform;
+}
+@keyframes molly-jellyfish-float{
+  0%,100%{transform:translate3d(0,4px,0) scale(var(--scale,.85))}
+  42%{transform:translate3d(0,var(--jelly-rise,-16px),0) scale(var(--scale,.85))}
+  64%{transform:translate3d(0,-7px,0) scale(var(--scale,.85))}
+}
+
+/* Eventos oceánicos aleatorios: ballenas, bancos, mantarrayas, delfines y tortugas. */
+.molly-ocean-event{
+  position:absolute;
+  top:var(--event-y,50%);
+  display:block;
+  width:clamp(110px,25vw,320px);
+  height:auto;
+  color:rgba(151,190,211,.28);
+  opacity:0;
+  z-index:3;
+  pointer-events:none;
+  filter:drop-shadow(0 5px 12px rgba(0,10,25,.18));
+  animation:molly-ocean-event-cross var(--event-duration,38s) linear 0s 1 both;
+  will-change:transform,opacity;
+}
+.molly-ocean-event svg{display:block;width:100%;height:auto;overflow:visible}
+.molly-ocean-event-whale{
+  width:clamp(220px,39vw,440px);
+  color:rgba(148,188,208,.25);
+}
+.molly-ocean-event-school{
+  width:clamp(150px,24vw,265px);
+  color:rgba(181,211,224,.32);
+}
+.molly-ocean-event-deep-ray{
+  width:clamp(130px,22vw,240px);
+  color:rgba(134,163,198,.28);
+}
+.molly-ocean-event-dolphins{
+  width:clamp(190px,30vw,340px);
+  color:rgba(162,203,220,.32);
+}
+.molly-ocean-event-turtle{
+  width:clamp(90px,14vw,150px);
+  color:rgba(139,182,166,.34);
+}
+@keyframes molly-ocean-event-cross{
+  0%{transform:translate3d(0,2vh,0) scale(.9);opacity:0}
+  9%{opacity:.56}
+  45%{transform:translate3d(var(--event-mid,50vw),-1vh,0) scale(1);opacity:.58}
+  78%{transform:translate3d(var(--event-mid-2,105vw),1vh,0) scale(1.02);opacity:.52}
+  100%{transform:translate3d(var(--event-travel,155vw),-1vh,0) scale(.92);opacity:0}
+}
+@media(max-width:760px){
+  .molly-ocean-event-whale{width:clamp(190px,62vw,300px)}
+  .molly-ocean-event-dolphins{width:clamp(170px,54vw,250px)}
+  .molly-ocean-event-school{width:clamp(125px,42vw,190px)}
+}
+
+
+/* Los eventos se dibujan en una capa propia del viewport para que no queden ocultos tras el contenido. */
+#molly-ocean-events{
+  position:absolute!important;
+  top:0!important;
+  right:0!important;
+  bottom:0!important;
+  left:0!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:100vh!important;
+  z-index:2!important;
+  overflow:visible!important;
+  pointer-events:none!important;
+}
+
+@media(prefers-reduced-motion:reduce){
+  #molly-ocean-events{display:none!important;animation:none!important}
+  .molly-underwater-jellyfish{display:none!important;animation:none!important}
+}
+
+
+/* Bixie global site background: no seasonal art, images, particles or visual overlays. */
+body:not(.babel-page){
+  --molly-season-background:none!important;
+  --molly-season-image:none!important;
+  --molly-season-tint:transparent!important;
+  --bg:#11132e!important;
+  --panel:#1a2040!important;
+  --panel2:#23264b!important;
+  --accent:#a99af3!important;
+  --accent2:#7fa8ff!important;
+  --purple:#a99af3!important;
+  --violet:#8d83ee!important;
+  --molly-season-accent:#a99af3!important;
+  --molly-block-bg:rgba(27,31,66,.84)!important;
+  --molly-block-border:rgba(157,166,255,.23)!important;
+}
+html[data-background] body:not(.babel-page){
+  background-color:#11132e!important;
+  background-image:linear-gradient(132deg,#10132c 0%,#17284b 52%,#2b1947 100%)!important;
+  background-attachment:fixed!important;
+}
+html[data-background] body:not(.babel-page)::before,
+html[data-background] body:not(.babel-page)::after,
+html[data-background] body:not(.babel-page) #molly-seasonal-particles,
+html[data-background] body:not(.babel-page) #molly-season-particles,
+html[data-background] body:not(.babel-page) #molly-ocean-events{
+  display:none!important;content:none!important;background:none!important;animation:none!important
+}
+html[data-background] body:not(.babel-page) .molly-season-particle,
+html[data-background] body:not(.babel-page) .molly-underwater-creature,
+html[data-background] body:not(.babel-page) .molly-underwater-ship,
+html[data-background] body:not(.babel-page) .molly-ocean-event{display:none!important}
+body:not(.babel-page) a{color:#b7bdff}
+body:not(.babel-page) .gradient-text,body:not(.babel-page) .brand span{background:linear-gradient(100deg,#9ebaff 5%,#b7a3ff 92%)!important;background-clip:text!important;-webkit-background-clip:text!important}
+body:not(.babel-page) .eyebrow,body:not(.babel-page) .kicker{color:#b8b1ff!important}
+
+
+/* Higher-specificity page canvas override; Babel is intentionally excluded. */
+html[data-background] body:not(.babel-page){
+  background-color:#11132e!important;
+  background-image:linear-gradient(132deg,#10132c 0%,#17284b 52%,#2b1947 100%)!important;
+  background-attachment:fixed!important;
+}

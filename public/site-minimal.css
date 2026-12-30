@@ -1,0 +1,374 @@
+/* Bixie website · minimal visual system */
+:root{
+  color-scheme:dark;
+  --bixie-site-bg:#050505;
+  --bixie-site-panel:#0c0c0c;
+  --bixie-site-panel-soft:#141414;
+  --bixie-site-line:rgba(255,255,255,.14);
+  --bixie-site-text:#f0f0f0;
+  --bixie-site-muted:#a3a3a3;
+  --bixie-site-accent:#c7b8ee;
+}
+html{min-height:100%;scroll-behavior:auto!important}
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;scroll-snap-type:none!important}
+body:not(.babel-page):not(.builder-page){
+  min-height:100vh;
+  background:#050505!important;background-image:none!important;
+  background-attachment:fixed!important;
+  color:var(--bixie-site-text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  text-rendering:optimizeLegibility;
+}
+body:not(.babel-page):not(.builder-page) :where(h1,h2,h3,h4,h5,h6){
+  font-family:Inter,ui-sans-serif,system-ui,sans-serif!important;
+  letter-spacing:-.045em;
+}
+body:not(.babel-page):not(.builder-page) :where(h1){font-weight:780}
+body:not(.babel-page):not(.builder-page) :where(p,li,small,.muted,.description,.subtitle){line-height:1.65}
+body:not(.babel-page):not(.builder-page) :where(a){text-underline-offset:3px}
+body:not(.babel-page):not(.builder-page) :where(a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible){
+  outline:2px solid #aab7ff!important;outline-offset:3px;
+}
+body:not(.babel-page):not(.builder-page) :where(button,.button,.btn,[role=button]){
+  border-radius:8px!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,opacity .16s ease!important;
+}
+body:not(.babel-page):not(.builder-page) :where(button:hover,.button:hover,.btn:hover,[role=button]:hover){
+  box-shadow:none!important;
+  filter:brightness(1.08);
+}
+body:not(.babel-page):not(.builder-page) :where(input,select,textarea){
+  border-radius:8px!important;
+  box-shadow:none;
+}
+body:not(.babel-page):not(.builder-page) :where(.card,.panel,.panel-card,.feature-card,.server-card,.bot-card,.profile-card,.content-card,.dashboard-card,.settings-card,.modal-card,.stat-card,.support-card,.command-card,.category-card,.info-card,.guild-card,.surface,.widget-card){
+  border-radius:12px!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  border-color:var(--bixie-site-line)!important;
+}
+body:not(.babel-page):not(.builder-page) :where(.card,.panel,.panel-card,.feature-card,.server-card,.bot-card,.profile-card,.content-card,.dashboard-card,.settings-card,.modal-card,.stat-card,.support-card,.command-card,.category-card,.info-card,.guild-card,.surface,.widget-card){
+  background:#0c0c0c!important;
+}
+body:not(.babel-page):not(.builder-page) :where(hr){border-color:var(--bixie-site-line);opacity:1}
+body:not(.babel-page):not(.builder-page) :where(table){border-collapse:collapse}
+body:not(.babel-page):not(.builder-page) :where(th,td){border-color:var(--bixie-site-line)}
+body:not(.babel-page):not(.builder-page) :where(img,video,iframe){max-width:100%}
+body:not(.babel-page):not(.builder-page) :where(dialog,.modal,.popover,.dropdown-menu){
+  border:1px solid var(--bixie-site-line)!important;
+  border-radius:12px!important;
+  box-shadow:0 16px 48px #0006!important;
+}
+body:not(.babel-page):not(.builder-page) :where(.badge,.chip,.tag){box-shadow:none!important}
+body:not(.babel-page):not(.builder-page):not(.builder-page) :where(main,.page-shell,.content-shell,.container){
+  scroll-margin-top:18px;
+}
+body:not(.babel-page):not(.builder-page) ::selection{background:#8091ff55;color:#fff}
+@media(max-width:760px){
+  body:not(.babel-page):not(.builder-page) :where(.card,.panel,.panel-card,.feature-card,.server-card,.bot-card,.profile-card,.content-card,.dashboard-card,.settings-card,.modal-card,.stat-card,.support-card,.command-card,.category-card,.info-card,.guild-card,.surface,.widget-card){border-radius:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  body:not(.babel-page):not(.builder-page) *{transition:none!important;animation:none!important}
+}
+
+
+/* Separación y jerarquía visual para que las páginas no queden apelmazadas. */
+body:not(.babel-page):not(.builder-page) main,
+body:not(.babel-page):not(.builder-page) .page-shell,
+body:not(.babel-page):not(.builder-page) .content-shell{
+  gap:clamp(18px,2.4vw,30px);
+}
+body:not(.babel-page):not(.builder-page) main>section+section,
+body:not(.babel-page):not(.builder-page) main>article+section,
+body:not(.babel-page):not(.builder-page) .page-shell>section+section,
+body:not(.babel-page):not(.builder-page) .content-shell>section+section{
+  margin-top:clamp(22px,3vw,36px);
+}
+body:not(.babel-page):not(.builder-page) .page-head,
+body:not(.babel-page):not(.builder-page) .section-head{
+  margin-bottom:clamp(16px,2vw,24px);
+}
+body:not(.babel-page):not(.builder-page) .form-grid{
+  gap:clamp(14px,1.8vw,20px);
+}
+body:not(.babel-page):not(.builder-page) :where(p,.muted,.description){
+  line-height:1.65;
+}
+body:not(.babel-page):not(.builder-page) :where(.card,.panel,.surface,.content-card){
+  padding:clamp(16px,2vw,24px);
+}
+body:not(.babel-page):not(.builder-page) :where(.tiles,.grid,.feature-grid){
+  gap:clamp(12px,1.6vw,18px);
+}
+@media(max-width:760px){
+  body:not(.babel-page):not(.builder-page) main>section+section,
+  body:not(.babel-page):not(.builder-page) .page-shell>section+section,
+  body:not(.babel-page):not(.builder-page) .content-shell>section+section{margin-top:18px}
+}
+
+
+/* Final override: regular pages stay on the flat Bixie canvas, not old
+   seasonal/space/ocean pseudo backgrounds. The Babel Tower is exempt. */
+html[data-background="solid"] body:not(.babel-page){
+  background:#101629!important;
+  background-image:none!important;
+  background-attachment:initial!important;
+}
+html[data-background="solid"] body:not(.babel-page)::before,
+html[data-background="solid"] body:not(.babel-page)::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  background-image:none!important;
+  filter:none!important;
+}
+html[data-background="solid"] #molly-seasonal-particles,
+html[data-background="solid"] #molly-season-particles,
+html[data-background="solid"] #molly-ocean-events{display:none!important}
+
+
+/* Unified Bixie site system */
+:root{
+  color-scheme:dark;
+  --bixie-site-bg:#111214;
+  --bixie-site-panel:#191b1f;
+  --bixie-site-panel-soft:#202228;
+  --bixie-site-line:rgba(255,255,255,.10);
+  --bixie-site-text:#e8e9ec;
+  --bixie-site-muted:#a6a8af;
+  --bixie-site-accent:#b4a6d0;
+}
+html{background:var(--bixie-site-bg)}
+body:not(.babel-page):not(.builder-page){
+  background:var(--bixie-site-bg)!important;
+  background-image:none!important;
+  color:var(--bixie-site-text)!important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;
+}
+body:not(.babel-page):not(.builder-page)::before,
+body:not(.babel-page):not(.builder-page)::after{
+  display:none!important;content:none!important;background:none!important;
+  filter:none!important;animation:none!important;
+}
+body:not(.babel-page):not(.builder-page) :where(h1,h2,h3,h4,h5,h6){
+  color:#f0f0f2;letter-spacing:-.035em;text-shadow:none!important;
+}
+body:not(.babel-page):not(.builder-page) :where(p,li,small,.muted,.description,.subtitle){
+  color:inherit;line-height:1.65;
+}
+body:not(.babel-page):not(.builder-page) :where(a){color:#c2b5dc;text-underline-offset:3px}
+body:not(.babel-page):not(.builder-page) :where(a:hover){color:#e0d8ef}
+body:not(.babel-page):not(.builder-page) :where(.card,.panel,.panel-card,.feature-card,.server-card,.bot-card,.profile-card,.content-card,.dashboard-card,.settings-card,.modal-card,.stat-card,.support-card,.command-card,.category-card,.info-card,.guild-card,.surface,.widget-card,.gate-card){
+  background:var(--bixie-site-panel)!important;
+  border:1px solid var(--bixie-site-line)!important;
+  border-radius:10px!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+body:not(.babel-page):not(.builder-page) :where(button,.button,.btn,[role=button]){
+  border-radius:8px!important;box-shadow:none!important;text-shadow:none!important;
+  background-image:none!important;transform:none!important;filter:none!important;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease!important;
+}
+body:not(.babel-page):not(.builder-page) :where(button:hover,.button:hover,.btn:hover,[role=button]:hover){
+  box-shadow:none!important;transform:none!important;filter:none!important;
+}
+body:not(.babel-page):not(.builder-page) :where(.primary,.btn-primary,button.primary,input[type=submit]){
+  background:#b4a6d0!important;border:1px solid #b4a6d0!important;color:#17151c!important;
+}
+body:not(.babel-page):not(.builder-page) :where(input,select,textarea){
+  color:#e8e9ec!important;background:#14161a!important;border:1px solid #34363d!important;
+  border-radius:8px!important;box-shadow:none!important;
+}
+body:not(.babel-page):not(.builder-page) :where(input::placeholder,textarea::placeholder){color:#777a83!important}
+body:not(.babel-page):not(.builder-page) :where(hr,th,td){border-color:var(--bixie-site-line)!important}
+body:not(.babel-page):not(.builder-page) :where(dialog,.modal,.popover,.dropdown-menu){
+  background:#191b1f!important;border:1px solid #34363d!important;border-radius:10px!important;
+  box-shadow:0 16px 44px #0008!important;backdrop-filter:none!important;
+}
+body:not(.babel-page):not(.builder-page) :where(a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible){
+  outline:2px solid var(--bixie-site-accent)!important;outline-offset:3px;
+}
+body:not(.babel-page):not(.builder-page) ::selection{background:#b4a6d055;color:#fff}
+@media(prefers-reduced-motion:reduce){
+  body:not(.babel-page):not(.builder-page) *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+
+/* Specialized surfaces used by service status and dashboard sections */
+body:not(.babel-page):not(.builder-page) :where(.stat,.detail-stat,.tile,.feature,.server-row){
+  background:var(--bixie-site-panel)!important;
+  color:var(--bixie-site-text)!important;
+  border:1px solid var(--bixie-site-line)!important;
+  border-radius:9px!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+body:not(.babel-page):not(.builder-page) :where(.notice,.callout,.warning,.success,.hint,.info-row){
+  background:#191b1f!important;
+  color:var(--bixie-site-muted)!important;
+  border:1px solid var(--bixie-site-line)!important;
+  border-left:2px solid #8f83a8!important;
+  border-radius:8px!important;
+  box-shadow:none!important;
+}
+body:not(.babel-page):not(.builder-page) :where(.stat small,.detail-stat small,.tile small,.feature small,.server-row small){
+  color:var(--bixie-site-muted)!important;
+}
+body:not(.babel-page):not(.builder-page) :where(.stat strong,.detail-stat strong,.tile strong,.feature strong,.server-row strong){
+  color:var(--bixie-site-text)!important;
+}
+
+
+/* Bixie flat UI — shared by every public page, including the Babel Tower.
+   Keep functional imagery and avatars, but remove decorative depth from UI surfaces. */
+body :where(
+  .card,.panel,.panel-card,.feature-card,.server-card,.bot-card,.profile-card,
+  .content-card,.dashboard-card,.settings-card,.modal-card,.stat-card,
+  .support-card,.command-card,.category-card,.info-card,.guild-card,
+  .surface,.widget-card,.gate-card,.stat,.detail-stat,.tile,.feature,
+  .server-row,.notice,.callout,.warning,.success,.hint,.info-row,
+  .height-card,.babel-world,.tower-scene,.tower-block,.tower-foundation,
+  .contribute-panel,.babel-letter-paper,.babel-envelope
+){
+  border-radius:2px!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+body :where(button,.button,.btn,[role=button],input[type=button],input[type=submit]){
+  border-radius:2px!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  background-image:none!important;
+  transform:none!important;
+}
+body :where(input,select,textarea){
+  border-radius:2px!important;
+  box-shadow:none!important;
+}
+body :where(dialog,.modal,.popover,.dropdown-menu){
+  border-radius:2px!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+body :where(.card,.panel,.panel-card,.feature-card,.server-card,.bot-card,.profile-card,
+  .content-card,.dashboard-card,.settings-card,.modal-card,.stat-card,.support-card,
+  .command-card,.category-card,.info-card,.guild-card,.surface,.widget-card,.gate-card,
+  .stat,.detail-stat,.tile,.feature,.server-row,.notice,.callout,.warning,.success,.hint){
+  background-image:none!important;
+}
+
+/* Babel Tower keeps its own colour identity while using flat, level surfaces. */
+body.babel-page .height-card,
+body.babel-page .babel-world,
+body.babel-page .tower-scene,
+body.babel-page .tower-block,
+body.babel-page .tower-foundation,
+body.babel-page .contribute-panel,
+body.babel-page .babel-letter-paper,
+body.babel-page .babel-envelope{
+  border-radius:2px!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+body.babel-page .tower-block,
+body.babel-page .tower-foundation,
+body.babel-page .babel-envelope-back,
+body.babel-page .babel-envelope-front,
+body.babel-page .babel-envelope-flap{
+  background-image:none!important;
+}
+body.babel-page .tower-block.tone-0{background:#87996d!important}
+body.babel-page .tower-block.tone-1{background:#849b8d!important}
+body.babel-page .tower-block.tone-2{background:#b99a70!important}
+body.babel-page .tower-block.tone-3{background:#7899a5!important}
+body.babel-page .tower-block.tone-4{background:#a18482!important}
+body.babel-page .tower-foundation{background:#62503d!important}
+body.babel-page .babel-letter-paper{background:#fffdf5!important}
+body.babel-page .babel-letter-overlay{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+
+/* Global unboxed layout: remove decorative cards and panels from every public page.
+   Keep controls, code examples, avatars and the actual Babel message tower intact. */
+html body main :is(
+  section, article, aside, li, details, fieldset, figure,
+  .card, .panel, .panel-card, .feature-card, .server-card, .bot-card,
+  .profile-card, .content-card, .dashboard-card, .settings-card,
+  .stat-card, .support-card, .command-card, .category-card, .info-card,
+  .guild-card, .surface, .widget-card, .gate-card, .stat, .detail-stat,
+  .tile, .feature, .server-row, .notice, .callout, .warning, .success,
+  .hint, .info-row, .home-service, .home-feature, .home-resource, .dev,
+  .status-section, .status-panel, .status-extra-card, .command-item,
+  .closing-card, .connections-card, .race-panel, .race-slot,
+  .race-roll-results, .race-replace-panel, .race-result-option,
+  .race-replace-option, .race-catalog-item, .settings-group,
+  .profile-editor, .post, .form-section, .faq-item, .section-card,
+  .overview-card, .directory-card, .molly-page-info, .molly-info-card,
+  .support-message-card, .matador-doc-sidebar,
+  [class*="-card"], [class*="_card"], [class*="-panel"], [class*="_panel"],
+  [class*="-tile"], [class*="_tile"], [class*="-widget"], [class*="_widget"],
+  [class*="-surface"], [class*="_surface"], [class*="-box"], [class*="_box"]
+):not(.tower-block):not(.tower-foundation):not(.babel-world):not(.height-card):not(.babel-letter-paper):not(.babel-envelope):not(.babel-envelope-back):not(.babel-envelope-front):not(.babel-envelope-flap){
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+  filter:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  transform:none!important;
+  text-shadow:none!important;
+}
+
+html body main :is(
+  section, article, aside, li, details, fieldset, figure,
+  .card, .panel, .panel-card, .feature-card, .server-card, .bot-card,
+  .profile-card, .content-card, .dashboard-card, .settings-card,
+  .stat-card, .support-card, .command-card, .category-card, .info-card,
+  .guild-card, .surface, .widget-card, .gate-card, .stat, .detail-stat,
+  .tile, .feature, .server-row, .notice, .callout, .warning, .success,
+  .hint, .info-row, .home-service, .home-feature, .home-resource, .dev,
+  .status-section, .status-panel, .status-extra-card, .command-item,
+  .closing-card, .connections-card, .race-panel, .race-slot,
+  .race-roll-results, .race-replace-panel, .race-result-option,
+  .race-replace-option, .race-catalog-item, .settings-group,
+  .profile-editor, .post, .form-section, .faq-item, .section-card,
+  .overview-card, .directory-card, .molly-page-info, .molly-info-card,
+  .support-message-card, .matador-doc-sidebar,
+  [class*="-card"], [class*="_card"], [class*="-panel"], [class*="_panel"],
+  [class*="-tile"], [class*="_tile"], [class*="-widget"], [class*="_widget"],
+  [class*="-surface"], [class*="_surface"], [class*="-box"], [class*="_box"]
+):not(.tower-block):not(.tower-foundation):not(.babel-world):not(.height-card):not(.babel-letter-paper):not(.babel-envelope):not(.babel-envelope-back):not(.babel-envelope-front):not(.babel-envelope-flap):is(:hover,:focus,:active){
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  filter:none!important;
+  transform:none!important;
+}
+
+/* Remove the leftover boxed wrappers on pages whose main content is a direct child. */
+html body main> :is(section,article,aside,div):not(.tower-block):not(.babel-world):not(.babel-letter-paper):not(.babel-envelope):not([class*="code"]){
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+
+/* Keep editable controls legible and clearly operable on the plain page. */
+html body :is(input,select,textarea,button,[role="button"]){
+  box-shadow:none!important;
+  filter:none!important;
+}

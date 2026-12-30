@@ -1,0 +1,338 @@
+(() => {
+  "use strict";
+
+  const documents = {
+    guide: { title: "Development guide", type: "markdown", url: "/matador-docs/source/guide" },
+    sdk: { title: "Python SDK", type: "markdown", url: "/matador-docs/source/sdk" },
+    setup: { title: "Getting started", type: "markdown", url: "/matador-docs/source/setup" },
+    node: { title: "JavaScript example", type: "code", language: "JavaScript · Node.js", url: "/matador-docs/source/node" },
+    python: { title: "Python example", type: "code", language: "Python · Matador SDK", url: "/matador-docs/source/python" }
+  };
+  const contentRoot = document.getElementById("matador-doc-content");
+  const toc = document.getElementById("matador-doc-toc");
+  const search = document.getElementById("matador-doc-search");
+  const tabs = [...document.querySelectorAll("[data-doc]")];
+
+  const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
+
+  function slugify(value) {
+    return String(value).normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "section";
+  }
+
+  function resolveLink(target) {
+    const knownDocs = {
+      "MATADOR_DEVELOPERS.md": "guide",
+      "MATADOR_SDK_REFERENCE.md": "sdk",
+      "MATADOR_SETUP.md": "setup"
+    };
+    if (knownDocs[target]) return { href: "?doc=" + knownDocs[target], doc: knownDocs[target] };
+    if (/^(https?:\/\/|mailto:)/i.test(target)) return { href: target, external: true };
+    if (target.startsWith("#")) return { href: target };
+    if (/^[a-z0-9_./-]+$/i.test(target)) {
+      return {
+        href: "https://github.com/Bjarnos/matador-chat/blob/main/" + target,
+        external: true
+      };
+    }
+    return { href: "#" };
+  }
+
+  function inlineMarkdown(source) {
+    let value = escapeHtml(source);
+    const stored = [];
+    const hold = html => {
+      const key = "%%MATADOR_DOC_" + stored.length + "%%";
+      stored.push(html);
+      return key;
+    };
+    const tick = String.fromCharCode(96);
+    const codePattern = new RegExp(tick + "([^" + tick + "]+)" + tick, "g");
+    value = value.replace(codePattern, (_match, code) => hold("<code>" + code + "</code>"));
+    value = value.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, label, rawTarget) => {
+      const target = rawTarget.replaceAll("&amp;", "&");
+      const link = resolveLink(target);
+      const docAttr = link.doc ? ' data-doc-target="' + link.doc + '"' : "";
+      const external = link.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+      return hold('<a href="' + escapeHtml(link.href) + '"' + docAttr + external + ">" + label + "</a>");
+    });
+    value = value.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    value = value.replace(/~~([^~]+)~~/g, "<del>$1</del>");
+    value = value.replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
+    for (let index = 0; index < stored.length; index += 1) {
+      value = value.replaceAll("%%MATADOR_DOC_" + index + "%%", stored[index]);
+    }
+    return value;
+  }
+
+  function tableCells(line) {
+    return line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(cell => cell.trim());
+  }
+
+  function renderMarkdown(markdown) {
+    const lines = String(markdown || "").replace(/\r/g, "").split("\n");
+    const output = [];
+    const usedIds = new Set();
+    let sectionOpen = false;
+    let introOpen = false;
+    let index = 0;
+    const fenceChar = String.fromCharCode(96);
+    const fenceStart = line => line.trim().startsWith(fenceChar.repeat(3)) || line.trim().startsWith("~~~");
+    const closeSection = () => {
+      if (sectionOpen) output.push("</section>");
+      sectionOpen = false;
+    };
+    const closeIntro = () => {
+      if (introOpen) output.push("</div>");
+      introOpen = false;
+    };
+    const ensureIntro = () => {
+      if (!sectionOpen && !introOpen) {
+        output.push('<div class="doc-intro">');
+        introOpen = true;
+      }
+    };
+    const uniqueId = label => {
+      const base = slugify(label);
+      let id = base, suffix = 2;
+      while (usedIds.has(id)) id = base + "-" + suffix++;
+      usedIds.add(id);
+      return id;
+    };
+    const isBlockStart = line => /^#{1,4}\s/.test(line) || fenceStart(line) ||
+      /^\s*>/.test(line) || /^\s*([-*+]\s+|\d+\.\s+)/.test(line) ||
+      /^\s*\|/.test(line) || /^\s*(---+|___+|\*\*\*+)\s*$/.test(line);
+
+    while (index < lines.length) {
+      const line = lines[index];
+      if (!line.trim()) { index += 1; continue; }
+
+      if (fenceStart(line)) {
+        closeIntro();
+        const marker = line.trim().startsWith("~~~") ? "~~~" : fenceChar.repeat(3);
+        const language = line.trim().slice(3).trim() || "code";
+        const codeLines = [];
+        index += 1;
+        while (index < lines.length && !lines[index].trim().startsWith(marker)) {
+          codeLines.push(lines[index]);
+          index += 1;
+        }
+        if (index < lines.length) index += 1;
+        output.push('<div class="doc-code"><div class="doc-code-head"><span>' +
+          escapeHtml(language.toUpperCase()) +
+          '</span><button type="button" data-copy-code>Copy</button></div><pre><code>' +
+          escapeHtml(codeLines.join("\n")) + '</code></pre></div>');
+        continue;
+      }
+
+      const heading = line.match(/^(#{1,4})\s+(.+)$/);
+      if (heading) {
+        closeIntro();
+        const level = heading[1].length;
+        const label = heading[2].replace(/\s+#+\s*$/, "");
+        const id = uniqueId(label);
+        if (level === 1) {
+          closeSection();
+          output.push('<div class="doc-intro"><h1 id="' + id + '">' + inlineMarkdown(label) + "</h1>");
+          introOpen = true;
+        } else if (level === 2) {
+          closeSection();
+          output.push('<section class="doc-section" id="' + id + '"><h2>' + inlineMarkdown(label) + "</h2>");
+          sectionOpen = true;
+        } else {
+          ensureIntro();
+          output.push("<h" + level + ' id="' + id + '">' + inlineMarkdown(label) + "</h" + level + ">");
+        }
+        index += 1;
+        continue;
+      }
+
+      if (/^\s*(---+|___+|\*\*\*+)\s*$/.test(line)) {
+        ensureIntro();
+        output.push("<hr>");
+        index += 1;
+        continue;
+      }
+
+      if (/^\s*>/.test(line)) {
+        ensureIntro();
+        const quote = [];
+        while (index < lines.length && /^\s*>/.test(lines[index])) {
+          quote.push(lines[index].replace(/^\s*>\s?/, ""));
+          index += 1;
+        }
+        output.push("<blockquote><p>" + inlineMarkdown(quote.join(" ")) + "</p></blockquote>");
+        continue;
+      }
+
+      const listMatch = line.match(/^\s*[-*+]\s+(.+)$/) || line.match(/^\s*\d+\.\s+(.+)$/);
+      if (listMatch) {
+        ensureIntro();
+        const ordered = /^\s*\d+\./.test(line);
+        const tag = ordered ? "ol" : "ul";
+        const items = [];
+        while (index < lines.length) {
+          const match = lines[index].match(/^\s*[-*+]\s+(.+)$/) || lines[index].match(/^\s*\d+\.\s+(.+)$/);
+          if (!match || /^\s*\d+\./.test(lines[index]) !== ordered) break;
+          items.push("<li>" + inlineMarkdown(match[1]) + "</li>");
+          index += 1;
+        }
+        output.push("<" + tag + ">" + items.join("") + "</" + tag + ">");
+        continue;
+      }
+
+      if (line.includes("|") && index + 1 < lines.length && /^\s*\|?\s*:?-{3,}/.test(lines[index + 1])) {
+        ensureIntro();
+        const headers = tableCells(line);
+        index += 2;
+        const rows = [];
+        while (index < lines.length && lines[index].includes("|") && lines[index].trim()) {
+          rows.push(tableCells(lines[index]));
+          index += 1;
+        }
+        output.push("<table><thead><tr>" + headers.map(cell => "<th>" + inlineMarkdown(cell) + "</th>").join("") +
+          "</tr></thead><tbody>" + rows.map(row => "<tr>" + headers.map((_cell, cellIndex) =>
+            "<td>" + inlineMarkdown(row[cellIndex] || "") + "</td>"
+          ).join("") + "</tr>").join("") + "</tbody></table>");
+        continue;
+      }
+
+      ensureIntro();
+      const paragraph = [line.trim()];
+      index += 1;
+      while (index < lines.length && lines[index].trim() && !isBlockStart(lines[index])) {
+        paragraph.push(lines[index].trim());
+        index += 1;
+      }
+      output.push("<p>" + inlineMarkdown(paragraph.join(" ")) + "</p>");
+    }
+
+    closeIntro();
+    closeSection();
+    return output.join("\n");
+  }
+
+  function buildToc() {
+    toc.replaceChildren();
+    const headings = [...contentRoot.querySelectorAll(".doc-section > h2, .doc-section h3, .doc-intro h2, .doc-intro h3")];
+    if (!headings.length) {
+      const note = document.createElement("p");
+      note.className = "matador-doc-muted";
+      note.textContent = "This example does not need a contents list.";
+      toc.append(note);
+      return;
+    }
+    for (const heading of headings) {
+      const link = document.createElement("a");
+      link.href = "#" + heading.id;
+      link.textContent = heading.textContent;
+      link.dataset.level = heading.tagName === "H3" ? "3" : "2";
+      toc.append(link);
+    }
+  }
+
+  function applySearch() {
+    const query = String(search.value || "").trim().toLocaleLowerCase("en-GB");
+    const sections = [...contentRoot.querySelectorAll(".doc-section")];
+    let visible = 0;
+    for (const section of sections) {
+      const matches = !query || section.textContent.toLocaleLowerCase("en-GB").includes(query);
+      section.hidden = !matches;
+      if (matches) visible += 1;
+    }
+    const intro = contentRoot.querySelector(".doc-intro");
+    if (intro) intro.hidden = Boolean(query) && !intro.textContent.toLocaleLowerCase("en-GB").includes(query);
+    for (const link of toc.querySelectorAll("a")) {
+      const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      link.hidden = Boolean(query) && !(target && !target.closest("[hidden]"));
+    }
+    let empty = contentRoot.querySelector(".doc-search-empty");
+    if (query && visible === 0 && !(intro && !intro.hidden)) {
+      if (!empty) {
+        empty = document.createElement("p");
+        empty.className = "doc-empty doc-search-empty";
+        empty.textContent = "No results were found in this section.";
+        contentRoot.append(empty);
+      }
+    } else if (empty) empty.remove();
+  }
+
+  function setActiveTab(id) {
+    for (const tab of tabs) {
+      const active = tab.dataset.doc === id;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+    }
+    search.value = "";
+    history.replaceState(null, "", "?doc=" + encodeURIComponent(id));
+  }
+
+  async function loadDocument(id) {
+    if (!documents[id]) id = "guide";
+    setActiveTab(id);
+    const item = documents[id];
+    contentRoot.innerHTML = '<div class="matador-doc-loading"><span class="matador-doc-spinner" aria-hidden="true"></span><strong>Loading ' +
+      escapeHtml(item.title) + '…</strong><span>Loading the documentation content.</span></div>';
+    toc.innerHTML = '<p class="matador-doc-muted">Building contents…</p>';
+    try {
+      const response = await fetch(item.url, { cache: "no-store", credentials: "same-origin" });
+      if (!response.ok) throw new Error("Could not load the document (HTTP " + response.status + ").");
+      const source = await response.text();
+      if (item.type === "code") {
+        contentRoot.innerHTML = '<section class="doc-section doc-source" id="example"><h2>' +
+          escapeHtml(item.title) + '</h2><p>Reference example. Set up a test server before registering commands.</p>' +
+          '<div class="doc-code"><div class="doc-code-head"><span>' + escapeHtml(item.language) +
+          '</span><button type="button" data-copy-code>Copy</button></div><pre><code>' +
+          escapeHtml(source) + '</code></pre></div></section>';
+      } else {
+        contentRoot.innerHTML = renderMarkdown(source);
+      }
+      buildToc();
+      applySearch();
+    } catch (error) {
+      contentRoot.innerHTML = '<div class="doc-empty"><strong>Could not load the documentation.</strong><p>' +
+        escapeHtml(error.message) + '</p><a href="https://github.com/Bjarnos/matador-chat" target="_blank" rel="noopener noreferrer">Open the repository</a></div>';
+      toc.replaceChildren();
+    }
+  }
+
+  tabs.forEach(tab => tab.addEventListener("click", () => loadDocument(tab.dataset.doc)));
+  search.addEventListener("input", applySearch);
+
+  document.addEventListener("click", async event => {
+    const copy = event.target.closest("[data-copy-code]");
+    if (copy) {
+      const code = copy.closest(".doc-code")?.querySelector("code")?.textContent || "";
+      try {
+        await navigator.clipboard.writeText(code);
+        copy.textContent = "Copied";
+        setTimeout(() => { copy.textContent = "Copy"; }, 1500);
+      } catch {
+        copy.textContent = "Unavailable";
+      }
+      return;
+    }
+  });
+
+  contentRoot.addEventListener("click", event => {
+    const docLink = event.target.closest("[data-doc-target]");
+    if (!docLink) return;
+    event.preventDefault();
+    loadDocument(docLink.dataset.docTarget);
+  });
+
+  toc.addEventListener("click", event => {
+    const link = event.target.closest("a[href^='#']");
+    if (!link) return;
+    const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    if (heading) {
+      heading.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      toc.querySelectorAll("a").forEach(item => item.classList.toggle("is-active", item === link));
+    }
+  });
+
+  const requested = new URLSearchParams(location.search).get("doc") || "guide";
+  loadDocument(requested);
+})();

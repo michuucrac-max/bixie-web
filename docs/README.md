@@ -15,6 +15,7 @@ The documents below are rendered by the public documentation page at `/matador`.
 - `MATADOR_SETUP.md`: Matador application setup and safe test-server workflow.
 - `BIXIE_MATATOR.md`: separate reference for Bixie's Matator implementation, its current commands, role safeguards and Altare process controls. It contains an explicit non-affiliation notice.
 - `MATADOR_EXAMPLES.md`: practical Bixie Matator command examples, form walkthroughs, Spanish command meanings and troubleshooting.
+- `MATADOR_BIXIE_BRIDGE.md`: standalone Bixie Bridge toolkit installation, migration instructions, JavaScript/Python examples, compatibility limits and project links.
 - `MATADOR_EXTERNAL_REFERENCE.md`: external Python package, SDK docs, source, REST API, OpenAPI and platform integration links, plus version-compatibility and security notes.
 - `examples/`: Node.js HTTP/Gateway and Python SDK examples.
 
@@ -29,3 +30,12 @@ Credits are retained in the relevant source documents: Theo shared the original 
 - `PORTAL_SETUP.md`: English setup and operational guide for the existing Altare application, OAuth2, dashboard, repository boundaries and the independent Matator process.
 
 Historical documentation snapshots are kept under `archive/` and are not part of the current public site.
+
+
+## Project ownership and licences
+
+- `PROJECTS_AND_LICENSING.md`: project map, repository boundaries, licence notices, credits and third-party trademark disclaimers.
+- `public/legal.html`: public legal notice and licence summary.
+- `public/projects.html`: public directory of Bixie-related repositories.
+
+This repository is All Rights Reserved unless a file carries a separate notice. See the root LICENSE file.

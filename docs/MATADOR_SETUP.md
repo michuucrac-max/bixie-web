@@ -8,7 +8,7 @@ This is an independent, community-maintained setup guide for creating and testin
 
 - [Python package on PyPI](https://pypi.org/project/matador-chat/)
 - [Python library documentation](https://matador.bjarnos.dev/)
-- [Library source](https://github.com/Bjarnos/matador-chat/)
+- [Library source](/matador?doc=sdk)
 - [REST API documentation](https://matador.bjarnos.dev/api/)
 - [OpenAPI specification](https://matador.bjarnos.dev/api/openapi.json)
 - [Matador-hosted Python integration page](http://matador.chat/i/python)

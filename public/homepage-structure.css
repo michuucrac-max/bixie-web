@@ -121,3 +121,45 @@ body.home-page button{font:inherit;cursor:pointer}
  .home-feature-grid,.home-team-grid{grid-template-columns:1fr}
  .home-closing-inner,.home-footer-inner{align-items:flex-start;flex-direction:column}
 }
+
+
+/* Flat violet system: no stacked card backgrounds or filled button blocks. */
+:root {
+  --page: #160f22;
+  --surface: transparent;
+  --surface-2: transparent;
+  --border: #3b2b4d;
+  --text: #f5efff;
+  --muted: #c1b4d2;
+  --soft: #9b8aad;
+  --accent: #c5a7ff;
+  --good: #86cba8;
+}
+html, body.home-page { background: #160f22 !important; background-image: none !important; color: #f5efff !important; }
+.home-header, .home-footer { background: #160f22 !important; border-color: #3b2b4d !important; }
+.home-primary, .home-secondary, .home-refresh {
+  background: transparent !important; color: #eadcff !important;
+  border: 1px solid #75589a !important; border-radius: 3px !important;
+  box-shadow: none !important;
+}
+.home-primary:hover, .home-secondary:hover, .home-refresh:hover {
+  background: #2b1d3b !important; border-color: #b996eb !important; color: #fff !important;
+}
+.home-service, .home-feature, .home-resource, .home-team-grid .dev {
+  background: transparent !important; border-radius: 0 !important; box-shadow: none !important;
+}
+.home-service { border-top-color: #75589a !important; }
+.home-feature-grid, .home-team-grid, .home-resource-grid,
+.home-feature, .home-resource+.home-resource, .home-team-grid .dev {
+  border-color: #3b2b4d !important;
+}
+.home-hero-aside { border-color: #75589a !important; }
+.home-hero-aside>a, .home-feature a, .home-resource em { color: #c5a7ff !important; }
+.home-hero-character { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 0 0 24px; }
+.home-hero-character img {
+  display: block; width: 144px; height: 144px; aspect-ratio: 1;
+  object-fit: cover; border-radius: 50%; border: 1px solid #75589a;
+  background: transparent; box-shadow: none;
+}
+.home-hero-character span { color: #f5efff; font-size: .9rem; font-weight: 700; }
+.home-service-identity>img, .home-team-grid .avatar { border-color: #75589a !important; }

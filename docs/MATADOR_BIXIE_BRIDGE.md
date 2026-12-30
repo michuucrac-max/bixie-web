@@ -4,7 +4,7 @@
 
 ## First, distinguish the two Bridge features
 
-- **Bixie Bridge toolkit** — the standalone library and CLI in the [bixie-bridge repository](https://github.com/michuucrac-max/bixie-bridge). It helps developers inspect a bot and run supported Discord-shaped code against Matador using compatibility facades and a destination driver.
+- **Bixie Bridge toolkit** — the standalone library and CLI in the [bixie-bridge repository](/matador?doc=bridge#current-capabilities-and-limits). It helps developers inspect a bot and run supported Discord-shaped code against Matador using compatibility facades and a destination driver.
 - **Bixie Relay (/bridge)** — the message relay command inside Bixie Matator. It links a running Discord channel to a running Matator channel. It does not migrate a bot's source code.
 
 This guide is about the standalone toolkit. For the Matator message relay, use the [Matator command examples](EXAMPLES.md).
@@ -13,14 +13,14 @@ This guide is about the standalone toolkit. For the Matator message relay, use t
 
 | Resource | Link |
 | --- | --- |
-| Source repository | [michuucrac-max/bixie-bridge](https://github.com/michuucrac-max/bixie-bridge) |
-| Main guide | [README](https://github.com/michuucrac-max/bixie-bridge#readme) |
-| Integration and installation | [INTEGRATION.md](https://github.com/michuucrac-max/bixie-bridge/blob/main/docs/INTEGRATION.md) |
-| Migration workflow | [MIGRATION.md](https://github.com/michuucrac-max/bixie-bridge/blob/main/docs/MIGRATION.md) |
-| Compatibility matrix | [COMPATIBILITY.md](https://github.com/michuucrac-max/bixie-bridge/blob/main/docs/COMPATIBILITY.md) |
-| Supported framework detection | [FRAMEWORKS.md](https://github.com/michuucrac-max/bixie-bridge/blob/main/docs/FRAMEWORKS.md) |
-| Operations, logs and queues | [OPERATIONS.md](https://github.com/michuucrac-max/bixie-bridge/blob/main/docs/OPERATIONS.md) |
-| Licence and attribution | [MIT License](https://github.com/michuucrac-max/bixie-bridge/blob/main/LICENSE) · [Credits](https://github.com/michuucrac-max/bixie-bridge/blob/main/CREDITS.md) |
+| Source repository | [michuucrac-max/bixie-bridge](/matador?doc=bridge#current-capabilities-and-limits) |
+| Main guide | [README](/matador?doc=bridge#current-capabilities-and-limits) |
+| Integration and installation | [INTEGRATION.md](/matador?doc=bridge#requirements-and-installation) |
+| Migration workflow | [MIGRATION.md](/matador?doc=bridge#inspect-a-bot-before-changing-it) |
+| Compatibility matrix | [COMPATIBILITY.md](/matador?doc=bridge#current-capabilities-and-limits) |
+| Supported framework detection | [FRAMEWORKS.md](/matador?doc=bridge#current-capabilities-and-limits) |
+| Operations, logs and queues | [OPERATIONS.md](/matador?doc=bridge#security-and-operations) |
+| Licence and attribution | [MIT License](/matador?doc=bridge#attribution-and-licence) · [Credits](/matador?doc=bridge#attribution-and-licence) |
 
 ## Current capabilities and limits
 
@@ -36,12 +36,12 @@ Bridge is **not** a complete drop-in replacement for discord.js or discord.py. T
 - Python 3.11 or newer for the Python facade.
 - A Matador bot application and its own Matador bot token when using Matador as the destination.
 
-The npm and PyPI registry releases are not published in the current source documentation. Install from the GitHub checkout instead of assuming that a registry package is available.
+The npm and PyPI registry releases are not published in the current source documentation. Use the local source checkout supplied through the project distribution; do not assume that a registry package is available.
 
 ### Clone the repository
 
 ~~~bash
-git clone https://github.com/michuucrac-max/bixie-bridge.git
+# Open the local Bixie Bridge source checkout supplied through the project distribution.
 cd bixie-bridge
 npm install
 npm test
@@ -92,7 +92,7 @@ client.on("messageCreate", message => {
 await client.login(process.env.MATADOR_BOT_TOKEN);
 ~~~
 
-This example uses only the initial supported surface. Check [COMPATIBILITY.md](https://github.com/michuucrac-max/bixie-bridge/blob/main/docs/COMPATIBILITY.md) before relying on other discord.js classes or methods.
+This example uses only the initial supported surface. Check [COMPATIBILITY.md](/matador?doc=bridge#current-capabilities-and-limits) before relying on other discord.js classes or methods.
 
 ## Python: run a discord.py-shaped bot on Matador
 
@@ -121,7 +121,7 @@ bot.run(os.environ["MATADOR_BOT_TOKEN"])
 
 Enable the Matador Message Content setting in the developer portal if the bot needs prefix commands that read message text. The intents object is a compatibility surface; it does not change portal-side Matador permissions.
 
-For slash commands, see the maintained [Python app-command example](https://github.com/michuucrac-max/bixie-bridge/blob/main/examples/discordpy-app-commands.py).
+For slash commands, see the maintained [Python app-command example](/matador?doc=bridge#python-run-discordpy-shaped-bot-on-matador).
 
 ## Inspect a bot before changing it
 
@@ -161,6 +161,6 @@ Start in a disposable test server and review the full command set before product
 
 ## Attribution and licence
 
-Bixie Bridge is released under the **MIT License**. Keep the copyright and licence notices when redistributing it. The project credits Nachikiu and Ellie in [CREDITS.md](https://github.com/michuucrac-max/bixie-bridge/blob/main/CREDITS.md). That credit is an attribution notice, not a hidden runtime dependency.
+Bixie Bridge is released under the **MIT License**. Keep the copyright and licence notices when redistributing it. The project credits Nachikiu and Ellie in [CREDITS.md](/matador?doc=bridge#attribution-and-licence). That credit is an attribution notice, not a hidden runtime dependency.
 
 This is project documentation, not legal advice or a guarantee of compatibility with every bot or platform version.

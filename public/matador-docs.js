@@ -61,7 +61,7 @@
         else if (/compatibility|framework/i.test(path)) anchor = "current-capabilities-and-limits";
         else if (/operations/i.test(path)) anchor = "security-and-operations";
         else if (/license|credits/i.test(path)) anchor = "attribution-and-licence";
-        else if (/discordpy-app-commands/i.test(path)) anchor = "python-run-discordpy-shaped-bot-on-matador";
+        else if (/discordpy-app-commands/i.test(path)) anchor = "python-run-a-discord-py-shaped-bot-on-matador";
         else anchor = "current-capabilities-and-limits";
       } else if (path.includes("/bixie-matator")) {
         doc = "bixie";

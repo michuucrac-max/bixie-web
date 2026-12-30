@@ -1,0 +1,22 @@
+name: Validate Bixie Web
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check public JavaScript syntax
+        run: npm run check:javascript
+      - name: Validate the official Matador documentation
+        run: node --test tests/official-docs.test.mjs

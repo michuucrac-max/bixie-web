@@ -1,8 +1,19 @@
 # Matador Python SDK reference
 
-> The first Matador SDK reference was shared by **Theo**: [Matador SDK reference](https://matador.bjarnos.dev/matador.html). This official Matador developer reference summarises documented SDK behaviour and includes community-checked notes. It is a practical reference, not a complete API specification. The underlying `matador-chat` Python SDK remains community-maintained and is not presented as an official Matador package.
+> The first Matador SDK reference was shared by **Theo**: [Matador SDK reference](https://matador.bjarnos.dev/). This is an external, community-maintained reference, not an official Matador publication. The `matador-chat` Python SDK is unofficial and is not made by, connected to, endorsed by or supported by Matador. This guide is also independent and is not a complete API specification. A member's description of it as official does not change that status.
 >
 > **Documentation contribution:** **XD thats Me :3** supplied the Matador permission table checked in the app, Python command-creation examples, and the `STAFF` / `SAFE` permission-policy masks explained below.
+
+## External references
+
+- [Python package on PyPI](https://pypi.org/project/matador-chat/)
+- [Python library documentation](https://matador.bjarnos.dev/)
+- [Library source](https://github.com/Bjarnos/matador-chat/)
+- [REST API documentation](https://matador.bjarnos.dev/api/)
+- [OpenAPI specification](https://matador.bjarnos.dev/api/openapi.json)
+- [Matador-hosted Python integration page](http://matador.chat/i/python)
+
+For a consolidated explanation of these links, version compatibility and Bixie's current feature scope, see [MATADOR_EXTERNAL_REFERENCE.md](MATADOR_EXTERNAL_REFERENCE.md).
 
 ## 1. How to read this guide
 
@@ -23,7 +34,7 @@ A resource name is not a complete REST specification. Do not invent HTTP paths, 
 
 ## 2. Installation and credentials
 
-The example project uses the Python package `matador-chat`:
+The third-party project distributes the Python package `matador-chat`. Its current documentation is external to Bixie; check the dependency version pinned by the application before using a newer method:
 
 ```bash
 python -m pip install "matador-chat[examples]"

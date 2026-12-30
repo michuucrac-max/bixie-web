@@ -1,6 +1,6 @@
 # Matador Python SDK reference
 
-> The first Matador SDK reference was shared by **Theo**: [Matador SDK reference](https://matador.bjarnos.dev/). This is an external, community-maintained reference, not an official Matador publication. The `matador-chat` Python SDK is unofficial and is not made by, connected to, endorsed by or supported by Matador. This guide is also independent and is not a complete API specification. A member's description of this library as official does not change that status.
+> The first Matador SDK reference was shared by **Theo**: [Matador SDK reference](https://matador.bjarnos.dev/). This is an external, community-maintained reference, not an official Matador publication. The `matador-chat` Python SDK is unofficial, is not made by, connected to, endorsed by or supported by Matador, and is not presented as an official Matador package. This guide is also independent and is not a complete API specification. A member's description of this library as official does not change that status.
 >
 > **Documentation contribution:** **XD thats Me :3** supplied the Matador permission table checked in the app, Python command-creation examples, and the `STAFF` / `SAFE` permission-policy masks explained below.
 

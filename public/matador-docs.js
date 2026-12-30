@@ -35,7 +35,7 @@
       "MATADOR_EXAMPLES.md": "examples",
       "MATADOR_BIXIE_BRIDGE.md": "bridge"
     };
-    if (knownDocs[target]) return { href: "?doc=" + knownDocs[target], doc: knownDocs[target] };
+    if (knownDocs[target]) return { href: "/matador?doc=" + encodeURIComponent(knownDocs[target]), doc: knownDocs[target] };
     if (/^(https?:\/\/|mailto:)/i.test(target)) return { href: target, external: true };
     if (target.startsWith("#")) return { href: target };
     if (/^[a-z0-9_./-]+$/i.test(target)) {
@@ -273,20 +273,41 @@
       tab.tabIndex = active ? 0 : -1;
     }
     search.value = "";
-    history.replaceState(null, "", "?doc=" + encodeURIComponent(id));
   }
 
-  async function loadDocument(id) {
+  function syncDocumentUrl(id, mode = "push") {
+    const url = new URL("/matador", window.location.origin);
+    url.searchParams.set("doc", id);
+    const nextUrl = url.pathname + url.search;
+    if (mode === "push") history.pushState({ matadorDoc: id }, "", nextUrl);
+    else if (mode === "replace") history.replaceState({ matadorDoc: id }, "", nextUrl);
+  }
+
+  let activeLoadSequence = 0;
+
+  async function loadDocument(id, options = {}) {
     if (!documents[id]) id = "guide";
+    const historyMode = options.historyMode || "push";
+    if (historyMode !== "none") syncDocumentUrl(id, historyMode);
     setActiveTab(id);
     const item = documents[id];
+    const loadSequence = ++activeLoadSequence;
     contentRoot.innerHTML = '<div class="matador-doc-loading"><span class="matador-doc-spinner" aria-hidden="true"></span><strong>Loading ' +
       escapeHtml(item.title) + '…</strong><span>Loading the documentation content.</span></div>';
     toc.innerHTML = '<p class="matador-doc-muted">Building contents…</p>';
     try {
-      const response = await fetch(item.url, { cache: "no-store", credentials: "same-origin" });
+      const expectedUrl = new URL(item.url, window.location.origin);
+      const response = await fetch(expectedUrl.href, { cache: "no-store", credentials: "same-origin", redirect: "error" });
       if (!response.ok) throw new Error("Could not load the document (HTTP " + response.status + ").");
+      if (new URL(response.url).pathname !== expectedUrl.pathname) {
+        throw new Error("The documentation request left the Matador document endpoint. Please reload this page.");
+      }
+      const contentType = response.headers.get("content-type") || "";
+      if (/text\/html/i.test(contentType)) {
+        throw new Error("The documentation endpoint returned a website page instead of a document.");
+      }
       const source = await response.text();
+      if (loadSequence !== activeLoadSequence) return;
       if (item.type === "code") {
         contentRoot.innerHTML = '<section class="doc-section doc-source" id="example"><h2>' +
           escapeHtml(item.title) + '</h2><p>Reference example. Set up a test server before registering commands.</p>' +
@@ -299,16 +320,26 @@
       buildToc();
       applySearch();
     } catch (error) {
+      if (loadSequence !== activeLoadSequence) return;
       contentRoot.innerHTML = '<div class="doc-empty"><strong>Could not load the documentation.</strong><p>' +
-        escapeHtml(error.message) + '</p><a href="https://github.com/Bjarnos/matador-chat" target="_blank" rel="noopener noreferrer">Open the repository</a></div>';
+        escapeHtml(error.message) + '</p><button type="button" data-retry-doc="' + escapeHtml(id) + '">Retry this section</button> <a href="https://github.com/Bjarnos/matador-chat" target="_blank" rel="noopener noreferrer">Open the repository</a></div>';
       toc.replaceChildren();
     }
   }
 
-  tabs.forEach(tab => tab.addEventListener("click", () => loadDocument(tab.dataset.doc)));
+  tabs.forEach(tab => tab.addEventListener("click", () => loadDocument(tab.dataset.doc, { historyMode: "push" })));
+  window.addEventListener("popstate", () => {
+    const requested = new URLSearchParams(window.location.search).get("doc") || "guide";
+    loadDocument(requested, { historyMode: "none" });
+  });
   search.addEventListener("input", applySearch);
 
   document.addEventListener("click", async event => {
+    const retry = event.target.closest("[data-retry-doc]");
+    if (retry) {
+      loadDocument(retry.dataset.retryDoc, { historyMode: "none" });
+      return;
+    }
     const copy = event.target.closest("[data-copy-code]");
     if (copy) {
       const code = copy.closest(".doc-code")?.querySelector("code")?.textContent || "";
@@ -327,7 +358,7 @@
     const docLink = event.target.closest("[data-doc-target]");
     if (!docLink) return;
     event.preventDefault();
-    loadDocument(docLink.dataset.docTarget);
+    loadDocument(docLink.dataset.docTarget, { historyMode: "push" });
   });
 
   toc.addEventListener("click", event => {
@@ -340,6 +371,7 @@
     }
   });
 
-  const requested = new URLSearchParams(location.search).get("doc") || "guide";
-  loadDocument(requested);
+  const requested = new URLSearchParams(window.location.search).get("doc") || "guide";
+  syncDocumentUrl(documents[requested] ? requested : "guide", "replace");
+  loadDocument(requested, { historyMode: "none" });
 })();

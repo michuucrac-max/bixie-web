@@ -470,7 +470,7 @@ footer{border-top-color:#ffffff12}
 </section>
 <section id="tickets" class="panel hidden">
 <button class="back" data-back>← Volver a categorías</button><div class="page-head"><div><h2>🎟️ Sistema de tickets</h2><p class="muted">Configura el panel y elige qué solicitudes puede abrir la comunidad.</p></div></div>
-<div class="form-grid"><div class="field"><label for="ticket-panel-channel">Canal del panel</label><select id="ticket-panel-channel" data-channel-require="send"><option value="">Selecciona un canal</option></select></div><div class="field"><label for="ticket-category">Categoría de tickets</label><select id="ticket-category" data-channel-category><option value="">Selecciona una categoría</option></select></div><div class="field"><label for="ticket-logs">Canal de registros</label><select id="ticket-logs" data-channel-require="send"><option value="">Selecciona un canal</option></select></div><div class="field"><label for="ticket-report-channel">Canal de reportes rápidos</label><select id="ticket-report-channel" data-channel-require="send"><option value="">Usar el canal de registros</option></select></div><div class="field"><label>Roles de soporte</label><select id="ticket-roles" multiple size="5" data-role-select="multiple" aria-label="Roles de soporte"></select></div></div>
+<div class="form-grid"><div class="field"><label for="ticket-panel-channel">Canal del panel</label><select id="ticket-panel-channel" data-channel-require="send"><option value="">Selecciona un canal</option></select></div><div class="field"><label for="ticket-category">Categoría de tickets</label><select id="ticket-category" data-channel-category><option value="">Selecciona una categoría</option></select></div><div class="field"><label for="ticket-logs">Canal de registros</label><select id="ticket-logs" data-channel-require="send"><option value="">Selecciona un canal</option></select></div><div class="field"><label>Roles de soporte</label><select id="ticket-roles" multiple size="5" data-role-select="multiple" aria-label="Roles de soporte"></select></div></div>
 <div class="field"><label>Formato de nombre</label><select id="ticket-format"><option value="number_username">ticket-001-usuario</option><option value="number">ticket-001</option><option value="username">usuario</option><option value="ticket_de_username">ticket-de-usuario</option></select></div>
 <div class="form-grid"><div class="field"><label>Embed del panel</label><select id="ticket-panel-embed"><option value="">Predeterminado</option></select></div><div class="field"><label>Embed dentro del ticket</label><select id="ticket-message-embed"><option value="">Predeterminado</option></select></div></div>
 <h3>Tipos de solicitud</h3>
@@ -486,22 +486,6 @@ footer{border-top-color:#ffffff12}
   </div>
   <button class="btn secondary" id="ticket-type-add" type="button">＋ Añadir categoría</button>
 </div>
-<div class="divider"></div>
-<h3>Formulario de reporte rápido</h3>
-<p class="muted">El botón 🚩 del panel abre un formulario privado independiente de los tickets. Personaliza su presentación, requisitos y archivos.</p>
-<div class="form-grid">
-  <div class="field"><label for="quick-report-title">Título del formulario</label><input id="quick-report-title" maxlength="45"></div>
-  <div class="field"><label for="quick-report-field-label">Título de la pregunta</label><input id="quick-report-field-label" maxlength="45"></div>
-  <div class="field"><label for="quick-report-field-description">Ayuda de la pregunta</label><input id="quick-report-field-description" maxlength="100"></div>
-  <div class="field"><label for="quick-report-placeholder">Texto de ejemplo</label><input id="quick-report-placeholder" maxlength="100"></div>
-  <div class="field"><label for="quick-report-min">Longitud mínima</label><input id="quick-report-min" type="number" min="10" max="500"></div>
-  <div class="field"><label for="quick-report-max">Longitud máxima</label><input id="quick-report-max" type="number" min="10" max="1800"></div>
-  <div class="field"><label for="quick-report-cooldown">Pausa entre reportes (segundos)</label><input id="quick-report-cooldown" type="number" min="30" max="86400"></div>
-  <div class="field"><label for="quick-report-max-files">Máximo de adjuntos (0–5)</label><input id="quick-report-max-files" type="number" min="0" max="5"></div>
-</div>
-<div class="field"><label for="quick-report-intro">Introducción que verá el equipo</label><textarea id="quick-report-intro" maxlength="800" rows="3"></textarea></div>
-<div class="field"><label for="quick-report-success">Confirmación para quien reporta</label><textarea id="quick-report-success" maxlength="300" rows="2"></textarea></div>
-<div class="field"><label><input id="quick-report-attachments" type="checkbox"> Permitir capturas y archivos adjuntos</label></div>
 <div class="actions"><button class="btn secondary" id="save-tickets">Guardar configuración</button><button class="btn" id="publish-tickets">Publicar / actualizar panel</button></div><div id="ticket-message" class="message"></div>
 </section>
 <section id="bump" class="panel hidden">
@@ -1053,17 +1037,11 @@ async function loadTickets(){
  await loadDashboardChannels();await loadDashboardRoles();
  const d=await api("/api/dashboard/"+selected+"/tickets");
  setChannelValue("ticket-panel-channel",d.panelChannelId||"");setCategoryValue("ticket-category",d.categoryId||"");
- setChannelValue("ticket-logs",d.logsChannelId||"");setChannelValue("ticket-report-channel",d.reportChannelId||d.logsChannelId||"");
+ setChannelValue("ticket-logs",d.logsChannelId||"");
  setMultiRoleValues("ticket-roles",d.supportRoleIds||[]);$("ticket-format").value=d.nameFormat||"number_username";
  await loadEmbeds();$("ticket-panel-embed").value=d.panelEmbedKey||"";$("ticket-message-embed").value=d.ticketEmbedKey||"";
  ticketTypesDraft=structuredClone(d.types||{});renderTicketTypes();
- const q=d.quickReport||{};
- $("quick-report-title").value=q.title||"🚩 Reportar un problema";$("quick-report-intro").value=q.intro||"";
- $("quick-report-field-label").value=q.fieldLabel||"¿Qué ha ocurrido?";$("quick-report-field-description").value=q.fieldDescription||"";
- $("quick-report-placeholder").value=q.placeholder||"";$("quick-report-min").value=q.minLength||20;
- $("quick-report-max").value=q.maxLength||1800;$("quick-report-cooldown").value=q.cooldownSeconds||120;
- $("quick-report-max-files").value=q.maxAttachments??5;$("quick-report-attachments").checked=q.attachmentsEnabled!==false;
- $("quick-report-success").value=q.successMessage||"Tu reporte llegó al equipo de moderación. Gracias por informar.";
+
 }
 async function addTicketType(){
  const key=$("ticket-type-new-key").value.trim().toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9_-]/g,"_").replace(/_+/g,"_").slice(0,32);
@@ -1087,26 +1065,18 @@ async function saveTickets(publish=false){
    description:row.querySelectorAll("input")[3].value.trim()
   };
  }
- const min=Number($("quick-report-min").value),max=Number($("quick-report-max").value);
- if(!Number.isInteger(min)||!Number.isInteger(max)||min<10||min>500||max<min||max>1800){msg("ticket-message","Revisa la longitud del reporte: mínimo entre 10 y 500; máximo mayor o igual y no superior a 1800.",true);return;}
  const body={
   panelChannelId:$("ticket-panel-channel").value.trim(),categoryId:$("ticket-category").value.trim(),
-  logsChannelId:$("ticket-logs").value.trim(),reportChannelId:$("ticket-report-channel").value.trim(),
+  logsChannelId:$("ticket-logs").value.trim(),
   supportRoleIds:selectedRoleIds("ticket-roles"),nameFormat:$("ticket-format").value,
   panelEmbedKey:$("ticket-panel-embed").value,ticketEmbedKey:$("ticket-message-embed").value,types,
-  quickReport:{
-   title:$("quick-report-title").value,intro:$("quick-report-intro").value,fieldLabel:$("quick-report-field-label").value,
-   fieldDescription:$("quick-report-field-description").value,placeholder:$("quick-report-placeholder").value,
-   minLength:min,maxLength:max,cooldownSeconds:Number($("quick-report-cooldown").value)||120,
-   attachmentsEnabled:$("quick-report-attachments").checked,maxAttachments:Number($("quick-report-max-files").value)||0,
-   successMessage:$("quick-report-success").value
-  }
+
  };
  try{
   const result=await api("/api/dashboard/"+selected+"/tickets",{method:"PUT",body:JSON.stringify(body)});
   ticketTypesDraft=structuredClone(result.settings?.types||types);renderTicketTypes();
   if(publish)await api("/api/dashboard/"+selected+"/tickets/publish",{method:"POST",body:"{}"});
-  msg("ticket-message",publish?"✓ Panel de tickets y reporte rápido publicados o actualizados.":"✓ Categorías y formulario de reporte guardados.");
+  msg("ticket-message",publish?"✓ Panel de tickets publicado o actualizado.":"✓ Configuración de tickets guardada.");
  }catch(e){msg("ticket-message",e.message||friendly,true);}
 }
 let formQuestions=[],activeFormId=null,formsCache=[];

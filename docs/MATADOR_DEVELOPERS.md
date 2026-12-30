@@ -8,9 +8,9 @@ For installation and first-run steps, see [MATADOR_SETUP.md](MATADOR_SETUP.md). 
 
 ## Status and external references
 
-Use the [Python package on PyPI](https://pypi.org/project/matador-chat/), the [Python library documentation](https://matador.bjarnos.dev/), its [source repository](https://github.com/Bjarnos/matador-chat/), the [REST API documentation](https://matador.bjarnos.dev/api/) and the [OpenAPI specification](https://matador.bjarnos.dev/api/openapi.json) as external references. The Matador-hosted [Python integration page](http://matador.chat/i/python) is a platform page, not proof of a Bixie partnership or endorsement.
+Use the [Python package on PyPI](https://pypi.org/project/matador-chat/), the [Python library documentation](https://matador.bjarnos.dev/), its [source repository](https://github.com/Bjarnos/matador-chat/), the [REST API documentation](https://matador.bjarnos.dev/api/) and the [OpenAPI specification](https://matador.bjarnos.dev/api/openapi.json) as external references. The Matador-hosted [Python integration page](http://matador.chat/i/python) is a platform page, not evidence that any third-party SDK or integration is endorsed.
 
-These notes are maintained independently. The links and API contracts can change without a Bixie release; verify the live reference before relying on a route or payload.
+These notes are maintained independently. The links and API contracts can change at any time; verify the live reference before relying on a route or payload.
 
 ## 1. Choose an interface
 

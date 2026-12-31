@@ -88,12 +88,13 @@ The upstream package listing describes the following helpers and features:
 | Contextual commands | Person and message commands exposed from the Matador Apps menu. | These handlers receive different target data from ordinary slash commands; inspect the real interaction before relying on it. |
 | Gateway helpers | Event listeners and wait-for helpers for messages and interactions. | Reconnect behaviour and event payloads should be tested against the bot's own application. |
 
-The upstream project also documents optional features that are not part of Bixie Matator's current command catalogue:
+The upstream project documents optional capabilities; some are used by Bixie Matator and others are not:
 
 - **Voice:** the package provides a voice extra (install with `pip install "matador-chat[voice]"`) for connecting and playing audio. This is an upstream capability, not a Bixie Matator feature.
-- **OAuth:** `OAuthApp` can be used to sign users into a separate website through Matador OAuth2. Bixie Matator does not currently implement this flow.
 - **Sharding:** larger bots can run multiple processes/connections. The upstream guide notes that only shard zero registers the command list. Bixie Matator currently runs as one separately managed process.
 - **Normal-user account automation:** the package exposes a `SelfBot` class, but the upstream project warns that bot accounts should be created in the developer portal and that automating a normal user account can result in a ban. Bixie Matator is a bot application and does not use `SelfBot`.
+
+**OAuth is implemented by Bixie Matator for its optional web dashboard.** The dashboard uses the SDK's `OAuthApp` with the `identify` and `servers` scopes. It runs inside the Matator child process on a private localhost listener and is exposed through Bixie's existing web route at `/matator/`. It validates the OAuth state and verifier, uses HTTP-only cookies, refreshes access tokens, limits the visible server list to servers the signed-in user owns or can administer, and requires a CSRF token for changes. This is a project-specific implementation of the SDK OAuth flow; it does not make Bixie Matator an official Matador integration or imply that every upstream OAuth feature is implemented. See [Bixie Matator implementation and operations](BIXIE_MATATOR.md) for its Altare variables and exact callback URL.
 
 These are library capabilities, not a promise that every method is available to every bot or that Bixie currently implements every capability. The platform may reject an operation because the bot lacks access, permissions, hierarchy or a supported payload field. The version pinned by a project can also lag behind the live upstream documentation.
 
@@ -149,7 +150,7 @@ This table describes the Bixie repository's current registered commands, not eve
 - Keep credentials in protected environment variables and redact tokens, interaction tokens and Authorization headers from logs.
 - Keep command registration limited to a test server during development.
 - Treat unknown permission bits, unverified interaction fields and undocumented payload properties as unsupported. Fail closed and test on a disposable server.
-- Do not present the SDK's optional `SelfBot`, voice, OAuth or sharding features as Bixie functionality unless Bixie explicitly implements and tests them.
+- Do not present the SDK's optional `SelfBot`, voice or sharding features as Bixie functionality unless Bixie explicitly implements and tests them.
 
 ## Where to report a problem
 

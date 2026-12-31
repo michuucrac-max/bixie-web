@@ -20,6 +20,13 @@ jobs:
           ref: main
           path: bixie-matator-source
           persist-credentials: false
+      - name: Check out the Bixie Discord proxy and process manager
+        uses: actions/checkout@v4
+        with:
+          repository: michuucrac-max/bixie
+          ref: main
+          path: bixie-discord-source
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22

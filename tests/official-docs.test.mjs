@@ -116,6 +116,7 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     assert.match(sdk, /PATCH \/interactions\/\{interaction_id\}\/\{token\}/);
     assert.match(sdk, /DELETE \/interactions\/\{interaction_id\}\/\{token\}/);
     assert.match(sdk, /files.*ignored/i);
+    assert.match(sdk, /every field in a form must be filled in/i);
     assert.match(sdk, /wait_for_interaction/);
     assert.match(sdk, /TimeoutError/);
     assert.match(sdk, /30 December 2026/);

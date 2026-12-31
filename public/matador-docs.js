@@ -286,16 +286,20 @@
       return;
     }
     for (const heading of headings) {
+      // H2 IDs belong to the section wrapper; H3 IDs belong to the heading.
+      const target = heading.id ? heading : heading.closest(".doc-section");
+      const targetId = target?.id || "";
+      if (!targetId) continue;
       const button = document.createElement("button");
       button.type = "button";
-      button.dataset.tocTarget = heading.id;
+      button.dataset.tocTarget = targetId;
       button.dataset.level = heading.tagName === "H3" ? "3" : "2";
       button.textContent = heading.textContent;
-      button.setAttribute("aria-controls", heading.id);
+      button.setAttribute("aria-controls", targetId);
       button.setAttribute("aria-current", "false");
       button.addEventListener("click", event => {
         event.preventDefault();
-        scrollToHeading(heading.id, { historyMode: "push" });
+        scrollToHeading(targetId, { historyMode: "push" });
       });
       toc.append(button);
     }

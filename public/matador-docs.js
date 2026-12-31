@@ -16,6 +16,7 @@
   const toc = document.getElementById("matador-doc-toc");
   const search = document.getElementById("matador-doc-search");
   const tabs = [...document.querySelectorAll("[data-doc]")];
+  let activeDocumentId = "guide";
 
   const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -33,7 +34,9 @@
       "MATADOR_SETUP.md": "setup",
       "MATADOR_EXTERNAL_REFERENCE.md": "reference",
       "MATADOR_EXAMPLES.md": "examples",
-      "MATADOR_BIXIE_BRIDGE.md": "bridge"
+      "MATADOR_BIXIE_BRIDGE.md": "bridge",
+      "BIXIE_BRIDGE.md": "bridge",
+      "BIXIE_MATATOR.md": "bixie"
     };
     if (knownDocs[target]) {
       const doc = knownDocs[target];
@@ -79,7 +82,11 @@
       };
     }
 
-    if (target.startsWith("#")) return { href: target, anchor: target.slice(1) };
+    if (target.startsWith("#")) return {
+      href: "/matador?doc=" + encodeURIComponent(activeDocumentId) + target,
+      doc: activeDocumentId,
+      anchor: target.slice(1)
+    };
     if (/^(https?:\/\/|mailto:)/i.test(target)) return { href: target, external: true };
 
     const file = target.split(/[?#]/, 1)[0].split("/").pop();
@@ -279,11 +286,14 @@
       return;
     }
     for (const heading of headings) {
-      const link = document.createElement("a");
-      link.href = "#" + heading.id;
-      link.textContent = heading.textContent;
-      link.dataset.level = heading.tagName === "H3" ? "3" : "2";
-      toc.append(link);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.tocTarget = heading.id;
+      button.dataset.level = heading.tagName === "H3" ? "3" : "2";
+      button.textContent = heading.textContent;
+      button.setAttribute("aria-controls", heading.id);
+      button.setAttribute("aria-current", "false");
+      toc.append(button);
     }
   }
 
@@ -298,9 +308,9 @@
     }
     const intro = contentRoot.querySelector(".doc-intro");
     if (intro) intro.hidden = Boolean(query) && !intro.textContent.toLocaleLowerCase("en-GB").includes(query);
-    for (const link of toc.querySelectorAll("a")) {
-      const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
-      link.hidden = Boolean(query) && !(target && !target.closest("[hidden]"));
+    for (const item of toc.querySelectorAll("[data-toc-target]")) {
+      const target = document.getElementById(item.dataset.tocTarget);
+      item.hidden = Boolean(query) && !(target && !target.closest("[hidden]"));
     }
     let empty = contentRoot.querySelector(".doc-search-empty");
     if (query && visible === 0 && !(intro && !intro.hidden)) {
@@ -314,6 +324,8 @@
   }
 
   function setActiveTab(id) {
+    activeDocumentId = id;
+    document.title = documents[id].title + " · Matador developer references";
     for (const tab of tabs) {
       const active = tab.dataset.doc === id;
       tab.setAttribute("aria-selected", String(active));
@@ -329,6 +341,32 @@
     const nextUrl = url.pathname + url.search + url.hash;
     if (mode === "push") history.pushState({ matadorDoc: id }, "", nextUrl);
     else if (mode === "replace") history.replaceState({ matadorDoc: id }, "", nextUrl);
+  }
+
+  function setActiveToc(id) {
+    for (const item of toc.querySelectorAll("[data-toc-target]")) {
+      const active = item.dataset.tocTarget === id;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-current", active ? "location" : "false");
+    }
+  }
+
+  function scrollToHeading(id, { historyMode = "push" } = {}) {
+    const heading = document.getElementById(id);
+    if (!heading || !contentRoot.contains(heading)) return false;
+    if (historyMode !== "none") {
+      const url = new URL("/matador", window.location.origin);
+      url.searchParams.set("doc", activeDocumentId);
+      url.hash = id;
+      const nextUrl = url.pathname + url.search + url.hash;
+      if (historyMode === "replace") history.replaceState({ matadorDoc: activeDocumentId, anchor: id }, "", nextUrl);
+      else history.pushState({ matadorDoc: activeDocumentId, anchor: id }, "", nextUrl);
+    }
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const top = Math.max(0, window.scrollY + heading.getBoundingClientRect().top - 88);
+    window.scrollTo({ top, behavior: reducedMotion ? "auto" : "smooth" });
+    setActiveToc(id);
+    return true;
   }
 
   let activeLoadSequence = 0;
@@ -369,11 +407,7 @@
       applySearch();
       if (options.anchor) {
         const anchorId = decodeURIComponent(String(options.anchor).replace(/^#/, ""));
-        const heading = document.getElementById(anchorId);
-        if (heading) heading.scrollIntoView({
-          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-          block: "start"
-        });
+        scrollToHeading(anchorId, { historyMode: "none" });
       } else if (options.scrollToContent) {
         contentRoot.scrollIntoView({
           behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
@@ -430,13 +464,10 @@
   });
 
   toc.addEventListener("click", event => {
-    const link = event.target.closest("a[href^='#']");
-    if (!link) return;
-    const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
-    if (heading) {
-      heading.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-      toc.querySelectorAll("a").forEach(item => item.classList.toggle("is-active", item === link));
-    }
+    const button = event.target.closest("button[data-toc-target]");
+    if (!button) return;
+    event.preventDefault();
+    scrollToHeading(button.dataset.tocTarget, { historyMode: "push" });
   });
 
   const requested = new URLSearchParams(window.location.search).get("doc") || "guide";

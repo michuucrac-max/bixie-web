@@ -293,6 +293,10 @@
       button.textContent = heading.textContent;
       button.setAttribute("aria-controls", heading.id);
       button.setAttribute("aria-current", "false");
+      button.addEventListener("click", event => {
+        event.preventDefault();
+        scrollToHeading(heading.id, { historyMode: "push" });
+      });
       toc.append(button);
     }
   }
@@ -363,8 +367,11 @@
       else history.pushState({ matadorDoc: activeDocumentId, anchor: id }, "", nextUrl);
     }
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const top = Math.max(0, window.scrollY + heading.getBoundingClientRect().top - 88);
-    window.scrollTo({ top, behavior: reducedMotion ? "auto" : "smooth" });
+    heading.scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "start",
+      inline: "nearest"
+    });
     setActiveToc(id);
     return true;
   }
@@ -461,13 +468,6 @@
       anchor: docLink.dataset.docAnchor || new URL(docLink.href).hash.slice(1),
       scrollToContent: !docLink.dataset.docAnchor
     });
-  });
-
-  toc.addEventListener("click", event => {
-    const button = event.target.closest("button[data-toc-target]");
-    if (!button) return;
-    event.preventDefault();
-    scrollToHeading(button.dataset.tocTarget, { historyMode: "push" });
   });
 
   const requested = new URLSearchParams(window.location.search).get("doc") || "guide";

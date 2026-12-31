@@ -131,6 +131,17 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     assert.match(sdk, /optional `before` parameter/i);
     assert.match(sdk, /VOICE_END/);
     assert.match(sdk, /do not evaluate channel permission overwrites/i);
+    assert.match(sdk, /OAuthApp/);
+    assert.match(sdk, /servers\\.join/);
+    assert.match(sdk, /openid/);
+    assert.match(sdk, /does not verify its signature/i);
+    assert.match(sdk, /single-use/);
+    assert.match(sdk, /matador-chat\\[voice\\]/);
+    assert.match(sdk, /FFmpeg/);
+    assert.match(sdk, /cannot hear other participants yet/i);
+    assert.match(reference, /130 shared by bots and users/);
+    assert.match(reference, /4 OAuth-app and 3 webhook endpoints/);
+
     assert.match(sdk, /matador\.chat\/api\/v1/);
     assert.match(sdk, /wss:\/\/matador\.chat\/api\/v1\/gateway/);
     assert.match(sdk, /1,000 bot requests per 20 seconds/);

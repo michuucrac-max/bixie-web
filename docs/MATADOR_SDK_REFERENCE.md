@@ -24,7 +24,7 @@ The linked page documents the Python package imported as `matador`. Its main typ
 - `Interaction`: the context for a command, button, menu, form or suggestion.
 - `SelfBot`: a client that signs in as a normal user account.
 
-The reference also lists resources inherited from `matador.core.Core`, including `messages`, `channels`, `threads`, `dms`, `voice`, `files`, `servers`, `members`, `roles`, `events`, `invites` and `hooks`.
+The reference also lists resources inherited from `matador.core.Core`, including `messages`, `channels`, `threads`, `dms`, `voice`, `files`, `servers`, `members`, `roles`, `events`, `invites` and `hooks`. The `Bot` client additionally exposes `commands`, `interactions`, `account`, `people` and `posts`.
 
 A resource name is not a complete REST specification. Do not invent HTTP paths, parameters or response fields merely because they resemble Discord's API. Use the labels below:
 
@@ -34,13 +34,22 @@ A resource name is not a complete REST specification. Do not invent HTTP paths, 
 
 ## 2. Installation and credentials
 
-The third-party project distributes the Python package `matador-chat`. Its current documentation is external to this guide; check the dependency version pinned by your application before using a newer method:
+The third-party project distributes the Python package `matador-chat`. PyPI lists **0.6.0**, published on **31 December 2026**. The library requires Python 3.11 or newer and declares `aiohttp>=3.9` as its runtime dependency.
 
 ```bash
-python -m pip install "matador-chat[examples]"
+python -m pip install matador-chat
 ```
 
-The `examples` extra installs dependencies used by the sample project, including `python-dotenv`. The examples target Python 3.11 or later.
+Optional extras are separate from the base installation:
+
+| Extra | Adds | Use |
+|---|---|---|
+| `examples` | `python-dotenv` | Runs the sample scripts that load a local `.env` file. |
+| `voice` | `aiortc>=1.10` | Enables the optional voice-call playback support. |
+
+Install an extra only when the application needs it, for example `python -m pip install "matador-chat[voice]"`.
+
+The public PyPI release and the latest source currently identify version 0.6.0. Bixie Matator is still pinned to `>=0.5.0,<0.6.0`; the compatibility note in [MATADOR_EXTERNAL_REFERENCE.md](MATADOR_EXTERNAL_REFERENCE.md) explains why the newer library features must not be assumed to exist in that deployment.
 
 Use a bot token created in the Matador developer portal. Keep it in a local environment file:
 
@@ -57,7 +66,9 @@ The documented constructor is:
 Bot(token, *, app=None, test_server=None, **options)
 ```
 
-The `test_server` argument limits command registration to one server while developing. Use a test application or test server before publishing a complete command list to production.
+The inherited transport options currently include `url`, `scheme`, `retries` and `shard`. The default API URL is the Matador API; `url` is only for an explicitly configured endpoint. `test_server` limits command registration to one server while developing. Use a test application or test server before publishing a complete command list to production.
+
+`Bot.from_env()` reads `BOT_TOKEN` first and falls back to `MATADOR_TOKEN`. It also reads `MATADOR_URL` as an optional API URL override. It does not automatically read `MATADOR_APP_ID` or `MATADOR_TEST_SERVER_ID`; pass those values to the constructor when your application needs them.
 
 ## 3. The Bot class
 
@@ -219,13 +230,13 @@ Important differences between the routes:
 - `update: true` changes the message the component is attached to instead of creating a separate response.
 - `form` opens a form; `choices` is a list of text suggestions.
 - The API audit says uploaded `files` are ignored in interaction responses. Do not assume the `files` argument accepted by ordinary message sending works here.
-- The interaction ID and token are in the URL path. Never log or share the token, and redact the full path from request logs.
+- The SDK sends the interaction ID and interaction token in the URL path. The 0.6.0 API audit adds a note that the response call can work without the normal bot authorisation token, but it does not document a different route shape; the SDK still passes its interaction token. Treat both bot credentials and interaction URL values as sensitive, and redact the full path from request logs.
 
 The current SDK methods map to the routes as follows: `answer()` and `reply()` use the initial `POST`; `wait()`, `update()`, `show_form()` and `suggest()` also use that initial-response route with their respective fields; `edit()` uses `PATCH`; and `delete()` uses `DELETE`.
 
 Use `reply()` for a separate answer, `update()` to change the original component message, and `edit()` to change an answer already sent by the bot. These methods are not interchangeable.
 
-The raw API contract is unofficial and is marked as last checked on 30 December 2026 by the upstream API audit. Treat unspecified fields, nullability and untested behaviour as unknown; verify them with a test application before depending on them.
+The raw API contract is unofficial and the upstream endpoint audit is marked as last checked on 30 December 2026. Its 0.6.0 interaction entry also notes that the response calls work without a bot authorisation token, while the Python SDK still supplies the interaction token as the second path argument. Do not guess which path value can be omitted or alter the route shape without a live test. Treat unspecified fields, nullability and untested behaviour as unknown; verify them with a test application before depending on them.
 
 ## 6. Buttons
 
@@ -349,13 +360,33 @@ Suggestions improve the interface; they do not replace server-side validation.
 
 ## 10. Gateway events and lifecycle
 
-The SDK's `Core.on` reference lists these member events:
+The SDK's `Core.on` reference documents the Gateway event groups below. The API guide marks some events as tested with a bot, others as untested or not seen by a bot. Do not assume that every event listed by the web client is delivered to every bot.
 
-- `MEMBER_JOIN`
-- `MEMBER_LEAVE`
-- `MEMBER_UPDATE`
+| Group | Event names |
+|---|---|
+| Messages | `MESSAGE_CREATE`, `MESSAGE_UPDATE`, `MESSAGE_DELETE`, `MESSAGE_PURGE`, `REACTION_ADD`, `REACTION_REMOVE`, `VOTE`, `TYPING_START` |
+| Servers and channels | `SERVER_CREATE`, `SERVER_UPDATE`, `SERVER_DELETE`, `CHANNEL_CREATE`, `CHANNEL_DELETE` |
+| Members and people | `MEMBER_JOIN`, `MEMBER_LEAVE`, `MEMBER_UPDATE`, `USER_UPDATE`, `PRESENCE_UPDATE` |
+| Direct messages | `DM_CREATE`, `DM_DELETE`, `RECEIPT` |
+| Calls | `VOICE`, `VOICE_END`, `VOICE_MOVE`, `RING`, `RING_END` |
+| Account state | `READY`, `ME_UPDATE`, `THREAD_JOIN`, `READ`, `NOTIFY_UPDATE`, `SEEN` |
+| Posts and activity | `POST_NEW`, `POST_CHANGE`, `ACTIVITY` |
+| App events | `INTERACTION`, `PRIVATE` |
 
-It also lists message, reaction, user, channel, server, typing and voice events.
+The event payload is the `d` value inside the Gateway envelope `{"t": "EVENT_NAME", "d": {...}}`. `READY` is sent when the connection starts and after reconnecting. The API guide says missed events are not replayed; the next `READY` contains the current snapshot the bot is allowed to see. Enable **Server members**, **Presence** or **Message content** in the developer portal only when the corresponding feature needs those data.
+
+### Comparing the current event with the previous cache value (SDK 0.6.0)
+
+Version 0.6.0 adds an optional `before` parameter to event handlers. The SDK updates `bot.cache` before calling the handler, then passes the old cached object as `before` when the handler declares that parameter:
+
+```python
+@bot.on("MEMBER_UPDATE")
+async def member_updated(data, before):
+    if before and before.get("nick") != data["member"].get("nick"):
+        print("The member changed their nickname.")
+```
+
+The source documents this behaviour for `SERVER_UPDATE`, `SERVER_DELETE`, `CHANNEL_CREATE`, `CHANNEL_DELETE`, `MEMBER_UPDATE`, `MEMBER_LEAVE`, `USER_UPDATE`, `ME_UPDATE`, `VOICE` and `VOICE_END`. It is `None` when the cache had no previous value, and for event types outside that list. This is a 0.6.0 feature; do not use it in an environment still pinned to 0.5.x.
 
 The documented member event shapes include:
 
@@ -426,6 +457,49 @@ The reference lists these resource groups:
 | `http` | HTTP client |
 
 The resource list is an inventory, not a promise that every operation is available to bots. For example, the API source documents `Dms.open`, but the bot DM flow still needs a live test. Inspect the installed package and confirm the operation before relying on it.
+
+### Cache lookups and permission helpers
+
+The cache is empty until the Gateway sends `READY`. The SDK then builds an in-memory snapshot from the servers, channels, roles, members, direct messages, relationships, notifications and voice states that Matador supplies. It is scoped to the current shard when sharding is enabled. Cache objects are dictionaries from the API; the SDK documentation says not to mutate them directly.
+
+| Helper | Result |
+|---|---|
+| `cache.server(id)` | Server snapshot, or `None`. |
+| `cache.channel(id)` | Channel, thread or direct-message snapshot, or `None`. |
+| `cache.role(server_id, role_id)` | Role snapshot in that server, or `None`. |
+| `cache.member(server_id, person_id)` | Member snapshot in that server, or `None`. |
+| `cache.server_of(channel_id)` | Parent server ID, or `None` for an unknown channel or a direct message. |
+| `cache.family(channel_id)` | The channel/thread ID and its known parent chain. |
+| `cache.is_owner(server_id, person_id)` | Whether the person is the server owner. |
+| `cache.permissions(server_id, person_id)` | Combined role permissions as a `matador.Permissions` mask. |
+| `cache.missing(server_id, person_id, needed)` | The requested permission bits the person is missing. |
+| `cache.allowed(server_id, person_id, needed)` | Whether all requested permission bits are present. |
+| `cache.rank(server_id, person_id)` | Highest known role position; the server owner ranks above all roles. |
+
+These helpers were expanded in 0.6.0. Permission calculations use the cached member and role data, include the server's everyone-role entry, and treat the owner and administrators as having all permissions. **They do not evaluate channel permission overwrites.** They also cannot prove a person has permissions when the cache is incomplete or the member is unknown. For an actual write, Matador remains the final authority.
+
+The 0.6.0 cache also maintains voice states in `cache.voice`, keyed by user ID. It updates this map from `VOICE` and `VOICE_END`, and clears relevant entries when a member, channel or server leaves the bot's visible state.
+
+### REST API, authentication and OpenAPI
+
+The REST API is separate from the Python wrapper. Its documented base URL is `https://matador.chat/api/v1`; IDs in paths are represented as text. Bot requests use:
+
+```http
+Authorization: Bot YOUR_BOT_TOKEN
+Accept: application/json
+```
+
+The community API reference describes JSON request and response bodies in most cases, but some errors can be plain text. Check the response `Content-Type` before decoding an error body. OAuth requests use their own Bearer-token flow, and webhooks use the key in their webhook address; do not mix these credentials with a bot token.
+
+The [OpenAPI JSON](https://matador.bjarnos.dev/api/openapi.json) is generated by the SDK maintainer's documentation script from `analysis/api_reference.txt` and `docs/api.md`. The generator includes only routes with a documented `Does` entry. The accompanying audit lists 233 endpoints as of 30 December 2026, but this does **not** mean the generated OpenAPI file is a complete or official Matador contract. The audit explicitly marks inferred, unknown, refused, untested and incompletely typed fields. Required fields and nullability are often not known. Use the specification to explore or generate a starting client, then verify each operation against the live API and the current bot permissions.
+
+The API reference documents these rate limits: 1,000 bot requests per 20 seconds, 10 messages per 8 seconds in each channel, and 30 webhook posts per minute. When the server returns HTTP 429, respect `Retry-After`; do not retry in a tight loop. The REST reference also notes that some errors may be plain text, and that the complete error-code catalogue is not known.
+
+### Gateway connection
+
+A direct Gateway client opens `wss://matador.chat/api/v1/gateway` with the same bot authorisation header. Each WebSocket event is JSON with a type in `t` and its payload in `d`. The Python SDK handles the connection, pinging, reconnect delay and dispatch for `Bot`; a custom client must implement those responsibilities and must not assume missed events will be replayed.
+
+The SDK's `Bot` client also exposes optional sharding through `shard=(index, count)`. Cache entries, `wait_for` and `wait_for_interaction` are shard-local. Only shard zero publishes the application's command list, so it must be running when command definitions change.
 
 ## 14. Permissions
 

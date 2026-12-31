@@ -11,12 +11,12 @@ This directory contains the source documents used by the Bixie website.
 The documents below are rendered by the public documentation page at `/matador`.
 
 - `MATADOR_DEVELOPERS.md`: developer guide for the Matador HTTP API, Gateway and application structure.
-- `MATADOR_SDK_REFERENCE.md`: reference for the community-maintained Python SDK, including documented methods, checked notes and permission contributions.
+- `MATADOR_SDK_REFERENCE.md`: reference for the community-maintained Python SDK, including the 0.6.0 cache and Gateway changes, documented methods, REST/OpenAPI caveats and permission contributions.
 - `MATADOR_SETUP.md`: Matador application setup and safe test-server workflow.
 - `BIXIE_MATATOR.md`: separate reference for Bixie's Matator implementation, its current commands, role safeguards and Altare process controls. It contains an explicit non-affiliation notice.
 - `MATADOR_EXAMPLES.md`: practical Bixie Matator command examples, form walkthroughs, Spanish command meanings and troubleshooting.
 - `MATADOR_BIXIE_BRIDGE.md`: standalone Bixie Bridge toolkit installation, migration instructions, JavaScript/Python examples, compatibility limits and project links.
-- `MATADOR_EXTERNAL_REFERENCE.md`: external Python package, SDK docs, source, REST API, OpenAPI and platform integration links, plus version-compatibility and security notes.
+- `MATADOR_EXTERNAL_REFERENCE.md`: external Python package, SDK docs, source, REST API, OpenAPI and platform integration links, plus the 0.6.0 release status, the Bixie Matator 0.5.x compatibility boundary and security notes.
 - `examples/`: Node.js HTTP/Gateway and Python SDK examples.
 
 The general Matador documents describe the platform and the available developer reference. `BIXIE_MATATOR.md` is explicitly project-specific; its commands are not built-in Matador commands.

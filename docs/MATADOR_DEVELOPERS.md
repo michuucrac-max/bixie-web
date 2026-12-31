@@ -10,7 +10,7 @@ For installation and first-run steps, see [MATADOR_SETUP.md](MATADOR_SETUP.md). 
 
 Use the [Python package on PyPI](https://pypi.org/project/matador-chat/), the [Python library documentation](https://matador.bjarnos.dev/), its [source repository](/matador?doc=sdk), the [REST API documentation](https://matador.bjarnos.dev/api/) and the [OpenAPI specification](https://matador.bjarnos.dev/api/openapi.json) as external references. The Matador-hosted [Python integration page](http://matador.chat/i/python) is a platform page, not evidence that any third-party SDK or integration is endorsed.
 
-These notes are maintained independently. The links and API contracts can change at any time; verify the live reference before relying on a route or payload.
+These notes are maintained independently. The PyPI release history currently lists `matador-chat 0.6.0` (31 December 2026). Its REST/OpenAPI reference is also community-maintained: it is generated from an endpoint audit and is not an official Matador contract. The audit labels incomplete, inferred, refused and untested information; verify the live reference before relying on a route or payload.
 
 ## 1. Choose an interface
 
@@ -77,6 +77,8 @@ curl https://matador.chat/api/v1/bot \
 
 A successful identity response confirms HTTP authentication. It does not prove that the Gateway is connected, commands are registered or every resource is available to the application.
 
+The community REST guide uses `https://matador.chat/api/v1` as its base address and documents `Authorization: Bot <token>` for bot requests. Most requests and responses are JSON, but some errors can be plain text, so check `Content-Type` before parsing an error. The documented rate limits include 1,000 bot requests per 20 seconds and 10 messages per 8 seconds in each channel. On HTTP 429, wait for the `Retry-After` value. A webhook has a separate limit of 30 posts per minute.
+
 ## 5. Node.js without an official JavaScript SDK
 
 A minimal Node.js client needs:
@@ -135,9 +137,15 @@ The SDK reference documents events including:
 - `REACTION_ADD` and `REACTION_REMOVE`
 - `VOICE`, `VOICE_END` and `VOICE_MOVE`
 
+The Gateway is documented at `wss://matador.chat/api/v1/gateway`. Each event arrives as JSON with its event name in `t` and its payload in `d`. The initial `READY` event is sent again after reconnecting. The API guide says missed events are not replayed, so the next `READY` is the current snapshot the bot is allowed to see.
+
+Event names in the SDK include messages (`MESSAGE_CREATE`, `MESSAGE_UPDATE`, `MESSAGE_DELETE`, reactions and typing), server/channel changes, member lifecycle, presence, DMs, voice calls and app interactions. The upstream API guide distinguishes events tested with a bot from events only seen in the web client or not tested; do not assume all listed events will be delivered.
+
 Treat `READY` as the initial snapshot supplied by Matador, not as a complete database. It may not contain every member, role or channel. Merge later partial updates without discarding unrelated cached fields.
 
 A leave event may contain only a user ID. If a feature needs the previous member details, retain a suitable snapshot and scope it to the relevant server.
+
+With `matador-chat 0.6.0`, a handler may declare a second parameter named `before` to receive the previous cache value for `SERVER_UPDATE`, `SERVER_DELETE`, `CHANNEL_CREATE`, `CHANNEL_DELETE`, `MEMBER_UPDATE`, `MEMBER_LEAVE`, `USER_UPDATE`, `ME_UPDATE`, `VOICE` or `VOICE_END`. It is `None` when no earlier cache value exists; for other event types it is always `None`. Do not rely on this argument in Bixie Matator until its dependency range is upgraded and tested.
 
 ## 10. Direct messages
 
@@ -189,3 +197,4 @@ Do not log bot tokens, interaction tokens, Authorization headers or private mess
 - [Matador-hosted Python integration page](http://matador.chat/i/python)
 - [Python package](https://pypi.org/project/matador-chat/)
 - [SDK source repository](/matador?doc=sdk)
+- [Matador-hosted Python integration page](http://matador.chat/i/python)

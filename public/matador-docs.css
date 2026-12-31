@@ -29,9 +29,9 @@ body.matador-docs-page{margin:0;min-height:100vh;color:var(--mdoc-text)}
 .matador-doc-sidebar{position:sticky;top:18px;max-height:calc(100vh - 38px);overflow:auto;padding:14px;border:1px solid var(--mdoc-line);border-radius:12px;background:var(--mdoc-panel);scrollbar-width:thin;scrollbar-color:#6573ae transparent}
 .matador-doc-sidebar-title{padding:4px 8px 10px;color:#fff;font-size:.79rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
 .matador-doc-sidebar nav{display:grid;gap:2px;padding:0}
-.matador-doc-sidebar nav a{display:block;padding:6px 8px;border-radius:6px;color:var(--mdoc-muted);font-size:.78rem;line-height:1.4;text-decoration:none}
-.matador-doc-sidebar nav a[data-level="3"]{padding-left:19px;font-size:.74rem}
-.matador-doc-sidebar nav a:hover,.matador-doc-sidebar nav a.is-active{background:#aab5ff14;color:#fff}
+.matador-doc-sidebar nav button{display:block;width:100%;padding:7px 8px;border:0;border-radius:6px;background:transparent;color:var(--mdoc-muted);font:inherit;font-size:.78rem;line-height:1.45;text-align:left;cursor:pointer}
+.matador-doc-sidebar nav button[data-level="3"]{padding-left:21px;font-size:.74rem}
+.matador-doc-sidebar nav button:hover,.matador-doc-sidebar nav button.is-active{background:#aab5ff14;color:#fff}.matador-doc-sidebar nav button:focus-visible{outline:2px solid var(--mdoc-accent);outline-offset:2px}
 .matador-doc-sidebar-note{margin:14px 7px 4px;padding-top:12px;border-top:1px solid var(--mdoc-line);color:var(--mdoc-muted);font-size:.72rem;line-height:1.55}
 .matador-doc-content{min-width:0;display:grid;gap:14px}
 .matador-doc-content>.doc-intro,.matador-doc-content>.doc-section,.matador-doc-content>.doc-source{min-width:0;padding:clamp(17px,2.3vw,28px);border:1px solid var(--mdoc-line);border-radius:12px;background:var(--mdoc-panel)}

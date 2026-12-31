@@ -409,6 +409,108 @@ A typical flow is:
 
 The event router's connection state is not the same as the native Gateway state; the router does not own the platform clients.
 
+### Minimal JavaScript event-router example
+
+This example demonstrates the adapter contract. Replace the delivery callback with the host application's real destination API call:
+
+~~~js
+import {
+  BridgeAdapter,
+  serverLifecycleEvent,
+  KeyedTaskQueue
+} from "bixie-bridge";
+
+const queue = new KeyedTaskQueue({
+  minIntervalMs: 50,
+  maxPendingPerKey: 100,
+  maxPendingTotal: 1000
+});
+
+const bridge = new BridgeAdapter({
+  sourcePlatform: "discord",
+  targetPlatform: "matador",
+  queue,
+  resolveTarget: async () => ({
+    platform: "matador",
+    server_id: "destination-server",
+    resource_type: "server",
+    resource_id: "destination-server"
+  }),
+  translate: async event => ({
+    payload: { server: event.payload.server },
+    warnings: []
+  }),
+  deliver: async context => {
+    await sendToMatador(context.target.server_id, context.translation.payload);
+    return { accepted: true };
+  }
+});
+
+const event = serverLifecycleEvent("discord", "server.updated", {
+  id: "source-server",
+  name: "Example community"
+});
+
+const result = await bridge.handle(event);
+console.log(result, bridge.diagnostics());
+~~~
+
+The example's §sendToMatador§ callback belongs to the host application; Bridge does not invent or supply a destination credential or transport for a custom integration.
+
+### Minimal Python event-router example
+
+~~~python
+import asyncio
+from bixie_bridge import BridgeAdapter, KeyedTaskQueue, server_lifecycle_event
+
+async def main():
+    queue = KeyedTaskQueue(
+        min_interval_seconds=0.05,
+        max_pending_per_key=100,
+        max_pending_total=1000,
+    )
+
+    async def resolve_target(source, event):
+        return {
+            "platform": "matador",
+            "server_id": "destination-server",
+            "resource_type": "server",
+            "resource_id": "destination-server",
+        }
+
+    async def translate(event, target):
+        return {
+            "payload": {"server": event["payload"]["server"]},
+            "warnings": [],
+        }
+
+    async def deliver(context):
+        # Replace this with the host application's authenticated API call.
+        print("Would deliver", context["event"]["event_type"])
+        return {"accepted": True}
+
+    bridge = BridgeAdapter(
+        source_platform="discord",
+        target_platform="matador",
+        resolve_target=resolve_target,
+        translate=translate,
+        deliver=deliver,
+        queue=queue,
+    )
+
+    event = server_lifecycle_event(
+        "discord",
+        "server.updated",
+        {"id": "source-server", "name": "Example community"},
+    )
+    print(await bridge.handle(event))
+    print(bridge.diagnostics())
+
+asyncio.run(main())
+~~~
+
+These examples show event routing, not a complete portable bot. The host still owns native client connections, resource mapping, storage and actual delivery.
+
 ## File and attachment transfer
 
 Version 0.4.0 includes a generic streaming transfer manager. Native connectors still own authenticated downloads and uploads.
@@ -436,7 +538,7 @@ Retries are limited to transient/retryable failures. Do not blindly retry every 
 The JavaScript Matador driver exposes a credential-safe diagnostic snapshot:
 
 ~~~js
-const report = client.driver.diagnostics();
+const report = driver.diagnostics();
 
 console.log(report.connection.status);
 console.log(report.servers.count);

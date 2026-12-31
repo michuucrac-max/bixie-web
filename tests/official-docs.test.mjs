@@ -108,6 +108,20 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     assert.match(bixie, /not made, published, approved, endorsed, operated or supported by Matador/i);
     assert.match(bixie, /member cannot confer official status/i);
     assert.match(reference, /OpenAPI specification/);
+    assert.match(sdk, /INTERACTION/);
+    assert.match(sdk, /app_id/);
+    assert.match(sdk, /permissions/);
+    assert.match(sdk, /interaction\.data/);
+    assert.match(sdk, /POST \/interactions\/\{interaction_id\}\/\{token\}/);
+    assert.match(sdk, /PATCH \/interactions\/\{interaction_id\}\/\{token\}/);
+    assert.match(sdk, /DELETE \/interactions\/\{interaction_id\}\/\{token\}/);
+    assert.match(sdk, /files.*ignored/i);
+    assert.match(sdk, /wait_for_interaction/);
+    assert.match(sdk, /TimeoutError/);
+    assert.match(sdk, /30 December 2026/);
+    assert.ok(reference.includes("https://matador.bjarnos.dev/api/#/interactions"));
+    assert.match(reference, /matador-chat>=0\.5\.0,<0\.6\.0/);
+    assert.ok(guide.includes("https://matador.bjarnos.dev/api/#/interactions"));
     assert.match(reference, /unofficial|not an official/i);
     for (const url of [
         "https://pypi.org/project/matador-chat/",

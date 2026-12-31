@@ -238,7 +238,8 @@ test("Bixie Matator operations documentation matches the live implementation", a
     assert.doesNotMatch(guide, /Supported role-based channel overwrites/);
     assert.doesNotMatch(guide, /source `@everyone` channel overwrite/);
 
-    assert.match(importCommand, /The preview is private and reports the number of categories, channels, roles, role colours/);
+    assert.match(importCommand, /counts\[\x27categories\x27\]/);
+    assert.match(importCommand, /counts\[\x27colours\x27\]/);
     assert.doesNotMatch(importCommand, /channel-permission entries/);
     assert.match(guide, /preview is private and reports the number of categories, channels, roles and role colours/);
 

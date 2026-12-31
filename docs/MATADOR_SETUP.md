@@ -29,7 +29,7 @@ The documented SDK is distributed as `matador-chat`. PyPI currently lists versio
 python -m pip install matador-chat
 ~~~
 
-The base package declares `aiohttp>=3.9`. Optional extras are `examples` (adds `python-dotenv`) and `voice` (adds `aiortc>=1.10`). Install `matador-chat[examples]` only when running examples that load a local `.env` file. Bixie Matator itself is currently pinned to `>=0.5.0,<0.6.0`; see the compatibility note before changing an existing deployment.
+The base package declares `aiohttp>=3.9`. Optional extras are `examples` (adds `python-dotenv`) and `voice` (adds `aiortc>=1.10`). Install `matador-chat[examples]` only when running examples that load a local `.env` file. An existing application may pin a different version range; inspect its dependency file and run its tests before changing that pin.
 
 ## 3. Configure local credentials
 

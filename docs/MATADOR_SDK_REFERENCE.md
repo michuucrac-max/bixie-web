@@ -55,7 +55,7 @@ Optional extras are separate from the base installation:
 
 Install an extra only when the application needs it, for example `python -m pip install "matador-chat[voice]"`.
 
-The public PyPI release and the latest source currently identify version 0.6.0. Bixie Matator is still pinned to `>=0.5.0,<0.6.0`; the compatibility note in [MATADOR_EXTERNAL_REFERENCE.md](MATADOR_EXTERNAL_REFERENCE.md) explains why the newer library features must not be assumed to exist in that deployment.
+The public PyPI release and the latest source currently identify version 0.6.0. Compare the methods described here with the version actually installed in your environment before relying on a recently added feature; do not assume that every deployment installs the latest PyPI release.
 
 Use a bot token created in the Matador developer portal. Keep it in a local environment file:
 

@@ -17,12 +17,18 @@ For a consolidated explanation of these links and version-compatibility notes, s
 
 ## 1. How to read this guide
 
-The linked page documents the Python package imported as `matador`. Its main types include:
+The package is imported as `matador`. Its public top-level exports include:
 
-- `ApiError`: an exception returned by the API.
-- `Bot`: a client for an application created in the developer portal.
-- `Interaction`: the context for a command, button, menu, form or suggestion.
-- `SelfBot`: a client that signs in as a normal user account.
+| Export | Purpose |
+|---|---|
+| `Bot` | Async client for a bot application created in the developer portal. |
+| `Interaction` | Context for a command, button, menu, form or suggestion. |
+| `Message` | Message wrapper with reply, edit, delete and reaction helpers. |
+| `Cache` | In-memory server, member, role, channel, DM and voice-state data. |
+| `Permissions` | Matador's native permission bit flags. |
+| `ApiError` | HTTP/API exception with status, code and message. |
+| `OAuthApp` | OAuth 2.0 client for sign-in to a website or application. |
+| `SelfBot`, `SignInError` | Normal-user account client and its sign-in exception. Use `SelfBot` only with full awareness of Matador's account rules; it is not a bot-app replacement. |
 
 The reference also lists resources inherited from `matador.core.Core`, including `messages`, `channels`, `threads`, `dms`, `voice`, `files`, `servers`, `members`, `roles`, `events`, `invites` and `hooks`. The `Bot` client additionally exposes `commands`, `interactions`, `account`, `people` and `posts`.
 
@@ -59,6 +65,40 @@ MATADOR_TEST_SERVER_ID=your_test_server_id
 ```
 
 Never commit the environment file or paste a token into logs, screenshots or messages. A Discord token and a Matador token are separate credentials.
+
+### Optional website sign-in with OAuthApp
+
+The package also exports `OAuthApp` for signing people into a website with their Matador account. It is separate from the bot token and uses a client ID, an exact redirect URI registered in the developer portal, and optionally a client secret:
+
+```python
+from matador import OAuthApp
+
+oauth = OAuthApp(
+    client_id="YOUR_CLIENT_ID",
+    redirect_uri="https://example.com/matador/callback",
+    secret="YOUR_CLIENT_SECRET",
+)
+
+started = oauth.start("identify", "servers")
+# Save started.state and started.verifier in this visitor's server-side session.
+# Redirect the visitor to started.url.
+```
+
+The documented SDK scopes are:
+
+| Scope | Capability |
+|---|---|
+| `identify` | Read the signed-in person's basic identity with `oauth.me(access_token)`. |
+| `email` | Also request their email address. |
+| `servers` | List their servers with `oauth.servers(access_token)`. |
+| `servers.join` | Use the returned access token with `bot.members.add(server_id, access_token)`. |
+| `openid` | Request a signed `id_token`; the library explicitly does not verify its signature. |
+
+On the callback, pass the query parameters, the expected state and the verifier from the same visitor session to `await oauth.finish(query, state, verifier)`. The SDK validates the state and issuer and raises `SignInError` when the flow was refused or does not match. Finish the exchange within one minute. Keep state and verifier isolated per visitor; do not accept values from a different session.
+
+The access token lasts one hour. A refresh token is single-use and lasts 30 days, so save the replacement token returned by `await oauth.refresh(refresh_token)`. Use `await oauth.revoke(token)` when a user signs out. Use `async with OAuthApp(...) as oauth` or call `await oauth.close()` to close its HTTP session. Keep a client secret on the server only; omit it in public clients where users can inspect the code.
+
+OAuth access tokens are not bot tokens. Use `Authorization: Bearer ...` for OAuth calls and `Authorization: Bot ...` for bot API calls. Do not mix the two.
 
 The documented constructor is:
 
@@ -479,6 +519,23 @@ The cache is empty until the Gateway sends `READY`. The SDK then builds an in-me
 These helpers were expanded in 0.6.0. Permission calculations use the cached member and role data, include the server's everyone-role entry, and treat the owner and administrators as having all permissions. **They do not evaluate channel permission overwrites.** They also cannot prove a person has permissions when the cache is incomplete or the member is unknown. For an actual write, Matador remains the final authority.
 
 The 0.6.0 cache also maintains voice states in `cache.voice`, keyed by user ID. It updates this map from `VOICE` and `VOICE_END`, and clears relevant entries when a member, channel or server leaves the bot's visible state.
+
+### Voice calls (optional extra)
+
+Voice playback is an upstream SDK capability and requires the optional `voice` extra:
+
+```bash
+python -m pip install "matador-chat[voice]"
+```
+
+The documented entry point is `await bot.voice.connect(channel_id)`. It returns a call context manager:
+
+```python
+async with await bot.voice.connect(channel_id) as call:
+    await call.play("song.mp3")
+```
+
+The playback source may be any media source FFmpeg can read. The call object also documents `stop()`, `playing()`, `wait_ended()` and `leave()`; `ring()` is used for a direct-message call. The package README says the bot follows a moderator-driven move to another voice channel and keeps playing, but bots cannot hear other participants yet. These are library capabilities, not proof that Bixie Matator currently implements voice features.
 
 ### REST API, authentication and OpenAPI
 

@@ -177,7 +177,7 @@ test("Matator Bridge and legal source files are indexed in the documentation man
     assert.ok(docsIndex.includes("PROJECTS_AND_LICENSING.md"));
     assert.match(guide, /Bixie Relay \(\/bridge\)/);
     assert.match(guide, /npm install \.\.\/bixie-bridge/);
-    assert.match(guide, /python -m pip install "\.\[matador\]"/);
+    assert.match(guide, /python -m pip install "\.\.\/bixie-bridge\[matador\]"/);
     assert.match(legal, /MIT/);
     assert.match(legal, /All Rights Reserved/);
 });

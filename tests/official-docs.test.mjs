@@ -128,14 +128,14 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     assert.match(sdk, /cache\.allowed/);
     assert.match(sdk, /cache\.rank/);
     assert.match(sdk, /cache\.voice/);
-    assert.match(sdk, /before parameter/i);
+    assert.match(sdk, /optional `before` parameter/i);
     assert.match(sdk, /VOICE_END/);
-    assert.match(sdk, /does not evaluate channel permission overwrites/i);
+    assert.match(sdk, /do not evaluate channel permission overwrites/i);
     assert.match(sdk, /matador\.chat\/api\/v1/);
     assert.match(sdk, /wss:\/\/matador\.chat\/api\/v1\/gateway/);
     assert.match(sdk, /1,000 bot requests per 20 seconds/);
     assert.match(sdk, /only routes with a documented `Does` entry/);
-    assert.match(sdk, /not an official Matador contract/i);
+    assert.match(sdk, /complete or official Matador contract/i);
     assert.match(reference, /0\.6\.0/);
     assert.match(reference, /31 December 2026/);
     assert.match(reference, /only routes with a `Does` description/);

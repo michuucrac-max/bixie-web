@@ -10,10 +10,13 @@
 | Python library documentation | [matador.bjarnos.dev](https://matador.bjarnos.dev/) | API reference for the `matador-chat` package, maintained outside Bixie. |
 | Library source | [Bjarnos/matador-chat](/matador?doc=sdk) | Source code, examples and release workflow for the community-maintained package. |
 | REST API documentation | [Matador REST API reference](https://matador.bjarnos.dev/api/) | External reference for HTTP routes and payloads. |
+| Interaction reference | [Interactions section](https://matador.bjarnos.dev/api/#/interactions) | Gateway interaction fields, response timing and the raw POST, PATCH and DELETE response routes. |
 | REST API specification | [OpenAPI JSON](https://matador.bjarnos.dev/api/openapi.json) | Machine-readable API description for tools that support OpenAPI. |
 | Matador-hosted integration page | [matador.chat/i/python](http://matador.chat/i/python) | The platform-hosted page supplied for this Python integration. A hosted page is not proof that Bixie or the SDK is endorsed by Matador. |
 
 The PyPI project page and upstream source explicitly describe `matador-chat` as unofficial and not made by or connected to Matador. The Python documentation and REST reference are hosted on the SDK maintainer's documentation domain, not on Bixie's website.
+
+The [interactions reference](https://matador.bjarnos.dev/api/#/interactions) documents the `INTERACTION` event, its context fields, the five-second initial-response deadline, the deferred-response window and the raw response routes. Its companion API audit is unofficial and marks the endpoint list as last checked on 30 December 2026; unknown or untested behaviour must remain labelled as such.
 
 ## Keep the three layers separate
 
@@ -116,7 +119,7 @@ A successful HTTP identity request does not by itself prove that the Gateway is 
 
 ## Current Bixie Matator compatibility
 
-The Bixie Matator repository currently declares `matador-chat>=0.1.1,<0.2.0` in `pyproject.toml` and `requirements.txt`. The external PyPI project may publish newer releases and the online reference may describe newer methods. Do not assume that a method documented by the latest upstream page exists in the version pinned by Bixie.
+The Bixie Matator repository currently declares `matador-chat>=0.5.0,<0.6.0` in `pyproject.toml` and `requirements.txt`. This is its current integration range, not a guarantee that every newer or older SDK release is compatible. The online reference may describe methods outside the version pinned by Bixie Matator. Do not assume that a method documented by the latest upstream page exists in the version pinned by Bixie.
 
 Before changing the dependency range, check the upstream release notes and source, update the integration deliberately, and run the full Bixie Matator test suite against the proposed version. This documentation update does not upgrade the dependency or claim compatibility with every current SDK release.
 

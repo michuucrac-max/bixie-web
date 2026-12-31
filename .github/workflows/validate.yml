@@ -13,6 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check out the live Bixie Matator source for documentation consistency
+        uses: actions/checkout@v4
+        with:
+          repository: michuucrac-max/bixie-matator
+          ref: main
+          path: bixie-matator-source
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22

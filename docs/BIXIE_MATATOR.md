@@ -154,8 +154,8 @@ MATADOR_LOG_LEVEL=INFO
 MATATOR_HOME=/tmp/bixie-matator
 MATATOR_PYTHON=python3
 MATATOR_DASHBOARD_URL=https://bixie.go.altare.global/matator
-MATADOR_DASHBOARD_OAUTH_CLIENT_ID=
-MATADOR_DASHBOARD_OAUTH_CLIENT_SECRET=
+MATATOR_DASHBOARD_OAUTH_CLIENT_ID=
+MATATOR_DASHBOARD_OAUTH_CLIENT_SECRET=
 ~~~
 
 When Bixie starts Matator, its process manager forces the dashboard listener to `127.0.0.1:10001` using `MATATOR_DASHBOARD_HOST` and `MATATOR_DASHBOARD_PORT`. Do not expose port 10001 as a public Altare port; Bixie's Express proxy is the public entry point.

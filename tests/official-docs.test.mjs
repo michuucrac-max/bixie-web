@@ -75,7 +75,7 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     assert.ok(sdkSharePage.includes('property="og:image" content="https://raw.githubusercontent.com/Bjarnos/matador-chat/main/assets/banner.png"'));
     assert.ok(sdkSharePage.includes('name="twitter:card" content="summary_large_image"'));
     assert.match(sdkSharePage, /not made by or connected to Matador/i);
-    assert.ok(external.includes("[Unofficial Matador SDK](/matador-sdk)"));
+    assert.ok(reference.includes("[Unofficial Matador SDK](/matador-sdk)"));
     assert.match(bridgeGuide, /Current 0\.4\.0 capabilities/);
     assert.match(bridgeGuide, /File and attachment transfer/);
     assert.match(bridgeGuide, /Recommended migration checklist/);

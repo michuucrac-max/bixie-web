@@ -114,9 +114,11 @@ Keep component IDs stable, separate them from visible labels, and validate all r
 
 Use `interaction.update()` when the original component message should change. Use `reply()` when a separate response is required.
 
+The full [interaction API reference](https://matador.bjarnos.dev/api/#/interactions) describes the incoming `INTERACTION` payload and raw response routes. The SDK reference in this guide expands those fields and distinguishes the incoming event kind from a command definition's `chat`, `message` or `person` context.
+
 ## 8. Private and long-running responses
 
-Use the SDK's `private=True` field for a private response. The initial response must meet the documented time limit. For longer work, call `wait()` first and then use `edit()` to provide the result.
+Use the SDK's `private=True` field for a private response. Send the initial response within **five seconds**. For longer work, call `wait()` before that deadline and use `edit()` to provide the result within **15 minutes** of the deferred response. The raw API uses `POST /interactions/{interaction_id}/{token}` for the first response, `PATCH` to edit it and `DELETE` to remove it. The `PATCH` route does not accept the initial-only fields `private`, `wait`, `update`, `form` or `choices`.
 
 Do not reveal verification codes, private application data or moderation details in a public channel if a private delivery method fails. Return a safe error instead.
 

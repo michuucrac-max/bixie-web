@@ -24,7 +24,7 @@ test("the public website and its primary assets exist", async () => {
 });
 
 test("Matador docs and the separate Bixie Matator reference are published in English", async () => {
-    const [page, pageScript, guide, sdk, setup, bixie, reference, examples, bridgeGuide, portalSetup, python, node, docsIndex, cssText, helpPage, helpNavigation, sdkSharePage] = await Promise.all([
+    const [page, pageScript, guide, sdk, setup, bixie, reference, examples, bridgeGuide, portalSetup, python, node, docsIndex, cssText, helpPage, helpNavigation] = await Promise.all([
         read("public/matador-docs.html"),
         read("public/matador-docs.js"),
         read("docs/MATADOR_DEVELOPERS.md"),
@@ -40,7 +40,7 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
         read("docs/README.md"),
         read("public/matador-docs.css"),
         read("public/help.html"),
-        read("public/help-navigation.js"),
+        read("public/help-navigation.js")
     ]);
 
     assert.ok(page.includes('<html lang="en-GB"'));

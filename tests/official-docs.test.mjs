@@ -7,6 +7,7 @@ const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
 test("the public website and its primary assets exist", async () => {
     for (const file of [
         "public/index.html",
+        "public/matador-sdk.html",
         "public/projects.html",
         "public/legal.html",
         "public/terms.html",
@@ -24,7 +25,7 @@ test("the public website and its primary assets exist", async () => {
 });
 
 test("Matador docs and the separate Bixie Matator reference are published in English", async () => {
-    const [page, pageScript, guide, sdk, setup, bixie, reference, examples, bridgeGuide, portalSetup, python, node, docsIndex, cssText, helpPage, helpNavigation] = await Promise.all([
+    const [page, pageScript, guide, sdk, setup, bixie, reference, examples, bridgeGuide, portalSetup, python, node, docsIndex, cssText, helpPage, helpNavigation, sdkSharePage] = await Promise.all([
         read("public/matador-docs.html"),
         read("public/matador-docs.js"),
         read("docs/MATADOR_DEVELOPERS.md"),
@@ -40,7 +41,8 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
         read("docs/README.md"),
         read("public/matador-docs.css"),
         read("public/help.html"),
-        read("public/help-navigation.js")
+        read("public/help-navigation.js"),
+        read("public/matador-sdk.html")
     ]);
 
     assert.ok(page.includes('<html lang="en-GB"'));
@@ -68,6 +70,12 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     assert.match(helpNavigation, /addEventListener\("click", event =>/);
     assert.match(helpPage, /href="#alcance"/);
     assert.match(helpPage, /id="alcance"/);
+    assert.ok(sdkSharePage.includes('<title>Unofficial Matador SDK</title>'));
+    assert.ok(sdkSharePage.includes('property="og:title" content="Unofficial Matador SDK"'));
+    assert.ok(sdkSharePage.includes('property="og:image" content="https://raw.githubusercontent.com/Bjarnos/matador-chat/main/assets/banner.png"'));
+    assert.ok(sdkSharePage.includes('name="twitter:card" content="summary_large_image"'));
+    assert.match(sdkSharePage, /not made by or connected to Matador/i);
+    assert.ok(external.includes("[Unofficial Matador SDK](/matador-sdk)"));
     assert.match(bridgeGuide, /Current 0\.4\.0 capabilities/);
     assert.match(bridgeGuide, /File and attachment transfer/);
     assert.match(bridgeGuide, /Recommended migration checklist/);

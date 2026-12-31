@@ -23,13 +23,13 @@ Do not use a normal user account as a substitute for a bot application. The SDK 
 
 ## 2. Install the Python SDK
 
-The documented SDK is distributed as `matador-chat`. Python 3.11 or later is required.
+The documented SDK is distributed as `matador-chat`. PyPI currently lists version **0.6.0**, published on 31 December 2026. Python 3.11 or later is required.
 
 ~~~bash
-python -m pip install "matador-chat[examples]"
+python -m pip install matador-chat
 ~~~
 
-The `examples` extra installs dependencies used by the sample scripts.
+The base package declares `aiohttp>=3.9`. Optional extras are `examples` (adds `python-dotenv`) and `voice` (adds `aiortc>=1.10`). Install `matador-chat[examples]` only when running examples that load a local `.env` file. Bixie Matator itself is currently pinned to `>=0.5.0,<0.6.0`; see the compatibility note before changing an existing deployment.
 
 ## 3. Configure local credentials
 
@@ -57,7 +57,7 @@ async def ping(ctx):
 bot.run()
 ~~~
 
-The SDK's `Bot.from_env()` reads `BOT_TOKEN` by default. To use the variable name shown above, pass the token explicitly:
+The SDK's `Bot.from_env()` reads `BOT_TOKEN` first and falls back to `MATADOR_TOKEN`. To use the variable name shown above, pass the token explicitly if you need a different variable:
 
 ~~~python
 import os
@@ -118,3 +118,4 @@ Matador has its own permission bitfield. Do not copy Discord permission numbers 
 - [Developer guide](MATADOR_DEVELOPERS.md)
 - [Python package on PyPI](https://pypi.org/project/matador-chat/)
 - [Original SDK reference](https://matador.bjarnos.dev/matador.html)
+- [REST API and OpenAPI compatibility notes](MATADOR_EXTERNAL_REFERENCE.md)

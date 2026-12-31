@@ -145,7 +145,7 @@ Treat `READY` as the initial snapshot supplied by Matador, not as a complete dat
 
 A leave event may contain only a user ID. If a feature needs the previous member details, retain a suitable snapshot and scope it to the relevant server.
 
-With `matador-chat 0.6.0`, a handler may declare a second parameter named `before` to receive the previous cache value for `SERVER_UPDATE`, `SERVER_DELETE`, `CHANNEL_CREATE`, `CHANNEL_DELETE`, `MEMBER_UPDATE`, `MEMBER_LEAVE`, `USER_UPDATE`, `ME_UPDATE`, `VOICE` or `VOICE_END`. It is `None` when no earlier cache value exists; for other event types it is always `None`. Do not rely on this argument in Bixie Matator until its dependency range is upgraded and tested.
+With `matador-chat 0.6.0`, a handler may declare a second parameter named `before` to receive the previous cache value for `SERVER_UPDATE`, `SERVER_DELETE`, `CHANNEL_CREATE`, `CHANNEL_DELETE`, `MEMBER_UPDATE`, `MEMBER_LEAVE`, `USER_UPDATE`, `ME_UPDATE`, `VOICE` or `VOICE_END`. It is `None` when no earlier cache value exists; for other event types it is always `None`. Before using this feature, confirm that the installed dependency is 0.6.0 or newer and run the integration tests.
 
 ## 10. Direct messages
 

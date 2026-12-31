@@ -125,9 +125,25 @@ The verified-developer-only Discord control commands are separate from Matator's
 
 The bridge checks Bixie's verified developer allow-list, prevents overlapping operations, and reports setup failures to the Altare console. Bixie's graceful shutdown also stops the Matator child process.
 
+### Optional authenticated web dashboard
+
+Bixie Matator includes an optional web dashboard. It runs inside the **Matator child process**, alongside the Matator Gateway connection. It is not a separate Altare application.
+
+When the dashboard is configured, Bixie Discord's existing Express server proxies `/matator/` to Matator's private listener at `127.0.0.1:10001`. The dashboard is therefore reached at:
+
+- Dashboard: [https://bixie.go.altare.global/matator/](https://bixie.go.altare.global/matator/)
+- Health check: `https://bixie.go.altare.global/matator/health`
+- OAuth2 redirect URI to register in the Matador developer portal: `https://bixie.go.altare.global/matator/auth/callback`
+
+The dashboard uses the third-party SDK's `OAuthApp` with the `identify` and `servers` scopes. It creates an HTTP-only login session, refreshes access tokens through the SDK, and requires a session CSRF token for state-changing dashboard requests. The server list is restricted to servers the signed-in user owns or can administer; each module update is checked again on the server. This is a Bixie Matator feature, not an official Matador dashboard or official Matador OAuth integration.
+
+The dashboard is enabled only when `MATATOR_DASHBOARD_URL` and an OAuth client ID are available. The client ID defaults to `MATADOR_APP_ID`, so a separate client ID is normally unnecessary. Add the redirect URI above to the OAuth application's allowed redirect URIs. Keep any OAuth client secret in Altare's protected environment variables; never put it in the website, a public repository or a support message.
+
+Matator keeps dashboard sessions in process memory. Restarting or reloading Matator can sign users out; this is separate from Bixie's Discord session and does not require deleting Discord storage.
+
 ## 7. Altare environment
 
-Add these protected environment variables to the existing Altare application:
+Add these protected environment variables to the existing Altare application. The dashboard variables are optional, but are required if you want the `/matator/` web panel:
 
 ~~~env
 MATADOR_TOKEN=
@@ -137,13 +153,18 @@ MATADOR_ALLOW_GLOBAL_COMMANDS=false
 MATADOR_LOG_LEVEL=INFO
 MATATOR_HOME=/tmp/bixie-matator
 MATATOR_PYTHON=python3
+MATATOR_DASHBOARD_URL=https://bixie.go.altare.global/matator
+MATADOR_DASHBOARD_OAUTH_CLIENT_ID=
+MATADOR_DASHBOARD_OAUTH_CLIENT_SECRET=
 ~~~
+
+When Bixie starts Matator, its process manager forces the dashboard listener to `127.0.0.1:10001` using `MATATOR_DASHBOARD_HOST` and `MATATOR_DASHBOARD_PORT`. Do not expose port 10001 as a public Altare port; Bixie's Express proxy is the public entry point.
 
 Python 3.11 or newer is required. `MATATOR_HOME` must be outside the Discord repository. The bridge installs Python packages into the Matator checkout's `.python-deps` directory rather than changing the container's system Python packages.
 
 Keep `MATADOR_TEST_SERVER_ID` configured while developing. The SDK replaces the application's complete command list when it starts; global registration must remain disabled until the full production catalogue has been reviewed and is ready to replace the live list.
 
-Both processes share the Altare container's CPU, memory and filesystem limits. Matator can be stopped or reloaded without stopping the Discord bot.
+Both processes share the Altare container's CPU, memory and filesystem limits. Matator can be stopped or reloaded without stopping the Discord bot. A Matator or dashboard configuration error must not be diagnosed as a Bixie Discord startup failure: the two processes have separate launch and health logs.
 
 ## 8. Development checks
 

@@ -15,6 +15,7 @@ test("the public website and its primary assets exist", async () => {
         "public/dashboard.html",
         "public/babel.html",
         "public/global-nav.js",
+        "public/help-navigation.js",
         "public/seasonal.js",
         "public/site-effects.js"
     ]) {
@@ -23,7 +24,7 @@ test("the public website and its primary assets exist", async () => {
 });
 
 test("Matador docs and the separate Bixie Matator reference are published in English", async () => {
-    const [page, pageScript, guide, sdk, setup, bixie, reference, examples, bridgeGuide, portalSetup, python, node, docsIndex] = await Promise.all([
+    const [page, pageScript, guide, sdk, setup, bixie, reference, examples, bridgeGuide, portalSetup, python, node, docsIndex, cssText, helpPage, helpNavigation] = await Promise.all([
         read("public/matador-docs.html"),
         read("public/matador-docs.js"),
         read("docs/MATADOR_DEVELOPERS.md"),
@@ -36,7 +37,10 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
         read("docs/PORTAL_SETUP.md"),
         read("docs/examples/python-bot.py"),
         read("docs/examples/node-bot.mjs"),
-        read("docs/README.md")
+        read("docs/README.md"),
+        read("public/matador-docs.css"),
+        read("public/help.html"),
+        read("public/help-navigation.js")
     ]);
 
     assert.ok(page.includes('<html lang="en-GB"'));
@@ -48,12 +52,22 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     assert.ok(page.includes('data-doc="examples"'));
     assert.ok(pageScript.includes('examples: { title: "Command examples"'));
     assert.ok(page.includes('data-doc="bridge"'));
-    assert.ok(page.includes('matador-docs.js?v=0.66.0'));
-    assert.ok(page.includes('matador-docs.css?v=0.66.0'));
-    assert.match(pageScript, /button\.dataset\.tocTarget/);
+    assert.ok(page.includes('matador-docs.js?v=0.67.0'));
+    assert.ok(page.includes('matador-docs.css?v=0.67.0'));
+    assert.match(pageScript, /const target = heading\.id \? heading : heading\.closest\("\.doc-section"\)/);
+    assert.match(pageScript, /button\.dataset\.tocTarget = targetId/);
     assert.match(pageScript, /function scrollToHeading/);
     assert.match(pageScript, /button\.addEventListener\("click"/);
-    assert.match(pageScript, /heading\.scrollIntoView\(/);
+    assert.match(pageScript, /scrollToHeading\(targetId/);
+    assert.match(cssText, /doc-section\{scroll-margin-top:100px\}/);
+    assert.ok(helpPage.includes('/help-navigation.js?v=0.67.0'));
+    assert.match(helpNavigation, /navigateToSection/);
+    assert.match(helpNavigation, /target\.scrollIntoView\(/);
+    assert.match(helpNavigation, /history\.pushState/);
+    assert.match(helpNavigation, /addEventListener\("popstate"/);
+    assert.match(helpNavigation, /addEventListener\("click", event =>/);
+    assert.match(helpPage, /href="#alcance"/);
+    assert.match(helpPage, /id="alcance"/);
     assert.match(bridgeGuide, /Current 0\.4\.0 capabilities/);
     assert.match(bridgeGuide, /File and attachment transfer/);
     assert.match(bridgeGuide, /Recommended migration checklist/);

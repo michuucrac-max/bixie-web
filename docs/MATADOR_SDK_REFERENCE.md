@@ -6,7 +6,6 @@
 
 ## External references
 
-- [Unofficial Matador SDK share page](/matador-sdk) — link preview for sharing.
 - [Python package on PyPI](https://pypi.org/project/matador-chat/)
 - [Python library documentation](https://matador.bjarnos.dev/)
 - [Library source](/matador?doc=sdk)

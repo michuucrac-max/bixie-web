@@ -211,3 +211,57 @@ test("Matator Bridge and legal source files are indexed in the documentation man
     assert.match(legal, /MIT/);
     assert.match(legal, /All Rights Reserved/);
 });
+
+
+test("Bixie Matator operations documentation matches the live implementation", async () => {
+    const [guide, packageToml, requirements, importer, importCommand, registry] = await Promise.all([
+        read("docs/BIXIE_MATATOR.md"),
+        read("bixie-matator-source/pyproject.toml"),
+        read("bixie-matator-source/requirements.txt"),
+        read("bixie-matator-source/src/bixie_matator/discord_import.py"),
+        read("bixie-matator-source/src/bixie_matator/commands/imports.py"),
+        read("bixie-matator-source/src/bixie_matator/commands/registry.py")
+    ]);
+
+    assert.match(packageToml, /matador-chat>=0\.5\.0,<0\.6\.0/);
+    assert.match(requirements, /^matador-chat>=0\.5\.0,<0\.6\.0$/m);
+    assert.match(guide, /matador-chat>=0\.5\.0,<0\.6\.0/);
+    assert.doesNotMatch(guide, /matador-chat>=0\.1\.1,<0\.2\.0/);
+
+    assert.match(importer, /Channel-specific permission overwrites are intentionally not imported/);
+    assert.match(importer, /bot\.roles\.reorder/);
+    assert.match(importer, /bot\.channels\.reorder/);
+    assert.match(importer, /parent_id/);
+    assert.match(guide, /any channel-specific permission overwrites/);
+    assert.match(guide, /role-order operation/);
+    assert.match(guide, /channel-order operation/);
+    assert.doesNotMatch(guide, /Supported role-based channel overwrites/);
+    assert.doesNotMatch(guide, /source `@everyone` channel overwrite/);
+
+    assert.match(importCommand, /The preview is private and reports the number of categories, channels, roles, role colours/);
+    assert.doesNotMatch(importCommand, /channel-permission entries/);
+    assert.match(guide, /preview is private and reports the number of categories, channels, roles and role colours/);
+
+    for (const moduleName of [
+        "register_community_commands",
+        "register_role_setup_commands",
+        "register_role_schedule_commands",
+        "register_ticket_commands",
+        "register_economy_commands",
+        "register_bridge_commands",
+    ]) {
+        assert.ok(registry.includes(moduleName), "Live Matator registry is missing " + moduleName);
+    }
+    for (const commandGroup of [
+        "/community-setup",
+        "/community-test",
+        "/role-setup",
+        "/role-schedule",
+        "/counter-setup",
+        "/counter-remove",
+        "/bridge",
+        "/import",
+    ]) {
+        assert.ok(guide.includes(commandGroup), "Matator guide is missing current command group " + commandGroup);
+    }
+});

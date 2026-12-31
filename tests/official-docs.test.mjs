@@ -186,6 +186,8 @@ test("the public project directory and legal notices match repository licences",
         assert.ok(docsIndex.includes(projectName), "Missing project licence record: " + projectName);
     }
     assert.ok(!projects.includes("github.com") && !legal.includes("github.com") && !docsIndex.includes("github.com"));
+    assert.match(projects, /href="https:\/\/bixie-bridge\.go\.altare\.global"/);
+    assert.match(projects, /href="\/matador\?doc=bridge"/);
     assert.match(projects, /No están afiliados ni respaldados por Discord o Matador/);
     assert.match(legal, /todos los derechos reservados/i);
     assert.match(legal, /MIT/i);

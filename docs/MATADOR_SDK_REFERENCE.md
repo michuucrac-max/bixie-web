@@ -535,7 +535,7 @@ async with await bot.voice.connect(channel_id) as call:
     await call.play("song.mp3")
 ```
 
-The playback source may be any media source FFmpeg can read. The call object also documents `stop()`, `playing()`, `wait_ended()` and `leave()`; `ring()` is used for a direct-message call. The package README says the bot follows a moderator-driven move to another voice channel and keeps playing, but bots cannot hear other participants yet. These are library capabilities, not proof that Bixie Matator currently implements voice features.
+The playback source may be any media source FFmpeg can read. The call object also documents `stop()`, `playing()`, `wait_ended()` and `leave()`; `ring()` is used for a direct-message call. The package README says the bot follows a moderator-driven move to another voice channel and keeps playing, but bots cannot hear other participants yet. These are upstream library capabilities; an application must implement and test its own voice feature before advertising it.
 
 ### REST API, authentication and OpenAPI
 

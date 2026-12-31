@@ -4,7 +4,7 @@
 
 ## Start here: what Bridge does
 
-Bixie Bridge is a portability and compatibility toolkit for bot developers. It helps an existing bot move from one platform to another while keeping as much of its application logic as possible.
+Bixie Bridge is a standalone portability and compatibility toolkit for bot developers. It helps an existing bot move from one platform to another while keeping as much of its application logic as possible.
 
 The intended workflow is:
 

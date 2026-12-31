@@ -105,6 +105,7 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     }
 
     assert.ok(bixie.includes("Bixie Matator: implementation and operations"));
+    assert.ok(bixie.includes("PyPI now lists `matador-chat 0.6.0`"));
     assert.match(bixie, /not made, published, approved, endorsed, operated or supported by Matador/i);
     assert.match(bixie, /member cannot confer official status/i);
     assert.match(reference, /OpenAPI specification/);

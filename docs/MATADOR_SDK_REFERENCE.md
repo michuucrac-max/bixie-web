@@ -302,7 +302,7 @@ Validate every submitted value on the server. A selector is not an authorisation
 
 ## 8. Forms
 
-The documented decorator is `@bot.form(id)`. Open a form with `interaction.show_form(id, title, fields)`. The reference shows fields with an `id`, `label` and optional `long` property; submitted values are available through `interaction.options`.
+The documented decorator is `@bot.form(id)`. Open a form with `interaction.show_form(id, title, fields)`. The reference shows fields with an `id`, `label` and optional `long` property; submitted values are available through `interaction.options`. The API interaction guide says every field in a form must be filled in; do not present a field as optional unless a later live test or updated reference confirms that behaviour.
 
 ```python
 @bot.command("feedback", "Send feedback")

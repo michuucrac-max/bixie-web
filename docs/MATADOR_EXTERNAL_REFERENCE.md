@@ -7,6 +7,7 @@
 | Resource | Link | What it is |
 | --- | --- | --- |
 | Python package | [matador-chat on PyPI](https://pypi.org/project/matador-chat/) | Distribution and release metadata for the third-party async Python library. |
+| Shareable preview | [Unofficial Matador SDK](/matador-sdk) | Bixie-hosted link with Open Graph title and the SDK project’s existing banner for link previews. |
 | Python library documentation | [matador.bjarnos.dev](https://matador.bjarnos.dev/) | API reference for the `matador-chat` package, maintained outside Bixie. |
 | Library source | [Bjarnos/matador-chat](/matador?doc=sdk) | Source code, examples and release workflow for the community-maintained package. |
 | REST API documentation | [Matador REST API reference](https://matador.bjarnos.dev/api/) | External reference for HTTP routes and payloads. |

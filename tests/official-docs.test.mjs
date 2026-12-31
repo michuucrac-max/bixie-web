@@ -299,7 +299,7 @@ test("Bixie Matator OAuth dashboard documentation matches the live Matator and D
     assert.ok(environmentExample.includes("MATATOR_DASHBOARD_URL="));
     assert.ok(environmentExample.includes("https://bixie.go.altare.global/matator"));
     assert.match(environmentExample, /MATATOR_DASHBOARD_OAUTH_CLIENT_SECRET/);
-    assert.match(environmentExample, /matator\\/auth\\/callback/);
+    assert.ok(environmentExample.includes("matator/auth/callback"));
 
     assert.match(entryPoint, /if not settings\.dashboard_enabled/);
     assert.match(entryPoint, /create_dashboard_app\(bot, settings\)/);

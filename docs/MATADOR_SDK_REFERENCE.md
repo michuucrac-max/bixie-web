@@ -134,51 +134,98 @@ For ordinary commands, omit `kind`. Do not send `kind="chat"` by analogy with Di
 
 ## 5. Interaction responses
 
-Command, button, menu and form handlers receive an `Interaction` object.
+Commands, buttons, menus, forms and suggestion handlers receive an `Interaction` object. The gateway sends this as an `INTERACTION` event inside its usual `t` / `d` envelope.
 
-The documented properties include:
+### Interaction event and fields
 
-| Property | Meaning |
+The API reference describes these fields in the event payload. Fields such as `options`, `typing`, `values`, `message` and `target` depend on the interaction type; do not expect every field to be populated for every event.
+
+| Payload field | Meaning |
 |---|---|
-| `bot` | The bot instance. |
-| `data` | Data sent by Matador. |
-| `id` | Interaction ID. |
-| `token` | Response token. |
-| `kind` | Interaction type. |
-| `name` | Command name or component ID. |
-| `options` | Command or form values. |
+| `id` | Unique interaction ID. |
+| `token` | Credential used with the interaction response route. Treat it as a secret. |
+| `app_id` | The application that received the interaction. |
+| `kind` | Common event kinds: `command`, `button`, `menu`, `form` or `suggest`. |
+| `name` | Command name, or the component ID for a button, menu or form. |
+| `options` | Values supplied to a command or form. The API notes numbers remain numbers and other values are text. |
+| `typing` | For suggestions, the name of the option currently being typed. |
 | `values` | Selected menu values. |
-| `argument` | The part of a component ID after the colon. |
-| `channel_id` | Channel where the interaction occurred. |
+| `user` | The `User` who invoked the interaction. |
+| `permissions` | The invoking user's permission context. Its exact type and nullability are not fully specified. |
+| `server_id`, `channel_id` | The server and channel context, where present. |
+| `message` | The message containing the component, or the message from which a contextual command was invoked; it may be `null`. |
+| `target` | The person targeted by a contextual person command; it may be `null`. |
 
-The documented interaction kinds include `button`, `menu`, `form` and `suggest`. A regular command may use another value or no explicit kind.
+The Python wrapper exposes `bot`, `data`, `id`, `token`, `kind`, `name`, `options`, `typing`, `values`, `user`, `server_id`, `message` and `target`. It also exposes `channel_id` and `argument` as convenience properties. The extra API fields `app_id` and `permissions` remain available in `interaction.data`; they are not separate top-level attributes on the current wrapper.
+
+The SDK currently normalises `options` into a dictionary. Its implementation accepts the documented object form and also tolerates a list of named values. Treat that list support as SDK-side compatibility behaviour, not as a guarantee that every raw API client will receive both formats.
+
+### Do not confuse event kind with command kind
+
+The API's incoming `INTERACTION.kind` describes the event being handled. In the command registry, the optional `kind` field describes where a command appears:
+
+| Command definition kind | Where it appears |
+|---|---|
+| Omitted / ordinary command | The typed command interface (`chat`). |
+| `message` | The context menu of a message. Read the selected message from `interaction.message`. |
+| `person` | The context menu of a person. Read the selected person from `interaction.target`. |
+
+The Python SDK routes `button`, `menu`, `form` and `suggest` to their component handlers. Other incoming kinds are handled as commands. Do not infer the command's registered context-menu kind solely from the incoming event's `kind` field.
 
 ### Response methods
 
-- `answer(**fields)`: low-level response using fields accepted by `Messages.send`.
-- `reply(content=None, **fields)`: sends a response.
-- `wait(**fields)`: acknowledges work in progress.
-- `update(content=None, **fields)`: edits the message that contained the component.
+- `answer(**fields)`: low-level response using the interaction response fields.
+- `reply(content=None, **fields)`: sends a new response.
+- `wait(**fields)`: acknowledges that work is in progress.
+- `update(content=None, **fields)`: changes the message that contained the component.
 - `show_form(id, title, fields)`: opens a form.
-- `suggest(choices)`: returns suggestions.
-- `edit(content=None, **fields)`: edits the bot's response.
-- `delete()`: removes the bot's response.
+- `suggest(choices)`: returns autocomplete choices.
+- `edit(content=None, **fields)`: edits the bot's response, including the real answer after `wait()`.
+- `delete()`: deletes the bot's response.
 
-Responses support `private=True` for a response visible only to the person who started the interaction.
+Use `private=True` for a response visible only to the person who invoked the interaction. A private response is not the same as a public message containing sensitive data.
 
 ### Response timing
 
-The SDK reference sets an initial response window of five seconds. For longer work, call `wait()` first, then send the result with `edit()`. The documented window after waiting is up to fifteen minutes.
+The first response must be sent within **five seconds** of receiving the interaction. For longer work, call `wait()` before the deadline, then send the real result with `edit()` within **15 minutes** of the deferred response.
 
 ```python
+import asyncio
+
 @bot.command("status", "Check the service")
 async def status(interaction):
     await interaction.wait(content="Checking the service…")
-    result = "The service is available."
-    await interaction.edit(content=result)
+    await asyncio.sleep(1)  # Replace this with the actual asynchronous operation.
+    await interaction.edit(content="The service is available.")
 ```
 
-Use `reply()` for a new response, `update()` to edit the message that contained a component, and `edit()` to change a response already sent by the bot. These methods are not interchangeable.
+Do not start slow network work, database jobs or long processing before acknowledging the interaction. If the response window expires, the interaction token may no longer be usable.
+
+### Raw REST response routes
+
+The API reference also documents the underlying HTTP lifecycle. The Python SDK wraps these routes through `bot.interactions` and the `Interaction` helper methods.
+
+| Method and route | Purpose | Documented body and result |
+|---|---|---|
+| `POST /interactions/{interaction_id}/{token}` | Send the initial response. | Accepts `content`, `cards`, `buttons`, `menus`, `private`, `wait`, `update`, `form` and `choices`. The reference reports HTTP 200 and a `Message` or `null` (null for forms and suggestions). |
+| `PATCH /interactions/{interaction_id}/{token}` | Edit the response. | Accepts `content`, `cards`, `buttons` and `menus`; returns a `Message` (HTTP 200). |
+| `DELETE /interactions/{interaction_id}/{token}` | Delete the response. | No request body; returns an empty response (HTTP 204). |
+| `POST /interactions/{interaction_id}/form` | Submit the values from a form. | The route is listed, but the audit only observed an expired-form refusal. Its successful direct-call contract is not confirmed; let the SDK handle submitted form interactions. |
+
+Important differences between the routes:
+
+- `private`, `wait`, `update`, `form` and `choices` are initial-`POST` options. They are not documented as fields for the `PATCH` route.
+- `wait: true` is the deferred acknowledgement; the later `PATCH` carries the real response.
+- `update: true` changes the message the component is attached to instead of creating a separate response.
+- `form` opens a form; `choices` is a list of text suggestions.
+- The API audit says uploaded `files` are ignored in interaction responses. Do not assume the `files` argument accepted by ordinary message sending works here.
+- The interaction ID and token are in the URL path. Never log or share the token, and redact the full path from request logs.
+
+The current SDK methods map to the routes as follows: `answer()` and `reply()` use the initial `POST`; `wait()`, `update()`, `show_form()` and `suggest()` also use that initial-response route with their respective fields; `edit()` uses `PATCH`; and `delete()` uses `DELETE`.
+
+Use `reply()` for a separate answer, `update()` to change the original component message, and `edit()` to change an answer already sent by the bot. These methods are not interchangeable.
+
+The raw API contract is unofficial and is marked as last checked on 30 December 2026 by the upstream API audit. Treat unspecified fields, nullability and untested behaviour as unknown; verify them with a test application before depending on them.
 
 ## 6. Buttons
 
@@ -205,6 +252,21 @@ async def close_panel(interaction):
 ```
 
 Treat component IDs as stable internal identifiers. Validate the argument instead of relying on the visible button label.
+
+### Waiting for an interaction directly
+
+For a one-off flow, `bot.wait_for_interaction(id, check=..., timeout=...)` can wait for a matching button, menu or form interaction:
+
+```python
+press = await bot.wait_for_interaction(
+    "confirm",
+    check=lambda item: item.user["id"] == interaction.user["id"],
+    timeout=60
+)
+await press.reply("You confirmed the action.", private=True)
+```
+
+A registered `wait_for_interaction()` waiter consumes the matching event; it is not also sent to the corresponding `@bot.button`, `@bot.menu` or `@bot.form` handler. The code that receives the waiter result must answer it. If the timeout expires, the SDK raises `TimeoutError`. Keep the predicate specific to the invoking user and relevant server.
 
 ## 7. Menus
 

@@ -35,6 +35,7 @@ body.matador-docs-page{margin:0;min-height:100vh;color:var(--mdoc-text)}
 .matador-doc-sidebar-note{margin:14px 7px 4px;padding-top:12px;border-top:1px solid var(--mdoc-line);color:var(--mdoc-muted);font-size:.72rem;line-height:1.55}
 .matador-doc-content{min-width:0;display:grid;gap:14px}
 .matador-doc-content>.doc-intro,.matador-doc-content>.doc-section,.matador-doc-content>.doc-source{min-width:0;padding:clamp(17px,2.3vw,28px);border:1px solid var(--mdoc-line);border-radius:12px;background:var(--mdoc-panel)}
+.matador-doc-content>.doc-section{scroll-margin-top:100px}
 .matador-doc-content h1{font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.13;letter-spacing:-.05em;color:#fff;margin:0 0 14px}
 .matador-doc-content h2{margin:0 0 14px;color:#fff;font-size:1.45rem;line-height:1.25;letter-spacing:-.04em;scroll-margin-top:100px}
 .matador-doc-content h3{margin:22px 0 7px;color:var(--mdoc-accent);font-size:1.02rem;letter-spacing:-.02em;scroll-margin-top:100px}

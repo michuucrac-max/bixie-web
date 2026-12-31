@@ -76,6 +76,9 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     assert.match(bridgeGuide, /MATADOR_BOT_TOKEN/);
     assert.match(bridgeGuide, /--apply/);
     assert.match(bridgeGuide, /early alpha/i);
+    assert.match(bridgeGuide, /Minimal JavaScript event-router example/);
+    assert.match(bridgeGuide, /Minimal Python event-router example/);
+    assert.match(bridgeGuide, /Troubleshooting/);
     assert.match(bridgeGuide, /not affiliated with, sponsored, approved, endorsed or supported/i);
 
     for (const document of [guide, sdk, setup]) {

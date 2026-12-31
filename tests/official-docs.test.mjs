@@ -120,7 +120,7 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     assert.match(sdk, /wait_for_interaction/);
     assert.match(sdk, /TimeoutError/);
     assert.match(sdk, /30 December 2026/);
-    assert.match(sdk, /PyPI lists \\*\\*0\\.6\\.0\\*\\*/);
+    assert.match(sdk, /PyPI lists \*\*0\.6\.0\*\*/);
     assert.match(sdk, /Python 3\.11 or newer/);
     assert.match(sdk, /cache\.server_of/);
     assert.match(sdk, /cache\.family/);

@@ -27,7 +27,7 @@ The name Bridge is used for two related capabilities. They should not be confuse
 
 The event adapter is not a whole-bot migration system. Translating a message event successfully does not mean that commands, roles, permissions, databases, scheduled jobs or every other bot feature have been migrated.
 
-Bixie Matator also has a separate message-relay command named `/bridge`. That command connects already-running Discord and Matator channels; it is not the Bixie Bridge toolkit. See the [Matator command examples](MATADOR_EXAMPLES.md) for the relay feature.
+The Bixie Relay (/bridge) command in Bixie Matator is a separate message-relay feature. It connects already-running Discord and Matator channels; it is not the Bixie Bridge toolkit. See the [Matator command examples](MATADOR_EXAMPLES.md) for the relay feature.
 
 ## How the portability runtime works
 

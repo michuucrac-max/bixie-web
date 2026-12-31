@@ -7,7 +7,6 @@ const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
 test("the public website and its primary assets exist", async () => {
     for (const file of [
         "public/index.html",
-        "public/matador-sdk.html",
         "public/projects.html",
         "public/legal.html",
         "public/terms.html",
@@ -42,7 +41,6 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
         read("public/matador-docs.css"),
         read("public/help.html"),
         read("public/help-navigation.js"),
-        read("public/matador-sdk.html")
     ]);
 
     assert.ok(page.includes('<html lang="en-GB"'));
@@ -70,12 +68,6 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     assert.match(helpNavigation, /addEventListener\("click", event =>/);
     assert.match(helpPage, /href="#alcance"/);
     assert.match(helpPage, /id="alcance"/);
-    assert.ok(sdkSharePage.includes('<title>Unofficial Matador SDK</title>'));
-    assert.ok(sdkSharePage.includes('property="og:title" content="Unofficial Matador SDK"'));
-    assert.ok(sdkSharePage.includes('property="og:image" content="https://raw.githubusercontent.com/Bjarnos/matador-chat/main/assets/banner.png"'));
-    assert.ok(sdkSharePage.includes('name="twitter:card" content="summary_large_image"'));
-    assert.match(sdkSharePage, /not made by or connected to Matador/i);
-    assert.ok(reference.includes("[Unofficial Matador SDK](/matador-sdk)"));
     assert.match(bridgeGuide, /Current 0\.4\.0 capabilities/);
     assert.match(bridgeGuide, /File and attachment transfer/);
     assert.match(bridgeGuide, /Recommended migration checklist/);

@@ -292,12 +292,12 @@ test("Bixie Matator OAuth dashboard documentation matches the live Matator and D
     ]);
 
     assert.match(settings, /MATATOR_DASHBOARD_URL/);
-    assert.match(settings, /MATADOR_DASHBOARD_OAUTH_CLIENT_ID/);
-    assert.match(settings, /MATADOR_DASHBOARD_OAUTH_CLIENT_SECRET/);
+    assert.match(settings, /MATATOR_DASHBOARD_OAUTH_CLIENT_ID/);
+    assert.match(settings, /MATATOR_DASHBOARD_OAUTH_CLIENT_SECRET/);
     assert.match(settings, /or app_id/);
     assert.match(settings, /dashboard_enabled/);
     assert.match(environmentExample, /MATATOR_DASHBOARD_URL=https:\/\/bixie\.go\.altare\.global\/matador/);
-    assert.match(environmentExample, /MATADOR_DASHBOARD_OAUTH_CLIENT_SECRET/);
+    assert.match(environmentExample, /MATATOR_DASHBOARD_OAUTH_CLIENT_SECRET/);
     assert.match(environmentExample, /matador\/auth\/callback/);
 
     assert.match(entryPoint, /if not settings\.dashboard_enabled/);
@@ -317,8 +317,8 @@ test("Bixie Matator OAuth dashboard documentation matches the live Matator and D
     assert.match(guide, /optional web dashboard/i);
     assert.match(guide, /https:\/\/bixie\.go\.altare\.global\/matator\/auth\/callback/);
     assert.match(guide, /MATATOR_DASHBOARD_URL=https:\/\/bixie\.go\.altare\.global\/matator/);
-    assert.match(guide, /MATADOR_DASHBOARD_OAUTH_CLIENT_ID/);
-    assert.match(guide, /MATADOR_DASHBOARD_OAUTH_CLIENT_SECRET/);
+    assert.match(guide, /MATATOR_DASHBOARD_OAUTH_CLIENT_ID/);
+    assert.match(guide, /MATATOR_DASHBOARD_OAUTH_CLIENT_SECRET/);
     assert.match(externalReference, /OAuth is implemented by Bixie Matator/);
     assert.doesNotMatch(externalReference, /Bixie Matator does not currently implement this flow/);
 });

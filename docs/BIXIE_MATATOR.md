@@ -20,7 +20,7 @@ The project uses the third-party `matador-chat` Python library. The library and 
 
 The Python package page states that `matador-chat` is unofficial and not made by or connected to Matador. The API reference and OpenAPI document are served from the SDK documentation host; treat them as external references and confirm current behaviour against the live platform before depending on an undocumented field.
 
-The current Bixie Matator repository requires `matador-chat>=0.5.0,<0.6.0` in both `pyproject.toml` and `requirements.txt`. This is the version range installed by the Matator process manager. Do not use the old `0.1.x` range: the importer depends on the SDK Gateway cache, and the runtime checks that capability before importing. The upstream API reference may describe methods that Bixie does not use or support.
+The current Bixie Matator repository requires `matador-chat>=0.5.0,<0.6.0` in both `pyproject.toml` and `requirements.txt`. This is the version range installed by the Matator process manager. PyPI now lists `matador-chat 0.6.0` (published on 31 December 2026), but Bixie Matator has not been upgraded to that release and remains on 0.5.x. Do not use the old `0.1.x` range: the importer depends on the SDK Gateway cache, and the runtime checks that capability before importing. The 0.6.0 cache enhancements and `before` event argument must not be assumed available in the currently pinned Bixie process. See [MATADOR_EXTERNAL_REFERENCE.md](MATADOR_EXTERNAL_REFERENCE.md) for the release and compatibility notes. The upstream API reference may describe methods that Bixie does not use or support.
 
 ## 2. Current command catalogue
 

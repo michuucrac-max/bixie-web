@@ -441,11 +441,11 @@ test("Spanish public copy uses correct spelling and neutral wording", async () =
         read("public/apply.html")
     ]);
 
-    const visibleCopy = [dashboard, helpPage, navigation, donate, verify, apply].join("\\n");
-    assert.doesNotMatch(visibleCopy, /\\b(?:permieres|acceeres|eeres|suceeres|recureres|ueres)\\b/i);
+    const visibleCopy = [dashboard, helpPage, navigation, donate, verify, apply].join("\n");
+    assert.doesNotMatch(visibleCopy, /\b(?:permieres|acceeres|eeres|suceeres|recureres|ueres)\b/i);
     assert.doesNotMatch(dashboard, /Acompañá|Diseñá|Recibí|Personalizá|Editá/);
     assert.doesNotMatch(verify, /Seguí las señales/);
-    assert.doesNotMatch(apply, /¿Cómo te llamás\\?/);
+    assert.doesNotMatch(apply, /¿Cómo te llamás\?/);
     assert.doesNotMatch(navigation, /Main navigation|Could not sign out|Sign-out error|Documentation|Sign in with Discord|Privacy policy|My profile/);
     assert.doesNotMatch(donate, /href=["']\\/servers["']/i);
 });

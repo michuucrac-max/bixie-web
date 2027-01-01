@@ -3,7 +3,7 @@
 
   // The Discord dashboard owns its compact account header and its Bixie Hub link.
   // Do not replace that header with the marketing-site navigation.
-  const currentPath = window.location.pathname.replace(/\\/+$/, "") || "/";
+  const currentPath = window.location.pathname.endsWith("/") ? window.location.pathname.slice(0, -1) || "/" : window.location.pathname || "/";
   if (currentPath === "/dashboard") return;
 
   // Load the same layout rules across public pages without coupling their

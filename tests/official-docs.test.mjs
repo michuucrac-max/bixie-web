@@ -316,7 +316,9 @@ test("Bixie Matator OAuth dashboard documentation matches the live Matator and D
         dashboard,
         entryPoint,
         processManager,
-        webPortal
+        webPortal,
+        matatorProxy,
+        discordIndex
     ] = await Promise.all([
         read("docs/BIXIE_MATATOR.md"),
         read("docs/MATADOR_EXTERNAL_REFERENCE.md"),
@@ -325,7 +327,9 @@ test("Bixie Matator OAuth dashboard documentation matches the live Matator and D
         read("bixie-matator-source/src/bixie_matator/web_dashboard.py"),
         read("bixie-matator-source/src/bixie_matator/main.py"),
         read("bixie-discord-source/matatorProcessManager.js"),
-        read("bixie-discord-source/controllers/webPortal.js")
+        read("bixie-discord-source/controllers/webPortal.js"),
+        read("bixie-discord-source/controllers/matatorWebProxy.js"),
+        read("bixie-discord-source/index.js")
     ]);
 
     assert.match(settings, /MATATOR_DASHBOARD_URL/);
@@ -334,9 +338,9 @@ test("Bixie Matator OAuth dashboard documentation matches the live Matator and D
     assert.match(settings, /or app_id/);
     assert.match(settings, /dashboard_enabled/);
     assert.ok(environmentExample.includes("MATATOR_DASHBOARD_URL="));
-    assert.ok(environmentExample.includes("https://bixie.go.altare.global/matator"));
+    assert.ok(environmentExample.includes("https://bixiematator.go.altare.global"));
     assert.match(environmentExample, /MATATOR_DASHBOARD_OAUTH_CLIENT_SECRET/);
-    assert.ok(environmentExample.includes("matator/auth/callback"));
+    assert.ok(environmentExample.includes("https://bixiematator.go.altare.global/auth/callback"));
 
     assert.match(entryPoint, /if not settings\.dashboard_enabled/);
     assert.match(entryPoint, /create_dashboard_app\(bot, settings\)/);
@@ -347,14 +351,18 @@ test("Bixie Matator OAuth dashboard documentation matches the live Matator and D
     assert.match(dashboard, /app\.router\.add_post\("\/api\/logout"/);
 
     assert.match(processManager, /MATATOR_DASHBOARD_HOST: "127\.0\.0\.1"/);
-    assert.match(processManager, /MATATOR_DASHBOARD_PORT: "10001"/);
+    assert.match(processManager, /MATATOR_DASHBOARD_PORT: String\(process\.env\.MATATOR_DASHBOARD_PORT \|\| "10001"\)/);
+    assert.match(processManager, /MATATOR_DASHBOARD_URL:[\s\S]*bixiematator\.go\.altare\.global/);
     assert.match(webPortal, /MATATOR_DASHBOARD_PROXY_PORT = 10001/);
     assert.match(webPortal, /app\.use\("\/matator", proxyMatatorDashboard\)/);
     assert.match(webPortal, /headers\["x-forwarded-prefix"\] = "\/matator"/);
 
-    assert.match(guide, /optional web dashboard/i);
-    assert.match(guide, /https:\/\/bixie\.go\.altare\.global\/matator\/auth\/callback/);
-    assert.match(guide, /MATATOR_DASHBOARD_URL=https:\/\/bixie\.go\.altare\.global\/matator/);
+    assert.match(guide, /web dashboard/i);
+    assert.match(guide, /https:\/\/bixiematator\.go\.altare\.global\/auth\/callback/);
+    assert.match(guide, /MATATOR_DASHBOARD_URL=https:\/\/bixiematator\.go\.altare\.global/);
+    assert.match(matatorProxy, /DEFAULT_PUBLIC_HOST = "bixiematator\.go\.altare\.global"/);
+    assert.match(matatorProxy, /createMatatorWebProxy/);
+    assert.match(discordIndex, /mountMatatorWebProxy\(app\)/);
     assert.match(guide, /MATATOR_DASHBOARD_OAUTH_CLIENT_ID/);
     assert.match(guide, /MATATOR_DASHBOARD_OAUTH_CLIENT_SECRET/);
     assert.match(externalReference, /OAuth is implemented by Bixie Matator/);

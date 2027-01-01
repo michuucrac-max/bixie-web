@@ -115,15 +115,7 @@ If the local bridge is unavailable, `/import` stops and reports the problem. It 
 
 Bixie Discord and Bixie Matator run as separate processes inside the same existing Altare application. Matator has its own repository, Python runtime, dependency folder and command registry. It does not import Discord modules or use Discord storage. A second Altare application is not required.
 
-The verified-developer-only Discord control commands are separate from Matator's application commands:
-
-| Discord control command | Action |
-| --- | --- |
-| `b;ejecutar matator` | Clone or fast-forward update the Matator repository from `main`, prepare isolated Python dependencies and start the process. |
-| `b;reload matator` | Stop Matator, update from `main`, refresh its dependencies and restart it. |
-| `b;apagar matator` | Stop only Matator; the Discord bot remains online. |
-
-The bridge checks Bixie's verified developer allow-list, prevents overlapping operations, and reports setup failures to the Altare console. Bixie's graceful shutdown also stops the Matator child process.
+The Matator child process has an internal lifecycle managed by Bixie's verified operator allow-list. These operator-only controls are intentionally omitted from public command documentation and are separate from Matator's application commands. The process manager performs fast-forward-only repository updates, prepares isolated Python dependencies, prevents overlapping operations and reports setup failures to the Altare console. Bixie's graceful shutdown also stops the Matator child process.
 
 ### Optional authenticated web dashboard
 

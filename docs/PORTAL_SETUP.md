@@ -66,7 +66,6 @@ Use your PostgreSQL provider's pooled URL when applicable and follow its SSL req
 
 - `/`: Bixie's public homepage.
 - `/dashboard`: web dashboard and authorised-server selector.
-- `/servers`: public Bixie Servers directory.
 - `/help`: general Bixie documentation.
 - `/matador`: Matador developer documentation, including a separate Bixie Matator implementation reference.
 - `/auth/discord`: OAuth2 sign-in.
@@ -87,11 +86,10 @@ The dashboard lists servers authorised by Discord for the signed-in account and 
 
 Write operations require the session's CSRF token. Channels and roles submitted by the browser are resolved again inside the selected server; the interface must never be treated as an authorisation source. If a server that the user can manage does not appear, re-authorise Discord to refresh the OAuth2 server list.
 
-Public Bixie Servers listings can be registered or edited only when the requirements displayed by the website are met and a valid server invite is maintained.
 
 ## 6. Web dashboard features and visual system
 
-The web dashboard shares Bixie's server configuration and provides panels for the overview, community events, embed and button templates, forms, tickets, moderation and AutoMod, CAPTCHA, Honeypot, activity roles, auto-reactions, alliances, Bixie's bot profile and Bixie's profile and native server settings.
+The web dashboard shares Bixie's server configuration and provides panels for the overview, community events, embed and button templates, forms, tickets, moderation and AutoMod, CAPTCHA, Honeypot, activity roles, auto-reactions, alliances, Bixie's per-server bot profile and native Discord server settings.
 
 A server must have Bixie installed before server actions can run. Public forms can be answered through the website when an administrator enables web mode or both web and server modes. Changes display the result or error returned by the API and are saved through the bot's configured storage.
 
@@ -101,7 +99,7 @@ The general website uses a solid deep-violet background with restrained violet a
 
 Bixie's global Discord profile is managed by the existing branding startup task in `bixieBranding.js`. Its default avatar and banner are the assets already saved in Bixie's Discord image library. In particular, the global banner uses the existing `profileBanner` asset registered in `discordImageAssets.js` (the animated `Storyboard_de_pesca_submarina_animada.gif` attachment). Bixie looks up that attachment in the configured image channel, refreshes Discord's signed CDN URL when needed, and applies the GIF to the bot account with Discord.js `client.user.setBanner()`. It does not create a new command or a new banner asset.
 
-The source can be deliberately overridden with `BIXIE_PROFILE_AVATAR_URL` or `BIXIE_PROFILE_BANNER_URL`; leave the banner variable unset to keep using the existing library asset. GIFs can be up to 10 MB; 680 × 240 pixels or larger is recommended for the banner. Bixie records the applied source and Discord hash so the same image is not uploaded on every restart. The global account banner is distinct from the optional per-server member-profile banner and from the Bixie Servers directory cover.
+The source can be deliberately overridden with `BIXIE_PROFILE_AVATAR_URL` or `BIXIE_PROFILE_BANNER_URL`; leave the banner variable unset to keep using the existing library asset. GIFs can be up to 10 MB; 680 × 240 pixels or larger is recommended for the banner. Bixie records the applied source and Discord hash so the same image is not uploaded on every restart. The global account banner is distinct from the optional per-server member-profile banner.
 
 ### Rotating Discord presence
 
@@ -119,9 +117,9 @@ The seven experience ranks are awarded at levels 10, 50, 100, 150, 200, 250 and 
 
 Community, Rules Screening and Onboarding settings require the server owner to configure them in Discord's server settings. Welcome messages, CAPTCHA, tickets, AutoMod and role features are managed through Bixie's native modules and panels; they do not depend on a global command that rebuilds the server structure.
 
-## 8. Bumps and deployment checks
+## 8. External bump reminders and deployment checks
 
-Website and Discord bumps share Bixie's configured cooldown. A server must first be registered and listed in Bixie Servers. Confirmations from external services update reminders only when appropriate; they do not replace a bump on Bixie's own directory.
+Bixie can watch confirmations from an external bump service and send a reminder when that service becomes available again. This reminder is independent of Bixie's own directory; the public directory and its registration and bump actions have been retired.
 
 After updating the repositories, check that Altare uses the `main` branch, Node.js 22 and successfully completes `npm start`. After restart, verify:
 

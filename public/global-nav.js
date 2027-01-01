@@ -198,29 +198,29 @@
   }
   header.classList.add("molly-site-header");
   header.innerHTML = [
-    '<nav class="molly-global-nav" aria-label="Main navigation">',
-      '<a class="molly-global-brand" href="/" aria-label="Bixie home">Bixie</a>',
+    '<nav class="molly-global-nav" aria-label="Navegación principal">',
+      '<a class="molly-global-brand" href="/" aria-label="Inicio de Bixie">Bixie</a>',
       '<div class="molly-global-links">',
-        '<a href="/" data-section="home" title="Home">Home</a>',
-        '<a href="/babel" data-section="babel" title="Babel Tower">Babel</a>',
-        '<a href="/dashboard" data-section="dashboard" title="Configure Bixie">Dashboard</a>',
-        '<a href="https://bixiematator.go.altare.global" data-section="matator-dashboard" title="Bixie Matator dashboard" rel="noopener">Matator Panel</a>',
-        '<a href="https://bixiehub.go.altare.global/docs/" data-section="documentation" title="Bixie Hub documentation" rel="noopener">Documentation</a>',
+        '<a href="/" data-section="home" title="Inicio">Inicio</a>',
+        '<a href="/babel" data-section="babel" title="Torre de Babel">Babel</a>',
+        '<a href="/dashboard" data-section="dashboard" title="Configura Bixie">Dashboard</a>',
+        '<a href="https://bixiematator.go.altare.global" data-section="matator-dashboard" title="Panel de Bixie Matator" rel="noopener">Matator Panel</a>',
+        '<a href="https://bixiehub.go.altare.global/docs/" data-section="documentation" title="Documentación de Bixie Hub" rel="noopener">Documentación</a>',
         '',
       '</div>',
       '<div class="molly-profile">',
         '<button class="molly-profile-trigger" id="molly-profile-trigger" type="button" aria-expanded="false" aria-controls="molly-profile-menu">',
           '<img id="molly-profile-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="">',
-          '<span class="name" id="molly-profile-name">Account</span><span aria-hidden="true">⌄</span>',
+          '<span class="name" id="molly-profile-name">Cuenta</span><span aria-hidden="true">⌄</span>',
         '</button>',
         '<div class="molly-profile-menu" id="molly-profile-menu" hidden>',
-          '<div class="menu-caption">Account</div>',
-          '<a href="/my-profile">My profile</a>',
+          '<div class="menu-caption">Cuenta</div>',
+          '<a href="/my-profile">Mi perfil</a>',
           '<a href="/dashboard">Dashboard</a>',
-          '<a href="/privacy">Privacy policy</a>',
+          '<a href="/privacy">Política de privacidad</a>',
           '<div class="menu-divider"></div>',
-          '<a href="/auth/discord" id="molly-profile-login">Sign in with Discord</a>',
-          '<button type="button" id="molly-profile-logout" hidden>Sign out</button>',
+          '<a href="/auth/discord" id="molly-profile-login">Iniciar sesión con Discord</a>',
+          '<button type="button" id="molly-profile-logout" hidden>Cerrar sesión</button>',
         '</div>',
       '</div>',
     '</nav>'
@@ -308,7 +308,7 @@
       const data = await response.json();
       if (!data.authenticated || !data.user) return;
       const avatarUrl = data.user.avatarUrl || "https://cdn.discordapp.com/embed/avatars/0.png";
-      const displayName = data.user.globalName || data.user.username || "My account";
+      const displayName = data.user.globalName || data.user.username || "Mi cuenta";
       if (dashboardAccount) {
         const dashboardAvatar = document.getElementById("avatar");
         const dashboardName = document.getElementById("username");
@@ -334,11 +334,11 @@
                   headers: { "Content-Type": "application/json", "x-csrf-token": data.csrfToken || "" },
                   body: "{}"
                 });
-                if (!result.ok) throw new Error("Could not sign out.");
+                if (!result.ok) throw new Error("No se pudo cerrar la sesión.");
                 location.reload();
               } catch (error) {
                 logout.disabled = false;
-                logout.textContent = error.message || "Sign-out error";
+                logout.textContent = error.message || "Error al cerrar la sesión";
               }
             });
           }

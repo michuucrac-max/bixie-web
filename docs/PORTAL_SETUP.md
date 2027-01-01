@@ -105,9 +105,9 @@ The source can be deliberately overridden with `BIXIE_PROFILE_AVATAR_URL` or `BI
 
 ### Rotating Discord presence
 
-The Discord runtime loads its presence catalogue from `status.json`. It rotates every 30 seconds across **Playing**, **Listening**, **Watching**, **Competing** and **Custom** activities, with dynamic placeholders for the server count, total member count and uptime. The catalogue is versioned and saved in Bixie's primary Discord storage; the version 15 update replaces the earlier three-entry catalogue once, then the stored version remains authoritative.
+The Discord runtime loads its presence catalogue from `status.json`. It rotates every 30 seconds across **Playing**, **Listening**, **Watching**, **Competing** and **Custom** activities, with dynamic placeholders for server count, total member count and uptime. The versioned catalogue is saved in Bixie's primary Discord storage; version 15 replaces the older three-entry catalogue once.
 
-When `BIXIE_STREAM_URL` is set to a supported HTTPS Twitch or YouTube URL, Bixie also adds a **Streaming** activity to the rotation. Without that variable, the other activity types continue rotating normally. This feature updates the existing Discord bot presence; it does not register new Slash commands or use Matator's profile API.
+The catalogue also contains an explicit **Streaming** slot. Bixie uses it only when `BIXIE_STREAM_URL` contains a supported HTTPS Twitch or YouTube URL. Without a valid URL, that slot falls back to a Listening activity rather than inventing a streaming destination. This updates the existing Discord bot presence; it does not register new Slash commands or use Matator's profile API.
 
 ## 7. Official server structure and roles
 

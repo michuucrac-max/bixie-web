@@ -85,7 +85,7 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
     assert.match(examples, /confirm:true/);
     assert.match(examples, /ten minutes/);
     assert.match(examples, /running the same import again can create duplicates/i);
-    assert.match(examples, /b;reload matator/);
+    assert.doesNotMatch(examples, /b;(?:ejecutar|reload|apagar) matator/i);
     assert.match(bridgeGuide, /standalone toolkit/i);
     assert.match(bridgeGuide, /BIXIE_BRIDGE_TARGET=matador/);
     assert.match(bridgeGuide, /MATADOR_BOT_TOKEN/);
@@ -169,9 +169,8 @@ test("Matador docs and the separate Bixie Matator reference are published in Eng
         "https://matador.bjarnos.dev/api/openapi.json",
         "http://matador.chat/i/python"
     ]) assert.ok(reference.includes(url), `Missing external reference: ${url}`);
-    assert.ok(bixie.includes("b;ejecutar matator"));
-    assert.ok(bixie.includes("b;reload matator"));
-    assert.ok(bixie.includes("b;apagar matator"));
+    assert.doesNotMatch(bixie, /b;(?:ejecutar|reload|apagar) matator/i);
+    assert.match(bixie, /operator allow-list/i);
     assert.ok(bixie.includes("`/import`"));
     assert.ok(bixie.includes("127.0.0.1"));
     assert.ok(bixie.includes("ten minutes"));

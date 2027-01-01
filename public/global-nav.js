@@ -1,6 +1,11 @@
 (() => {
   "use strict";
 
+  // The Discord dashboard owns its compact account header and its Bixie Hub link.
+  // Do not replace that header with the marketing-site navigation.
+  const currentPath = window.location.pathname.replace(/\\/+$/, "") || "/";
+  if (currentPath === "/dashboard") return;
+
   // Load the same layout rules across public pages without coupling their
   // individual page controllers. The Babel Tower retains its own presentation.
   if (!document.querySelector('link[rel="stylesheet"][href^="/portal-structure.css"]')) {

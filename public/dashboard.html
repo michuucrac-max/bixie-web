@@ -1576,7 +1576,7 @@ async function boot(){
   if(!me.authenticated){
    login.classList.remove("hidden");loginButton.hidden=false;
    app.classList.add("hidden");account.classList.add("hidden");
-   await showConnectionDiagnostics();
+   if(!loginStatus)await showConnectionDiagnostics();
    return;
   }
   csrf=me.csrfToken||"";

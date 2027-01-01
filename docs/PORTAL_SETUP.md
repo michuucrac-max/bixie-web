@@ -91,7 +91,7 @@ Public Bixie Servers listings can be registered or edited only when the requirem
 
 ## 6. Web dashboard features and visual system
 
-The web dashboard shares Bixie's server configuration and provides panels for the overview, community events, embed and button templates, forms, tickets, moderation and AutoMod, CAPTCHA, Honeypot, activity roles, auto-reactions, alliances, Bixie's bot profile and the public Bixie Servers listing.
+The web dashboard shares Bixie's server configuration and provides panels for the overview, community events, embed and button templates, forms, tickets, moderation and AutoMod, CAPTCHA, Honeypot, activity roles, auto-reactions, alliances, Bixie's bot profile and Bixie's profile and native server settings.
 
 A server must have Bixie installed before server actions can run. Public forms can be answered through the website when an administrator enables web mode or both web and server modes. Changes display the result or error returned by the API and are saved through the bot's configured storage.
 
@@ -149,7 +149,7 @@ The portal is split between the frontend and the controllers that need Discord a
 - **Frontend loader:** `bixieWebRepositoryManager.js` clones or fast-forward updates the `main` branch of Bixie Web into `BIXIE_WEB_HOME` (default: `/tmp/bixie-web`). Express serves the checkout's `public/` directory.
 - **Independent Matator bot:** [`michuucrac-max/bixie-matator`](/matador?doc=bixie) owns its runtime, commands, dependencies and Matador-specific operation.
 
-The existing Altare application hosts Bixie Discord and serves the website; a second application is not required. A website update must not modify Discord commands, events or storage. Public paths, the domain and OAuth callback remain unchanged.
+The existing Altare application hosts Bixie Discord and serves the main website. The Matator dashboard is routed separately through `https://bixiematator.go.altare.global`; its DNS/host mapping and Matador OAuth callback must be configured for that hostname. A website update must not modify Discord commands, events or storage.
 
 GitHub Actions checks out Bixie Web into a temporary `web/` folder only for integration tests. That folder is not part of the Discord repository and is not the production source of the website files.
 

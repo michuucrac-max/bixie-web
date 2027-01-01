@@ -127,9 +127,10 @@ footer{border-top-color:#ffffff12}
 @media(max-width:460px){.guild-empty-state{padding:17px 13px}.guild-empty-action{width:100%}}
 </style>
   <link rel="stylesheet" href="/site-minimal.css?v=0.55.0">
+  <link rel="stylesheet" href="/dashboard-shell.css?v=1.0.0">
 </head>
 <body>
-<header><div class="top"><a class="brand" href="/">♡ BIXIE</a><div class="nav"><a class="icon-link" href="/" aria-label="Inicio" title="Inicio">🏠</a><a class="icon-link" href="/terms" aria-label="Términos" title="Términos">📜</a><details class="account hidden" id="account"><summary><img id="avatar" alt=""><span id="username"></span><span aria-hidden="true">⌄</span></summary><div class="profile-menu"><button id="logout" type="button">↪ Cerrar sesión</button></div></details></div></div></header>
+<header><div class="top"><a class="brand" href="/">♡ BIXIE</a><div class="nav"><a class="hub-link" href="https://bixiehub.go.altare.global" rel="noopener">Bixie Hub</a><details class="account hidden" id="account"><summary><img id="avatar" alt=""><span id="username"></span><span aria-hidden="true">⌄</span></summary><div class="profile-menu"><button id="logout" type="button">↪ Cerrar sesión</button></div></details></div></div></header>
 <main class="wrap">
 <section id="login" class="panel login"><div class="eyebrow">Tu comunidad, en un solo lugar</div><h1>Dashboard de Bixie</h1><p id="login-note">Conecta tu cuenta de Discord para ver y administrar tus servidores.</p><button class="btn" id="login-button">Continuar con Discord</button><div id="login-message" class="message"></div></section>
 <section id="app" class="hidden">
@@ -541,6 +542,39 @@ const $=id=>document.getElementById(id);
 const friendly="Oops, parece que hubo algunos fallos. Intenta de nuevo en un momento.";
 async function api(url,options={}){const headers={"Content-Type":"application/json",...(options.headers||{})};if(csrf)headers["x-csrf-token"]=csrf;const r=await fetch(url,{...options,headers,credentials:"same-origin",cache:"no-store"});const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error||friendly);e.status=r.status;throw e;}return d;}
 function msg(id,text,error=false){$(id).textContent=text||"";$(id).style.color=error?"#ff9eae":"var(--accent)";}
+async function showConnectionDiagnostics(){
+ const loginButton=$("login-button");
+ try{
+  const response=await fetch("/api/auth/status",{credentials:"same-origin",cache:"no-store"});
+  if(!response.ok)throw new Error("No se pudo consultar el estado del panel (HTTP "+response.status+").");
+  const status=await response.json();
+  const problems=[];
+  if(!status.oauthConfigured){
+   const missing=Array.isArray(status.missingVariables)?status.missingVariables:[];
+   problems.push("OAuth de Discord incompleto"+(missing.length?": falta configurar "+missing.join(", "):"."));
+   if(loginButton){loginButton.disabled=true;loginButton.textContent="OAuth pendiente de configuración";}
+  }else if(loginButton){
+   loginButton.disabled=false;
+   loginButton.textContent="Continuar con Discord";
+  }
+  if(status.redirectMatchesPublicBase===false){
+   problems.push("La URL de retorno de Discord no coincide con el dominio público. Debe terminar en /auth/discord/callback.");
+  }
+  if(!status.sessionStorageAvailable){
+   problems.push("No hay almacenamiento disponible para guardar la sesión. Discord es el almacenamiento principal; PostgreSQL solo es un respaldo opcional.");
+  }
+  if(!status.discordGatewayReady){
+   problems.push("El bot todavía no está conectado al Gateway de Discord. La lista de servidores no estará disponible hasta que conecte.");
+  }
+  if(problems.length){
+   msg("login-message","Estado de conexión:\n"+problems.join("\n"),true);
+  }else{
+   msg("login-message","Los servicios de acceso, almacenamiento y Discord están disponibles. Inicia sesión para continuar.");
+  }
+ }catch(error){
+  msg("login-message",error.message||"No se pudo comprobar la conexión con Bixie.",true);
+ }
+}
 function show(view){$("server-picker").classList.toggle("hidden",view!=="server-picker");$("configuration-layout").classList.toggle("hidden",view==="server-picker"||view==="home");for(const id of ["home","server-overview","category-community","category-entertainment","category-security","category-support","category-tools","category-server","embeds","embed-buttons-editor","community","autoreactions","alliances","event-editor","entertainment","forms","tickets","bump","bot-profile","profile","moderation","verification","honeypot","activity-roles","level-roles","self-roles","server-content"])$(id).classList.toggle("hidden",id!==view);if(selected)loadDashboardRoles().catch(error=>console.warn("No se pudieron cargar los roles del dashboard:",error.message));}
 function setSelectedServerQuery(id){try{const url=new URL(location.href);if(id)url.searchParams.set("server",String(id));else url.searchParams.delete("server");history.replaceState(history.state,"",url.pathname+url.search+url.hash);}catch{}}
 function back(view="server-picker"){show(view);if(view==="server-picker"){selected="";selectedName="";setSelectedServerQuery("");}}
@@ -1527,7 +1561,7 @@ async function boot(){
   state_error:"Discord no pudo validar la sesión de acceso. Comprueba que la URL de retorno coincida exactamente y vuelve a intentarlo.",
   token_exchange:"Discord rechazó el intercambio de autorización. Revisa el Client ID, Client Secret y Redirect URI de la aplicación.",
   discord_user_and_guilds:"Discord autorizó el acceso, pero no se pudieron consultar los datos de tu cuenta o tus servidores.",
-  database_session_save:"Discord autorizó el acceso, pero Bixie no pudo guardar tu sesión. Revisa DATABASE_URL y la conexión con PostgreSQL.",
+  database_session_save:"Discord autorizó el acceso, pero Bixie no pudo guardar tu sesión. Comprueba el almacenamiento principal de Discord y el respaldo opcional de PostgreSQL.",
   guild_join:"No se pudo completar la incorporación al servidor oficial. Puedes continuar con el panel."
  };
  if(loginStatus==="error"||loginStatus==="state_error"){
@@ -1542,6 +1576,7 @@ async function boot(){
   if(!me.authenticated){
    login.classList.remove("hidden");loginButton.hidden=false;
    app.classList.add("hidden");account.classList.add("hidden");
+   await showConnectionDiagnostics();
    return;
   }
   csrf=me.csrfToken||"";
@@ -1560,7 +1595,7 @@ async function boot(){
   $("login").classList.remove("hidden");$("login-button").hidden=false;
   $("app").classList.add("hidden");
   $("login-note").textContent="No se pudo comprobar tu sesión.";
-  msg("login-message","El servidor no pudo recuperar la sesión. Comprueba /api/auth/status y /health; si la base de datos no está lista, el acceso no podrá guardarse.",true);
+  await showConnectionDiagnostics();
  }
 }
 $("login-button")?.addEventListener("click",()=>{location.href="/auth/discord?next=dashboard";});$("logout")?.addEventListener("click",async()=>{const button=$("logout");if(button)button.disabled=true;try{await api("/api/auth/logout",{method:"POST",body:"{}"});csrf="";location.replace("/dashboard?logout=success");}catch(e){msg("guild-message",e.message||friendly,true);if(button)button.disabled=false;}});
@@ -1591,4 +1626,5 @@ boot();setInterval(()=>{if(document.visibilityState!=="visible"||$("app").classL
   <script src="/seasonal.js?v=0.55.0" defer></script>
 <script defer src="/global-nav.js?v=0.62.0"></script>
 
+<script defer src="/dashboard-shell.js?v=1.0.0"></script>
 </body></html>

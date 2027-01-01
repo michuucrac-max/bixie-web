@@ -188,17 +188,9 @@ The preview is private, expires after ten minutes, is bound to the Matador desti
 
 **Before you confirm:** check the server name, server ID, destination and preview counts. The preview is the last easy checkpoint before new resources are created.
 
-## 7. Matator commands vs Discord controls
+## 7. Matator commands and the Discord process boundary
 
-These are two separate command systems. Do not run the Discord control commands in Matador, and do not expect Matator slash commands to control the Discord process.
-
-| Command | Where it runs | Who can use it | Purpose |
-| --- | --- | --- | --- |
-| `b;ejecutar matator` | Bixie's Discord server | Verified Bixie developers | Starts the separate Matator process. |
-| `b;reload matator` | Bixie's Discord server | Verified Bixie developers | Stops Matator, updates its repository from `main`, refreshes its isolated dependencies and restarts it. |
-| `b;apagar matator` | Bixie's Discord server | Verified Bixie developers | Stops Matator only; the Discord bot remains online. |
-
-Those three commands belong to the Discord control layer. They are not part of the Matador application command catalogue.
+Matator application commands and Bixie's Discord process controls are separate systems. The Matator command catalogue does not start, stop or restart the Discord or Matator child processes. Internal lifecycle controls are reserved to Bixie's verified operators and are intentionally not listed in this public examples guide.
 
 ## 8. Important rules to remember
 

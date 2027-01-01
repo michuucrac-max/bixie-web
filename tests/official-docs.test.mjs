@@ -368,3 +368,43 @@ test("Bixie Matator OAuth dashboard documentation matches the live Matator and D
     assert.match(externalReference, /OAuth is implemented by Bixie Matator/);
     assert.doesNotMatch(externalReference, /Bixie Matator does not currently implement this flow/);
 });
+
+
+test("retired Bixie Servers and Bixie Bots directories are no longer published or linked", async () => {
+    for (const page of ["public/servers.html", "public/bots.html"]) {
+        await assert.rejects(access(new URL("../" + page, import.meta.url)));
+    }
+
+    const [navigation, dashboard, helpPage, sitemap, portalSetup, discordPortal, baseCommands, serverCommands, communityCommands] = await Promise.all([
+        read("public/global-nav.js"),
+        read("public/dashboard.html"),
+        read("public/help.html"),
+        read("public/sitemap.xml"),
+        read("docs/PORTAL_SETUP.md"),
+        read("bixie-discord-source/controllers/webPortal.js"),
+        read("bixie-discord-source/commands/base-commands.json"),
+        read("bixie-discord-source/commands/sections/server.json"),
+        read("bixie-discord-source/commands/sections/community.json")
+    ]);
+
+    assert.doesNotMatch(navigation, /href=["']\/(?:servers|bots)(?:\/|["'])/i);
+    assert.doesNotMatch(navigation, /Server directory|Bot directory/i);
+    assert.doesNotMatch(dashboard, /Bixie Servers|Bixie Bots|register-server|bump-register-button/i);
+    assert.doesNotMatch(helpPage, /Bixie Servers|Bixie Bots|<code>\/register<\/code>|<code>\/bump<\/code>/i);
+    assert.doesNotMatch(sitemap, /https:\/\/bixie\.go\.altare\.global\/(?:servers|bots)(?:<|\/)/i);
+    assert.doesNotMatch(portalSetup, /Bixie Servers|Bixie Bots|public Bixie Servers|\/servers\b/i);
+
+    assert.match(discordPortal, /"\/servers", "\/bots"/);
+    assert.match(discordPortal, /requestPath\.startsWith\("\/servers\/"\)/);
+    assert.match(discordPortal, /requestPath\.startsWith\("\/bots\/"\)/);
+
+    const baseNames = new Set(baseCommands.map(command => command.name));
+    assert.equal(baseNames.has("register"), false);
+    assert.equal(baseNames.has("bump"), false);
+    const serverNames = serverCommands.commands.standalone;
+    const communityNames = communityCommands.commands.standalone;
+    assert.equal(serverNames.includes("register"), false);
+    assert.equal(serverNames.includes("bump"), false);
+    assert.equal(communityNames.includes("register"), false);
+    assert.equal(communityNames.includes("bump"), false);
+});

@@ -121,15 +121,15 @@ The Matator child process has an internal lifecycle managed by Bixie's verified 
 
 Bixie Matator includes an optional web dashboard. It runs inside the **Matator child process**, alongside the Matator Gateway connection. It is not a separate Altare application.
 
-When the dashboard is configured, Bixie Discord's existing Express server proxies `/matator/` to Matator's private listener at `127.0.0.1:10001`. The dashboard is therefore reached at:
+When OAuth is configured, Bixie Discord's existing Express server routes the dedicated `bixiematator.go.altare.global` hostname to Matator's private listener at `127.0.0.1:10001`. The dashboard is therefore reached at:
 
-- Dashboard: [https://bixiematator.go.altare.global](https://bixiematator.go.altare.global)
-- Health check: `https://bixiematator.go.altare.globalhealth`
-- OAuth2 redirect URI to register in the Matador developer portal: `https://bixiematator.go.altare.globalauth/callback`
+- Dashboard: [https://bixiematator.go.altare.global/](https://bixiematator.go.altare.global/)
+- Health check: `https://bixiematator.go.altare.global/health`
+- OAuth2 redirect URI to register in the Matador developer portal: `https://bixiematator.go.altare.global/auth/callback`
 
 The dashboard uses the third-party SDK's `OAuthApp` with the `identify` and `servers` scopes. It creates an HTTP-only login session, refreshes access tokens through the SDK, and requires a session CSRF token for state-changing dashboard requests. The server list is restricted to servers the signed-in user owns or can administer; each module update is checked again on the server. This is a Bixie Matator feature, not an official Matador dashboard or official Matador OAuth integration.
 
-The dashboard is enabled only when `MATATOR_DASHBOARD_URL` and an OAuth client ID are available. The client ID defaults to `MATADOR_APP_ID`, so a separate client ID is normally unnecessary. Add the redirect URI above to the OAuth application's allowed redirect URIs. Keep any OAuth client secret in Altare's protected environment variables; never put it in the website, a public repository or a support message.
+The dashboard URL defaults to `https://bixiematator.go.altare.global` when Bixie starts the child process. The authenticated web panel is enabled when an OAuth client ID is available. The client ID defaults to `MATADOR_APP_ID`, so a separate client ID is normally unnecessary. Add the redirect URI above to the OAuth application's allowed redirect URIs. Keep any OAuth client secret in Altare's protected environment variables; never put it in the website, a public repository or a support message.
 
 Matator keeps dashboard sessions in process memory. Restarting or reloading Matator can sign users out; this is separate from Bixie's Discord session and does not require deleting Discord storage.
 
@@ -150,7 +150,7 @@ MATATOR_DASHBOARD_OAUTH_CLIENT_ID=
 MATATOR_DASHBOARD_OAUTH_CLIENT_SECRET=
 ~~~
 
-When Bixie starts Matator, its process manager forces the dashboard listener to `127.0.0.1:10001` using `MATATOR_DASHBOARD_HOST` and `MATATOR_DASHBOARD_PORT`. Do not expose port 10001 as a public Altare port; Bixie's Express proxy is the public entry point.
+When Bixie starts Matator, its process manager binds the dashboard listener privately to `127.0.0.1` and defaults `MATATOR_DASHBOARD_PORT` to `10001`. Do not expose that port as a public Altare port; Bixie's Express hostname proxy is the public entry point.
 
 Python 3.11 or newer is required. `MATATOR_HOME` must be outside the Discord repository. The bridge installs Python packages into the Matator checkout's `.python-deps` directory rather than changing the container's system Python packages.
 

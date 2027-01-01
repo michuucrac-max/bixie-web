@@ -28,6 +28,7 @@ Credits are retained in the relevant source documents: Theo shared the original 
 ## Bixie portal documentation
 
 - `PORTAL_SETUP.md`: English setup and operational guide for the existing Altare application, OAuth2, dashboard, repository boundaries and the independent Matator process.
+- `BOT_PROFILE.md`: Spanish user guide for Bixie's per-server Discord identity, including avatar, animated banner, bio, nickname, commands, dashboard and reset behaviour.
 
 Historical documentation snapshots are kept under `archive/` and are not part of the current public site.
 

@@ -6,7 +6,7 @@
 }
 body{background:radial-gradient(ellipse at 12% 0%,#35204d55 0,transparent 38%),var(--hub-bg)!important;color:var(--hub-text)!important}
 body>header{position:sticky!important;top:0!important;z-index:30;background:#15101def!important;border-bottom:1px solid var(--hub-border)!important;backdrop-filter:blur(14px)}
-body>header .top{width:min(100%,none);max-width:none;height:70px;padding:0 26px;margin:0;justify-content:flex-end}
+body>header .top{width:100%;max-width:none;height:70px;padding:0 26px;margin:0;justify-content:flex-end}
 body>header .brand{display:none}
 body>header .nav{gap:12px}
 body>header .hub-link{display:inline-flex;align-items:center;min-height:38px;padding:0 13px;border:1px solid #7654df52;border-radius:10px;background:#7654df20;color:#e9ddff;font-size:12px;font-weight:700}

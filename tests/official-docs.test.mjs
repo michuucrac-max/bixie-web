@@ -432,16 +432,17 @@ test("dashboard login diagnostics tolerate missing optional DOM targets", async 
 });
 
 test("Spanish public copy uses correct spelling and neutral wording", async () => {
-    const [dashboard, helpPage, navigation, donate, verify, apply] = await Promise.all([
+    const [dashboard, helpPage, navigation, donate, verify, apply, profile] = await Promise.all([
         read("public/dashboard.html"),
         read("public/help.html"),
         read("public/global-nav.js"),
         read("public/donate.html"),
         read("public/verify.html"),
-        read("public/apply.html")
+        read("public/apply.html"),
+        read("public/profile.html")
     ]);
 
-    const visibleCopy = [dashboard, helpPage, navigation, donate, verify, apply].join("\n");
+    const visibleCopy = [dashboard, helpPage, navigation, donate, verify, apply, profile].join("\n");
     assert.doesNotMatch(visibleCopy, /\b(?:permieres|acceeres|eeres|suceeres|recureres|ueres)\b/i);
     assert.doesNotMatch(dashboard, /Acompañá|Diseñá|Recibí|Personalizá|Editá/);
     assert.doesNotMatch(verify, /Seguí las señales/);

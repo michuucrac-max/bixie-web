@@ -48,9 +48,9 @@ Bixie runs in one Altare application using Node.js 22. Discord is the primary st
 | `GITHUB_TOKEN` | GitHub token, when required by the application's repository workflow. |
 | `BIXIE_STORAGE_GUILD_ID` | Private backup server for general runtime storage, separate from each project's server-specific channels. |
 | `BIXIE_IMAGE_CHANNEL_ID` | Discord channel ID containing Bixie's GIF and image library. |
-| `BIXIE_STREAM_URL` | Optional HTTPS Twitch or YouTube URL for a Streaming activity. |
+| `BIXIE_STREAM_URL` | Optional HTTPS Twitch or YouTube URL; when valid, a Streaming activity joins Bixie's rotating Discord presence. |
 | `BIXIE_PROFILE_AVATAR_URL` | HTTPS URL to a GIF in a Discord CDN attachment for the bot's global avatar. If omitted, Bixie uses the initial source in `bixieBranding.js`. |
-| `BIXIE_PROFILE_BANNER_URL` | HTTPS URL to a GIF in a Discord CDN attachment for the bot's global banner. If omitted, Bixie uses the initial source in `bixieBranding.js`. |
+| `BIXIE_PROFILE_BANNER_URL` | Optional HTTPS override for the global banner. If omitted, Bixie reuses the existing `profileBanner` attachment from its Discord image library. |
 | `BIXIE_HOME_GUILD_ID` | Official server ID, when using the OAuth flow that offers to add the user to that server. |
 | `MATADOR_TOKEN` | Bot token for the separate Matator application. |
 | `MATADOR_APP_ID` | Matator application ID. |
@@ -99,19 +99,15 @@ The general website uses a solid deep-violet background with restrained violet a
 
 ### Global Bixie avatar and banner
 
-Bixie can update the application's global avatar and banner from Discord using GIF files. The source URLs are defined in `bixieBranding.js` and can be overridden in Altare with `BIXIE_PROFILE_AVATAR_URL` and `BIXIE_PROFILE_BANNER_URL`.
+Bixie's global Discord profile is managed by the existing branding startup task in `bixieBranding.js`. Its default avatar and banner are the assets already saved in Bixie's Discord image library. In particular, the global banner uses the existing `profileBanner` asset registered in `discordImageAssets.js` (the animated `Storyboard_de_pesca_submarina_animada.gif` attachment). Bixie looks up that attachment in the configured image channel, refreshes Discord's signed CDN URL when needed, and applies the GIF to the bot account with Discord.js `client.user.setBanner()`. It does not create a new command or a new banner asset.
 
-The banner should be at least 680 × 240 pixels. Both files must be GIFs no larger than 10 MB and hosted in a `cdn.discordapp.com` attachment. After applying each asset, Bixie stores its fingerprint so it does not upload the same image on every restart. If a signed attachment URL expires before it is applied, replace it with a current URL using the relevant environment variable. The global avatar and banner are separate from the per-server custom bot profile managed by `/botprofile`.
+The source can be deliberately overridden with `BIXIE_PROFILE_AVATAR_URL` or `BIXIE_PROFILE_BANNER_URL`; leave the banner variable unset to keep using the existing library asset. GIFs can be up to 10 MB; 680 × 240 pixels or larger is recommended for the banner. Bixie records the applied source and Discord hash so the same image is not uploaded on every restart. The global account banner is distinct from the optional per-server member-profile banner and from the Bixie Servers directory cover.
 
-### Per-server Discord bot profile
+### Rotating Discord presence
 
-The Discord dashboard includes **Server → Bixie's profile**, and the native command is `/botprofile`. The feature is implemented in the Discord runtime with Discord.js `guild.members.editMe()`, which calls Discord's **Modify Current Member** route (`PATCH /guilds/{guild.id}/members/@me`). It changes Bixie's member profile only in the selected guild: nickname, avatar, banner and bio. The guild-member endpoint is distinct from the global application profile endpoint and from Matator's `PATCH /me`.
+The Discord runtime loads its presence catalogue from `status.json`. It rotates every 30 seconds across **Playing**, **Listening**, **Watching**, **Competing** and **Custom** activities, with dynamic placeholders for the server count, total member count and uptime. The catalogue is versioned and saved in Bixie's primary Discord storage; the version 15 update replaces the earlier three-entry catalogue once, then the stored version remains authoritative.
 
-Use `/botprofile panel` to view the current profile and open the web editor. Use `/botprofile edit` with any combination of `nickname`, `bio`, `avatar` and `banner` attachments, or use the dashboard. `/botprofile reset` clears all four guild-specific customisations and falls back to the global profile. Command access requires Manage Server or Administrator; Discord's `CHANGE_NICKNAME` permission is additionally required when changing the bot's nickname.
-
-The implementation accepts PNG, JPEG, GIF and WebP. A Slash attachment is limited to 8 MiB per image; the web editor limits the combined avatar and banner upload to 6 MiB. The CDN preview requests GIF for animated hashes instead of forcing a static PNG. The feature is server-scoped, uses the existing Discord bot token, and does not need Matator credentials or storage.
-
-See [BOT_PROFILE.md](BOT_PROFILE.md) for the user guide. Official references: [Discord Modify Current Member](https://discord.com/developers/docs/resources/guild#modify-current-member) and [discord.js GuildMemberManager](https://discord.js.org/docs/packages/discord.js/14.25.0/GuildMemberManager%3AClass).
+When `BIXIE_STREAM_URL` is set to a supported HTTPS Twitch or YouTube URL, Bixie also adds a **Streaming** activity to the rotation. Without that variable, the other activity types continue rotating normally. This feature updates the existing Discord bot presence; it does not register new Slash commands or use Matator's profile API.
 
 ## 7. Official server structure and roles
 

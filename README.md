@@ -22,11 +22,7 @@ The website is written as static HTML, CSS and browser JavaScript. Keep frontend
 
 ## Runtime controls
 
-Verified Bixie developers can manage the public website from Discord:
-
-- `b;iniciar web` updates the checkout when possible and enables the public pages.
-- `b;reload web` fast-forward updates this repository from `main` and re-enables the public pages.
-- `b;apagar web` disables public pages and static assets without stopping Discord or Matator.
+The public website is managed through Bixie's restricted internal operator controls. Those operator-only command names are intentionally omitted from this public guide. Website updates use fast-forward-only changes from `main`; disabling the website does not stop Discord or Matator.
 
 These commands do not start a second server or a second Altare application. Bixie Web shares the existing Express listener with Bixie's OAuth and dashboard API, so the stop control disables public page and asset requests while leaving the shared health and API routes available. The website's backend controllers remain in the Discord repository.
 

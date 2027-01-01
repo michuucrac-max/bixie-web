@@ -214,9 +214,9 @@ test("the public project directory and legal notices match repository licences",
     ]);
     const meta = JSON.parse(webPackage);
 
-    assert.match(home, /id="projects"/);
-    assert.match(home, /href="\/legal"/);
-    assert.match(home, /href="\/projects"/);
+    assert.match(home, /window\.location\.replace\("\/dashboard"\)/);
+    assert.match(home, /href="\/dashboard"/);
+    assert.doesNotMatch(home, /id="projects"/);
     for (const projectName of ["Bixie", "Bixie Web", "Bixie Matator", "Bixie Bridge", "Bixie Commands"]) {
         assert.ok(projects.includes(projectName), "Missing project card: " + projectName);
         assert.ok(legal.includes(projectName), "Missing legal project entry: " + projectName);

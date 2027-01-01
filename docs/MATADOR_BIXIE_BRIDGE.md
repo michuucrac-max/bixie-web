@@ -669,6 +669,6 @@ A source version number is not proof that a registry package has been published.
 
 ## Attribution and licence
 
-Bixie Bridge is released under the MIT License. Preserve its copyright and licence notices when redistributing it. The project attribution is **credits to nachikiu and ellie**. This is a public contributor acknowledgement, not a hidden runtime dependency.
+Bixie Bridge is released under the MIT License. Preserve its copyright and licence notices when redistributing it. The project attribution is **credits to Nachi and Ellie**. This is a public contributor acknowledgement, not a hidden runtime dependency.
 
 This guide describes the current community implementation. It is not an official Discord or Matador publication, a guarantee of full SDK compatibility or legal advice.

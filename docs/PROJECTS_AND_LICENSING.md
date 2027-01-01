@@ -29,7 +29,7 @@ The Matator command /bridge is Bixie Relay: a channel-to-channel message relay. 
 
 ## Credits and third-party names
 
-Bixie Bridge retains the attribution **credits to nachikiu and ellie** in its [CREDITS.md](/matador?doc=bridge#attribution-and-licence). Its own notice explains that attribution is not a hidden runtime dependency.
+Bixie Bridge retains the attribution **credits to Nachi and Ellie** in its [CREDITS.md](/matador?doc=bridge#attribution-and-licence). Its own notice explains that attribution is not a hidden runtime dependency.
 
 The Matador documentation retains credits in the relevant source documents: Theo shared the original SDK reference; **XD thats Me :3** contributed the app-checked permission table, Python command examples and STAFF / SAFE permission-policy masks. These credits identify those contributions; they do not imply employment, partnership or platform endorsement.
 

@@ -430,3 +430,22 @@ test("dashboard login diagnostics tolerate missing optional DOM targets", async 
     assert.match(dashboard, /function show\(view\)\{\$\("server-picker"\)\?\.classList/);
     assert.match(dashboard, /\[BIXIE\]\[DASHBOARD\]\[BOOT\]/);
 });
+
+test("Spanish public copy uses correct spelling and neutral wording", async () => {
+    const [dashboard, helpPage, navigation, donate, verify, apply] = await Promise.all([
+        read("public/dashboard.html"),
+        read("public/help.html"),
+        read("public/global-nav.js"),
+        read("public/donate.html"),
+        read("public/verify.html"),
+        read("public/apply.html")
+    ]);
+
+    const visibleCopy = [dashboard, helpPage, navigation, donate, verify, apply].join("\\n");
+    assert.doesNotMatch(visibleCopy, /\\b(?:permieres|acceeres|eeres|suceeres|recureres|ueres)\\b/i);
+    assert.doesNotMatch(dashboard, /Acompañá|Diseñá|Recibí|Personalizá|Editá/);
+    assert.doesNotMatch(verify, /Seguí las señales/);
+    assert.doesNotMatch(apply, /¿Cómo te llamás\\?/);
+    assert.doesNotMatch(navigation, /Main navigation|Could not sign out|Sign-out error|Documentation|Sign in with Discord|Privacy policy|My profile/);
+    assert.doesNotMatch(donate, /href=["']\\/servers["']/i);
+});

@@ -398,11 +398,11 @@ test("retired Bixie Servers and Bixie Bots directories are no longer published o
     assert.match(discordPortal, /requestPath\.startsWith\("\/servers\/"\)/);
     assert.match(discordPortal, /requestPath\.startsWith\("\/bots\/"\)/);
 
-    const baseNames = new Set(baseCommands.map(command => command.name));
+    const baseNames = new Set(JSON.parse(baseCommands).map(command => command.name));
     assert.equal(baseNames.has("register"), false);
     assert.equal(baseNames.has("bump"), false);
-    const serverNames = serverCommands.commands.standalone;
-    const communityNames = communityCommands.commands.standalone;
+    const serverNames = JSON.parse(serverCommands).commands.standalone;
+    const communityNames = JSON.parse(communityCommands).commands.standalone;
     assert.equal(serverNames.includes("register"), false);
     assert.equal(serverNames.includes("bump"), false);
     assert.equal(communityNames.includes("register"), false);

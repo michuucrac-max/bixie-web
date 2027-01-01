@@ -49,7 +49,7 @@ Bixie runs in one Altare application using Node.js 22. Discord is the primary st
 | `BIXIE_STORAGE_GUILD_ID` | Private backup server for general runtime storage, separate from each project's server-specific channels. |
 | `BIXIE_IMAGE_CHANNEL_ID` | Discord channel ID containing Bixie's GIF and image library. |
 | `BIXIE_STREAM_URL` | Optional HTTPS Twitch or YouTube URL; when valid, a Streaming activity joins Bixie's rotating Discord presence. |
-| `BIXIE_PROFILE_AVATAR_URL` | HTTPS URL to a GIF in a Discord CDN attachment for the bot's global avatar. If omitted, Bixie uses the initial source in `bixieBranding.js`. |
+| `BIXIE_PROFILE_AVATAR_URL` | Optional HTTPS override for the global avatar. If omitted, Bixie reuses the existing `profileAvatar` attachment from its Discord image library. |
 | `BIXIE_PROFILE_BANNER_URL` | Optional HTTPS override for the global banner. If omitted, Bixie reuses the existing `profileBanner` attachment from its Discord image library. |
 | `BIXIE_HOME_GUILD_ID` | Official server ID, when using the OAuth flow that offers to add the user to that server. |
 | `MATADOR_TOKEN` | Bot token for the separate Matator application. |

@@ -447,5 +447,5 @@ test("Spanish public copy uses correct spelling and neutral wording", async () =
     assert.doesNotMatch(verify, /Seguí las señales/);
     assert.doesNotMatch(apply, /¿Cómo te llamás\?/);
     assert.doesNotMatch(navigation, /Main navigation|Could not sign out|Sign-out error|Documentation|Sign in with Discord|Privacy policy|My profile/);
-    assert.doesNotMatch(donate, /href=["']\\/servers["']/i);
+    assert.doesNotMatch(donate, /href=["']\/servers["']/i);
 });

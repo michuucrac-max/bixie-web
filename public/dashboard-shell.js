@@ -217,6 +217,7 @@
     navButtons.forEach(button => {
       const selected = button.dataset.target === active ||
         (active === "server-picker" && button.dataset.target === "server-picker");
+      button.disabled = view === "server-picker" && button.dataset.target !== "server-picker";
       button.toggleAttribute("aria-current",selected);
       if(selected)button.setAttribute("aria-current","page");
     });
@@ -231,12 +232,15 @@
       if(!response.ok)throw new Error("Estado no disponible");
       const status=await response.json();
       const issues=[];
+      const warnings=[];
       if(!status.oauthConfigured)issues.push("OAuth pendiente");
       if(!status.sessionStorageAvailable)issues.push("Almacenamiento no disponible");
+      else if(status.primaryStorageReady===false&&status.postgresSecondaryReady===true)warnings.push("Usando respaldo PostgreSQL");
       if(!status.discordGatewayReady)issues.push("Discord desconectado");
-      box.dataset.state=issues.length?"bad":"ok";
-      $("span:last-child",box).textContent=issues.length?issues.join(" · "):"Servicios conectados";
-      box.title=issues.length?issues.join("\n"):"OAuth, almacenamiento y Gateway disponibles";
+      box.dataset.state=issues.length?"bad":warnings.length?"warn":"ok";
+      const messages=[...issues,...warnings];
+      $("span:last-child",box).textContent=messages.length?messages.join(" · "):"Servicios conectados";
+      box.title=messages.length?messages.join("\n"):"OAuth, almacenamiento y Gateway disponibles";
     }catch{
       box.dataset.state="bad";
       $("span:last-child",box).textContent="Sin conexión con Bixie";

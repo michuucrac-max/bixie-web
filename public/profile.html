@@ -377,7 +377,7 @@ $("update-images").addEventListener("change",async()=>{
 $("composer").addEventListener("submit",async event=>{
  event.preventDefault();const button=$("publish");button.disabled=true;
  try{const r=await fetch("/api/profiles/"+encodeURIComponent(userId)+"/updates",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","x-csrf-token":csrf},body:JSON.stringify({text:$("update-text").value,attachments:updateFiles})});const d=await r.json();if(!r.ok)throw Error(d.error||"No se pudo publicar.");
- $("update-text").value="";$("update-images").value="";updateFiles=[];$("update-files-label").textContent="Hasta 5 imágenes · 3 MB en total";$("notice").textContent="Novedad publicada. Avieres enviados: "+d.notifications.sent+"; no entregados: "+d.notifications.failed+".";
+ $("update-text").value="";$("update-images").value="";updateFiles=[];$("update-files-label").textContent="Hasta 5 imágenes · 3 MB en total";$("notice").textContent="Novedad publicada. Avisos enviados: "+d.notifications.sent+"; no entregados: "+d.notifications.failed+".";
  const fresh=await fetch("/api/profiles/"+userId,{cache:"no-store"}).then(r=>r.json());renderUpdates(fresh.updates||[],true);
  }catch(error){$("notice").textContent=error.message;}finally{button.disabled=false;}
 });

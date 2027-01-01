@@ -375,12 +375,15 @@ test("retired Bixie Servers and Bixie Bots directories are no longer published o
         await assert.rejects(access(new URL("../" + page, import.meta.url)));
     }
 
-    const [navigation, dashboard, helpPage, sitemap, portalSetup, discordPortal, baseCommands, serverCommands, communityCommands] = await Promise.all([
+    const [navigation, dashboard, helpPage, sitemap, portalSetup, fanarts, privacy, terms, discordPortal, baseCommands, serverCommands, communityCommands] = await Promise.all([
         read("public/global-nav.js"),
         read("public/dashboard.html"),
         read("public/help.html"),
         read("public/sitemap.xml"),
         read("docs/PORTAL_SETUP.md"),
+        read("public/fanarts.html"),
+        read("public/privacy.html"),
+        read("public/terms.html"),
         read("bixie-discord-source/controllers/webPortal.js"),
         read("bixie-discord-source/commands/base-commands.json"),
         read("bixie-discord-source/commands/sections/server.json"),
@@ -393,6 +396,9 @@ test("retired Bixie Servers and Bixie Bots directories are no longer published o
     assert.doesNotMatch(helpPage, /Bixie Servers|Bixie Bots|<code>\/register<\/code>|<code>\/bump<\/code>/i);
     assert.doesNotMatch(sitemap, /https:\/\/bixie\.go\.altare\.global\/(?:servers|bots)(?:<|\/)/i);
     assert.doesNotMatch(portalSetup, /Bixie Servers|Bixie Bots|public Bixie Servers|\/servers\b/i);
+    assert.doesNotMatch(fanarts, /Bixie Servers|Bixie Bots|href=["']\/servers/i);
+    assert.doesNotMatch(privacy, /Bixie Servers|Bixie Bots/i);
+    assert.doesNotMatch(terms, /Bixie Servers|Bixie Bots|href=["']\/servers/i);
 
     assert.match(discordPortal, /"\/servers", "\/bots"/);
     assert.match(discordPortal, /requestPath\.startsWith\("\/servers\/"\)/);

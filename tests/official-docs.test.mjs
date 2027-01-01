@@ -214,8 +214,16 @@ test("the public project directory and legal notices match repository licences",
     ]);
     const meta = JSON.parse(webPackage);
 
-    assert.match(home, /window\.location\.replace\("\/dashboard"\)/);
     assert.match(home, /href="\/dashboard"/);
+    assert.match(home, /href="\/babel"/);
+    assert.match(home, /href="\/matador"/);
+    assert.match(home, /href="\/help"/);
+    assert.match(home, /href="\/projects"/);
+    assert.match(home, /href="\/donate"/);
+    assert.match(home, /href="\/fanarts"/);
+    assert.match(home, /href="\/privacy"/);
+    assert.match(home, /href="\/terms"/);
+    assert.doesNotMatch(home, /window\.location\.replace\("\/dashboard"\)|http-equiv="refresh"/);
     assert.doesNotMatch(home, /id="projects"/);
     for (const projectName of ["Bixie", "Bixie Web", "Bixie Matator", "Bixie Bridge", "Bixie Commands"]) {
         assert.ok(projects.includes(projectName), "Missing project card: " + projectName);
@@ -413,4 +421,12 @@ test("retired Bixie Servers and Bixie Bots directories are no longer published o
     assert.equal(serverNames.includes("bump"), false);
     assert.equal(communityNames.includes("register"), false);
     assert.equal(communityNames.includes("bump"), false);
+});
+
+
+test("dashboard login diagnostics tolerate missing optional DOM targets", async () => {
+    const dashboard = await read("public/dashboard.html");
+    assert.match(dashboard, /function msg\(id,text,error=false\)\{const node=\$\(id\);if\(!node\)\{console\.warn/);
+    assert.match(dashboard, /function show\(view\)\{\$\("server-picker"\)\?\.classList/);
+    assert.match(dashboard, /\[BIXIE\]\[DASHBOARD\]\[BOOT\]/);
 });

@@ -1592,9 +1592,10 @@ async function boot(){
    else{show("server-picker");window.scrollTo(0,0);}
   }else{show("server-picker");window.scrollTo(0,0);}
  }catch(e){
-  $("login")?.classList.remove("hidden");$("login-button").hidden=false;
+  console.error("[BIXIE][DASHBOARD][BOOT]",{name:e?.name||"Error",status:e?.status||null,message:e?.message||"Error sin mensaje"});
+  $("login")?.classList.remove("hidden");const loginButton=$("login-button");if(loginButton)loginButton.hidden=false;
   $("app")?.classList.add("hidden");
-  $("login-note").textContent=e.status===503?"El panel respondió, pero no pudo recuperar tu sesión.":"No se pudo consultar el estado de tu sesión.";
+  const loginNote=$("login-note");if(loginNote)loginNote.textContent=e.status===503?"El panel respondió, pero no pudo recuperar tu sesión.":"No se pudo consultar el estado de tu sesión.";
   msg("login-message",(e.status?"Error HTTP "+e.status+": ":"")+(e.message||"No se pudo comprobar la sesión."),true);
   await showConnectionDiagnostics();
  }

@@ -443,7 +443,7 @@ test("Spanish public copy uses correct spelling and neutral wording", async () =
     ]);
 
     const visibleCopy = [dashboard, helpPage, navigation, donate, verify, apply, profile].join("\n");
-    assert.doesNotMatch(visibleCopy, /\b(?:permieres|acceeres|eeres|suceeres|recureres|ueres)\b/i);
+    assert.doesNotMatch(visibleCopy, /\b(?:permieres|acceeres|eeres|suceeres|recureres|ueres|avieres)\b/i);
     assert.doesNotMatch(dashboard, /Acompañá|Diseñá|Recibí|Personalizá|Editá/);
     assert.doesNotMatch(verify, /Seguí las señales/);
     assert.doesNotMatch(apply, /¿Cómo te llamás\?/);

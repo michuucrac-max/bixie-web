@@ -542,7 +542,7 @@ const DEFAULT_TICKET_TYPE_KEYS=new Set(["afiliaciones","reportes","otro","pedir_
 const $=id=>document.getElementById(id);
 const friendly="Oops, parece que hubo algunos fallos. Intenta de nuevo en un momento.";
 async function api(url,options={},allowUnauthorized=false){const headers={"Content-Type":"application/json",...(options.headers||{})};if(csrf)headers["x-csrf-token"]=csrf;const r=await fetch(url,{...options,headers,credentials:"same-origin",cache:"no-store"});const d=await r.json().catch(()=>({}));if(!r.ok&&!(allowUnauthorized&&r.status===401)){const e=new Error(d.error||friendly);e.status=r.status;throw e;}return d;}
-function msg(id,text,error=false){const node=$(id);node.textContent=text||"";node.style.color=error?"#ff9eae":"var(--accent)";if(node.classList.contains("connection-notice"))node.dataset.state=error?"error":text?"ok":"checking";}
+function msg(id,text,error=false){const node=$(id);if(!node){console.warn("[BIXIE][DASHBOARD] No existe el destino del mensaje:",id);return false;}node.textContent=text||"";node.style.color=error?"#ff9eae":"var(--accent)";if(node.classList.contains("connection-notice"))node.dataset.state=error?"error":text?"ok":"checking";return true;}
 async function showConnectionDiagnostics(){
  const loginButton=$("login-button");
  try{
@@ -575,7 +575,7 @@ async function showConnectionDiagnostics(){
   msg("login-diagnostics",error.message||"No se pudo comprobar la conexión con Bixie.",true);
  }
 }
-function show(view){$("server-picker").classList.toggle("hidden",view!=="server-picker");$("configuration-layout").classList.toggle("hidden",view==="server-picker"||view==="home");for(const id of ["home","server-overview","category-community","category-entertainment","category-security","category-support","category-tools","category-server","embeds","embed-buttons-editor","community","autoreactions","alliances","event-editor","entertainment","forms","tickets","bump","bot-profile","profile","moderation","verification","honeypot","activity-roles","level-roles","self-roles","server-content"])$(id).classList.toggle("hidden",id!==view);if(selected)loadDashboardRoles().catch(error=>console.warn("No se pudieron cargar los roles del dashboard:",error.message));}
+function show(view){$("server-picker")?.classList.toggle("hidden",view!=="server-picker");$("configuration-layout")?.classList.toggle("hidden",view==="server-picker"||view==="home");for(const id of ["home","server-overview","category-community","category-entertainment","category-security","category-support","category-tools","category-server","embeds","embed-buttons-editor","community","autoreactions","alliances","event-editor","entertainment","forms","tickets","bump","bot-profile","profile","moderation","verification","honeypot","activity-roles","level-roles","self-roles","server-content"])$(id)?.classList.toggle("hidden",id!==view);if(selected)loadDashboardRoles().catch(error=>console.warn("No se pudieron cargar los roles del dashboard:",error.message));}
 function setSelectedServerQuery(id){try{const url=new URL(location.href);if(id)url.searchParams.set("server",String(id));else url.searchParams.delete("server");history.replaceState(history.state,"",url.pathname+url.search+url.hash);}catch{}}
 function back(view="server-picker"){show(view);if(view==="server-picker"){selected="";selectedName="";setSelectedServerQuery("");}}
 const PLACEHOLDERS=[["{server}","Nombre del servidor"],["{serverName}","Nombre del servidor"],["{serverId}","ID del servidor"],["{serverIcon}","URL del icono del servidor"],["{member}","Mención del miembro"],["{user}","Mención del usuario"],["{username}","Nombre de usuario"],["{globalName}","Nombre global de Discord"],["{displayName}","Nombre visible en el servidor"],["{userId}","ID del usuario"],["{avatar}","URL del avatar"],["{memberCount}","Cantidad de miembros"],["{channel}","Canal donde se publica"],["{channelId}","ID del canal"],["{role}","Mención del rol configurado"],["{date}","Fecha actual"],["{time}","Hora actual"],["{year}","Año actual"],["{month}","Mes actual"],["{timestamp}","Marca de tiempo Unix"],["{accountCreated}","Fecha de creación de la cuenta"],["{accountAgeDays}","Antigüedad de la cuenta en días"],["{joinedAt}","Fecha de entrada al servidor"],["{serverJoinAgeDays}","Antigüedad en el servidor en días"],["{serverCreatedAt}","Fecha de creación del servidor"],["{serverAgeDays}","Antigüedad del servidor en días"],["{level}","Nivel actual (rankup)"],["{xp}","Experiencia actual (rankup)"],["{nextLevel}","XP para el siguiente nivel"],["{alliance}","Nombre de la alianza"],["{allianceName}","Nombre de la alianza"],["{allianceLink}","Invitación de la alianza"],["{allianceInvite}","Invitación de la alianza"],["{allianceDescription}","Descripción de la alianza"],["{allianceWebsite}","Sitio web oficial"],["{allianceCategory}","Categoría o temática"],["{allianceLanguage}","Idioma"],["{allianceTags}","Etiquetas"],["{allianceOwner}","Mención del representante"],["{allianceOwnerName}","Nombre del representante"],["{allianceOwnerId}","ID del representante"],["{allianceMembers}","Cantidad aproximada de miembros"],["{allianceMemberCount}","Cantidad aproximada de miembros"],["{allianceRole}","Rol asociado a la alianza"],["{allianceSubmittedBy}","Usuario que envió la plantilla"],["{allianceServerId}","ID del servidor aliado"],["{allianceServerName}","Nombre del servidor que recibe la solicitud"],["{allianceChannel}","Canal de publicación"],["{allianceStatus}","Estado de la alianza"],["{allianceCreatedAt}","Fecha y hora de recepción"],["{allianceDate}","Fecha de recepción"],["{author}","Autor de la interacción"],["{target}","Usuario objetivo"],["{targetName}","Nombre del usuario objetivo"]];
@@ -727,12 +727,12 @@ function renderEventTemplatePreview(forDm=false){
  const id=select.value||"",template=embeds.find(item=>item.id===id);
  root.replaceChildren();
  if(!template){
-  root.classList.add("hidden");
-  if(!isLogs)$("manual-embed").classList.remove("hidden");
+  root?.classList.add("hidden");
+  if(!isLogs)$("manual-embed")?.classList.remove("hidden");
   return;
  }
- $("manual-embed").classList.add("hidden");
- root.classList.remove("hidden");
+ $("manual-embed")?.classList.add("hidden");
+ root?.classList.remove("hidden");
  const heading=document.createElement("strong");heading.textContent="Plantilla guardada: "+template.name;root.append(heading);
  const note=document.createElement("p");note.textContent="Bixie usará este embed guardado. Los cambios que hagas en la biblioteca se reflejarán automáticamente.";root.append(note);
  if(template.title){const title=document.createElement("h3");title.textContent=template.title;root.append(title);}
@@ -759,15 +759,15 @@ function syncEventModeFields(){
  const mode=isCombined?currentCommunityMode():"public";
  const showPublic=!isLogs&&!isPrivateEditor&&(!isCombined||["public","both"].includes(mode));
  const showPrivate=isPrivateEditor||(isCombined&&["private","both"].includes(mode));
- $("welcome-mode-wrap").classList.toggle("hidden",!isWelcome);
- $("goodbye-mode-wrap").classList.toggle("hidden",!isGoodbye);
- $("event-channel-wrap").classList.toggle("hidden",!showPublic);
- $("event-role-wrap").classList.toggle("hidden",!showPublic);
- $("event-message-wrap").classList.toggle("hidden",!showPublic);
- $("event-template-wrap").classList.toggle("hidden",!showPublic);
- $("event-dm-wrap").classList.toggle("hidden",!showPrivate);
- $("manual-embed").classList.toggle("hidden",isLogs||(!showPublic&&!isPrivateEditor));
- if(isLogs)$("event-channel-wrap").classList.remove("hidden");
+ $("welcome-mode-wrap")?.classList.toggle("hidden",!isWelcome);
+ $("goodbye-mode-wrap")?.classList.toggle("hidden",!isGoodbye);
+ $("event-channel-wrap")?.classList.toggle("hidden",!showPublic);
+ $("event-role-wrap")?.classList.toggle("hidden",!showPublic);
+ $("event-message-wrap")?.classList.toggle("hidden",!showPublic);
+ $("event-template-wrap")?.classList.toggle("hidden",!showPublic);
+ $("event-dm-wrap")?.classList.toggle("hidden",!showPrivate);
+ $("manual-embed")?.classList.toggle("hidden",isLogs||(!showPublic&&!isPrivateEditor));
+ if(isLogs)$("event-channel-wrap")?.classList.remove("hidden");
  $("event-dm-label").textContent=isGoodbye||eventType==="goodbyeDm"?"Mensaje de despedida por MD":"Mensaje privado";
 }
 async function openEvent(type){
@@ -1332,8 +1332,8 @@ async function loadHoneypot(){
 }
 function updateHoneypotEditor(){
  const mode=$("honeypot-notice-mode").value;
- $("honeypot-message-editor").classList.toggle("hidden",mode!=="message");
- $("honeypot-embed-editor").classList.toggle("hidden",mode!=="embed");
+ $("honeypot-message-editor")?.classList.toggle("hidden",mode!=="message");
+ $("honeypot-embed-editor")?.classList.toggle("hidden",mode!=="embed");
  const root=$("honeypot-live-preview");
  root.style.borderLeftColor=$("honeypot-embed-color").value;
  const title=$("honeypot-embed-title").value.trim();
@@ -1565,7 +1565,7 @@ async function boot(){
   guild_join:"No se pudo completar la incorporación al servidor oficial. Puedes continuar con el panel."
  };
  if(loginStatus==="error"||loginStatus==="state_error"){
-  login.classList.remove("hidden");
+  login?.classList.remove("hidden");
   const message=loginStatus==="state_error"?loginMessages.state_error:(loginMessages[loginStage]||"No se pudo completar el inicio de sesión. Consulta el estado de OAuth y la conexión con la base de datos.");
   $("login-note").textContent="No se pudo completar el inicio de sesión.";
   msg("login-message",message,true);
@@ -1574,14 +1574,14 @@ async function boot(){
  try{
   const me=await api("/api/auth/me",{},true);
   if(!me.authenticated){
-   login.classList.remove("hidden");loginButton.hidden=false;
-   app.classList.add("hidden");account.classList.add("hidden");
+   login?.classList.remove("hidden");loginButton.hidden=false;
+   app?.classList.add("hidden");account?.classList.add("hidden");
    if(!loginStatus)await showConnectionDiagnostics();
    return;
   }
   csrf=me.csrfToken||"";
-  loginButton.hidden=true;login.classList.add("hidden");
-  app.classList.remove("hidden");account.classList.remove("hidden");
+  loginButton.hidden=true;login?.classList.add("hidden");
+  app?.classList.remove("hidden");account?.classList.remove("hidden");
   $("avatar").src=me.user.avatar?"https://cdn.discordapp.com/avatars/"+me.user.id+"/"+me.user.avatar+".png?size=64":"https://cdn.discordapp.com/embed/avatars/0.png";
   $("username").textContent=me.user.globalName||me.user.username;
   await loadGuilds();
@@ -1592,8 +1592,8 @@ async function boot(){
    else{show("server-picker");window.scrollTo(0,0);}
   }else{show("server-picker");window.scrollTo(0,0);}
  }catch(e){
-  $("login").classList.remove("hidden");$("login-button").hidden=false;
-  $("app").classList.add("hidden");
+  $("login")?.classList.remove("hidden");$("login-button").hidden=false;
+  $("app")?.classList.add("hidden");
   $("login-note").textContent=e.status===503?"El panel respondió, pero no pudo recuperar tu sesión.":"No se pudo consultar el estado de tu sesión.";
   msg("login-message",(e.status?"Error HTTP "+e.status+": ":"")+(e.message||"No se pudo comprobar la sesión."),true);
   await showConnectionDiagnostics();
@@ -1612,7 +1612,7 @@ $("send-embed").addEventListener("click",async()=>{const button=$("send-embed");
 ["embed-title","embed-description","embed-color","embed-image","embed-thumbnail","embed-footer"].forEach(id=>$(id).addEventListener("input",renderPreview));
 function renderEmbedButtons(){const host=$("embed-buttons-list");host.replaceChildren();$("embed-button-count").textContent=embedButtons.length+"/5";embedButtons.forEach((item,index)=>{const card=document.createElement("div");card.className="tile";const title=document.createElement("h3");title.textContent=item.label+" · "+({channel:"Canal",url:"Web",ephemeral_embed:"Embed privado",ephemeral_embeds:"Varios embeds",message:"Mensaje privado",dm:"Mensaje directo"}[item.action]||"Botón");const detail=document.createElement("p");detail.textContent=item.action==="channel"?"Canal: "+item.channelId:item.action==="url"?item.url:item.action==="ephemeral_embed"?"Embed: "+(embeds.find(x=>x.id===item.embedId)?.name||"No disponible"):item.action==="ephemeral_embeds"?"Embeds: "+item.embedIds.length:(item.message||"").slice(0,100);const edit=document.createElement("button");edit.className="btn secondary";edit.type="button";edit.textContent="Editar";edit.addEventListener("click",()=>{const draft=embedButtons[index];$("button-label").value=draft.label||"";$("button-style").value=draft.style||"primary";$("button-action").value=draft.action||"channel";setChannelValue("button-channel",draft.channelId||"");$("button-url").value=draft.url||"";$("button-embed").value=draft.embedId||"";$("button-message").value=draft.message||"";$("button-role").value=draft.roleId||"";[...$("button-embeds").options].forEach(option=>option.selected=(draft.embedIds||[]).includes(option.value));embedButtons.splice(index,1);syncButtonAction();renderEmbedButtons();msg("button-editor-message","Editá los campos y pulsa «Agregar botón» para guardar el cambio.");});const remove=document.createElement("button");remove.className="btn secondary";remove.type="button";remove.textContent="Quitar";remove.addEventListener("click",()=>{embedButtons.splice(index,1);renderEmbedButtons();});card.append(title,detail,edit,remove);host.append(card);});}
 function openEmbedButtons(){show("embed-buttons-editor");renderEmbedButtons();msg("button-editor-message","");}
-function syncButtonAction(){const action=$("button-action").value;$("button-channel-wrap").classList.toggle("hidden",action!=="channel");$("button-url-wrap").classList.toggle("hidden",action!=="url");$("button-role-wrap").classList.toggle("hidden",action!=="role");$("button-embed-wrap").classList.toggle("hidden",action!=="ephemeral_embed");$("button-embeds-wrap").classList.toggle("hidden",action!=="ephemeral_embeds");$("button-message-wrap").classList.toggle("hidden",!["message","dm"].includes(action));}
+function syncButtonAction(){const action=$("button-action").value;$("button-channel-wrap")?.classList.toggle("hidden",action!=="channel");$("button-url-wrap")?.classList.toggle("hidden",action!=="url");$("button-role-wrap")?.classList.toggle("hidden",action!=="role");$("button-embed-wrap")?.classList.toggle("hidden",action!=="ephemeral_embed");$("button-embeds-wrap")?.classList.toggle("hidden",action!=="ephemeral_embeds");$("button-message-wrap")?.classList.toggle("hidden",!["message","dm"].includes(action));}
 $("button-action").addEventListener("change",syncButtonAction);
 $("open-embed-buttons").addEventListener("click",openEmbedButtons);
 $("cancel-embed-button").addEventListener("click",()=>show("embeds"));
@@ -1622,7 +1622,7 @@ $("bot-profile-nickname").addEventListener("input",()=>{$("bot-profile-name-prev
 $("autoreact-add")?.addEventListener("click",()=>{const channelIds=[...$("autoreact-channels").selectedOptions].map(x=>x.value),mode=$("autoreact-mode").value,emoji=$("autoreact-emoji").value.trim();if(!channelIds.length||!emoji){msg("autoreact-message","Selecciona al menos un canal y escribe un emoji.",true);return;}if(autoReactionRules.length>=25){msg("autoreact-message","Puedes configurar hasta 25 reglas.",true);return;}autoReactionRules.push({channelIds,mode,emoji,enabled:true});$("autoreact-emoji").value="";renderAutoReactionRules();msg("autoreact-message","Regla añadida al borrador. Presiona Guardar cambios para aplicarla.");});
 $("autoreact-save")?.addEventListener("click",saveAutoReactions);
 $("alliance-save")?.addEventListener("click",saveAlliances);
-boot();setInterval(()=>{if(document.visibilityState!=="visible"||$("app").classList.contains("hidden"))return;if(!$("server-picker").classList.contains("hidden"))loadGuilds({silent:true});else if(selected&&!$("server-overview").classList.contains("hidden"))loadOverview();},60000);
+boot();setInterval(()=>{const app=$("app"),picker=$("server-picker"),overview=$("server-overview");if(document.visibilityState!=="visible"||!app||app.classList.contains("hidden")||!picker||!overview)return;if(!picker.classList.contains("hidden"))loadGuilds({silent:true});else if(selected&&!overview.classList.contains("hidden"))loadOverview();},60000);
 </script><script defer src="/site-effects.js?v=0.55.0"></script>
   <script src="/seasonal.js?v=0.55.0" defer></script>
 <script defer src="/global-nav.js?v=0.62.0"></script>

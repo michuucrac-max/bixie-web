@@ -206,7 +206,7 @@
         '<a href="/dashboard" data-section="dashboard" title="Configure Bixie">Dashboard</a>',
         '<a href="https://bixiematator.go.altare.global" data-section="matator-dashboard" title="Bixie Matator dashboard" rel="noopener">Matator Panel</a>',
         '<a href="/help" data-section="help" title="Guide and commands">Documentation</a>',
-        '<a href="/matador" data-section="matador-docs" title="Matador documentation">Matador docs</a>',
+        '<a href="https://bixiehub.go.altare.global/docs/" data-section="documentation" title="Bixie Hub documentation" rel="noopener">Documentation</a>',
       '</div>',
       '<div class="molly-profile">',
         '<button class="molly-profile-trigger" id="molly-profile-trigger" type="button" aria-expanded="false" aria-controls="molly-profile-menu">',

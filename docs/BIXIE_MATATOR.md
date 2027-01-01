@@ -123,9 +123,9 @@ Bixie Matator includes an optional web dashboard. It runs inside the **Matator c
 
 When the dashboard is configured, Bixie Discord's existing Express server proxies `/matator/` to Matator's private listener at `127.0.0.1:10001`. The dashboard is therefore reached at:
 
-- Dashboard: [https://bixie.go.altare.global/matator/](https://bixie.go.altare.global/matator/)
-- Health check: `https://bixie.go.altare.global/matator/health`
-- OAuth2 redirect URI to register in the Matador developer portal: `https://bixie.go.altare.global/matator/auth/callback`
+- Dashboard: [https://bixiematator.go.altare.global](https://bixiematator.go.altare.global)
+- Health check: `https://bixiematator.go.altare.globalhealth`
+- OAuth2 redirect URI to register in the Matador developer portal: `https://bixiematator.go.altare.globalauth/callback`
 
 The dashboard uses the third-party SDK's `OAuthApp` with the `identify` and `servers` scopes. It creates an HTTP-only login session, refreshes access tokens through the SDK, and requires a session CSRF token for state-changing dashboard requests. The server list is restricted to servers the signed-in user owns or can administer; each module update is checked again on the server. This is a Bixie Matator feature, not an official Matador dashboard or official Matador OAuth integration.
 
@@ -135,7 +135,7 @@ Matator keeps dashboard sessions in process memory. Restarting or reloading Mata
 
 ## 7. Altare environment
 
-Add these protected environment variables to the existing Altare application. The dashboard variables are optional, but are required if you want the `/matator/` web panel:
+Add these protected environment variables to the existing Altare application. Bixie supplies the dashboard URL and private listener defaults. OAuth still requires a configured application ID (`MATADOR_APP_ID` by default); register the callback URL below in the Matador developer portal:
 
 ~~~env
 MATADOR_TOKEN=
@@ -145,7 +145,7 @@ MATADOR_ALLOW_GLOBAL_COMMANDS=false
 MATADOR_LOG_LEVEL=INFO
 MATATOR_HOME=/tmp/bixie-matator
 MATATOR_PYTHON=python3
-MATATOR_DASHBOARD_URL=https://bixie.go.altare.global/matator
+MATATOR_DASHBOARD_URL=https://bixiematator.go.altare.global
 MATATOR_DASHBOARD_OAUTH_CLIENT_ID=
 MATATOR_DASHBOARD_OAUTH_CLIENT_SECRET=
 ~~~

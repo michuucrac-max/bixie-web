@@ -128,11 +128,12 @@ footer{border-top-color:#ffffff12}
 </style>
   <link rel="stylesheet" href="/site-minimal.css?v=0.55.0">
   <link rel="stylesheet" href="/dashboard-shell.css?v=1.0.0">
+<style id="login-status-ui">.connection-notice{display:none;margin-top:16px;padding:13px 15px;border:1px solid #ffffff20;border-radius:11px;background:#ffffff07;color:#cfc2dc;font-size:.88rem;line-height:1.6;white-space:pre-line;cursor:default;user-select:text}.connection-notice:not(:empty){display:block}.connection-notice[data-state="error"]{border-color:#f27d8c55;color:#ffc1c9;background:#f27d8c0d}.connection-notice[data-state="ok"]{border-color:#75d6a044;color:#c9ead8;background:#75d6a00b}#login-message.message:empty{display:none}#login-button{min-width:220px}#login-button:disabled{opacity:.55;cursor:not-allowed}</style>
 </head>
 <body>
 <header><div class="top"><a class="brand" href="/">♡ BIXIE</a><div class="nav"><a class="hub-link" href="https://bixiehub.go.altare.global" rel="noopener">Bixie Hub</a><details class="account hidden" id="account"><summary><img id="avatar" alt=""><span id="username"></span><span aria-hidden="true">⌄</span></summary><div class="profile-menu"><button id="logout" type="button">↪ Cerrar sesión</button></div></details></div></div></header>
 <main class="wrap">
-<section id="login" class="panel login"><div class="eyebrow">Tu comunidad, en un solo lugar</div><h1>Dashboard de Bixie</h1><p id="login-note">Conecta tu cuenta de Discord para ver y administrar tus servidores.</p><button class="btn" id="login-button">Continuar con Discord</button><div id="login-message" class="message"></div></section>
+<section id="login" class="panel login"><div class="eyebrow">Tu comunidad, en un solo lugar</div><h1>Dashboard de Bixie</h1><p id="login-note">Conecta tu cuenta de Discord para ver y administrar tus servidores.</p><button class="btn" id="login-button">Continuar con Discord</button><div id="login-message" class="message" role="alert" aria-live="polite"></div><div id="login-diagnostics" class="connection-notice" data-state="checking" role="status" aria-live="polite"></div></section>
 <section id="app" class="hidden">
 <section id="server-picker" aria-labelledby="server-picker-title">
   <div class="server-picker-head">
@@ -533,15 +534,15 @@ footer{border-top-color:#ffffff12}
 </div></div>
 </section>
 </main>
-<footer>♡ Bixie · <a href="/fanarts">Fanarts</a> · <a href="https://bixiematator.go.altare.global" rel="noopener">Panel Matator</a> · <a href="/terms">Términos y condiciones</a> · <a href="/help">Ayuda</a></footer>
+<footer>♡ Bixie · <a href="https://bixiehub.go.altare.global/docs/">Documentación</a> · <a href="/fanarts">Fanarts</a> · <a href="https://bixiematator.go.altare.global" rel="noopener">Panel Matator</a> · <a href="/terms">Términos y condiciones</a> · <a href="/help">Ayuda</a></footer>
 <script>
 let csrf="",selected="",selectedName="",eventType="welcome",embeds=[],embedButtons=[],autoReactionRules=[];
 let ticketTypesDraft={};
 const DEFAULT_TICKET_TYPE_KEYS=new Set(["afiliaciones","reportes","otro","pedir_rol","reclamar_recompensa"]);
 const $=id=>document.getElementById(id);
 const friendly="Oops, parece que hubo algunos fallos. Intenta de nuevo en un momento.";
-async function api(url,options={}){const headers={"Content-Type":"application/json",...(options.headers||{})};if(csrf)headers["x-csrf-token"]=csrf;const r=await fetch(url,{...options,headers,credentials:"same-origin",cache:"no-store"});const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error||friendly);e.status=r.status;throw e;}return d;}
-function msg(id,text,error=false){$(id).textContent=text||"";$(id).style.color=error?"#ff9eae":"var(--accent)";}
+async function api(url,options={},allowUnauthorized=false){const headers={"Content-Type":"application/json",...(options.headers||{})};if(csrf)headers["x-csrf-token"]=csrf;const r=await fetch(url,{...options,headers,credentials:"same-origin",cache:"no-store"});const d=await r.json().catch(()=>({}));if(!r.ok&&!(allowUnauthorized&&r.status===401)){const e=new Error(d.error||friendly);e.status=r.status;throw e;}return d;}
+function msg(id,text,error=false){const node=$(id);node.textContent=text||"";node.style.color=error?"#ff9eae":"var(--accent)";if(node.classList.contains("connection-notice"))node.dataset.state=error?"error":text?"ok":"checking";}
 async function showConnectionDiagnostics(){
  const loginButton=$("login-button");
  try{
@@ -552,10 +553,9 @@ async function showConnectionDiagnostics(){
   if(!status.oauthConfigured){
    const missing=Array.isArray(status.missingVariables)?status.missingVariables:[];
    problems.push("OAuth de Discord incompleto"+(missing.length?": falta configurar "+missing.join(", "):"."));
-   if(loginButton){loginButton.disabled=true;loginButton.textContent="OAuth pendiente de configuración";}
+   if(loginButton)loginButton.disabled=true;
   }else if(loginButton){
    loginButton.disabled=false;
-   loginButton.textContent="Continuar con Discord";
   }
   if(status.redirectMatchesPublicBase===false){
    problems.push("La URL de retorno de Discord no coincide con el dominio público. Debe terminar en /auth/discord/callback.");
@@ -567,12 +567,12 @@ async function showConnectionDiagnostics(){
    problems.push("El bot todavía no está conectado al Gateway de Discord. La lista de servidores no estará disponible hasta que conecte.");
   }
   if(problems.length){
-   msg("login-message","Estado de conexión:\n"+problems.join("\n"),true);
+   msg("login-diagnostics","Estado de conexión:\n"+problems.join("\n"),true);
   }else{
-   msg("login-message","Los servicios de acceso, almacenamiento y Discord están disponibles. Inicia sesión para continuar.");
+   msg("login-diagnostics","Servicios disponibles: acceso, almacenamiento y conexión con Discord. Inicia sesión para continuar.",false);
   }
  }catch(error){
-  msg("login-message",error.message||"No se pudo comprobar la conexión con Bixie.",true);
+  msg("login-diagnostics",error.message||"No se pudo comprobar la conexión con Bixie.",true);
  }
 }
 function show(view){$("server-picker").classList.toggle("hidden",view!=="server-picker");$("configuration-layout").classList.toggle("hidden",view==="server-picker"||view==="home");for(const id of ["home","server-overview","category-community","category-entertainment","category-security","category-support","category-tools","category-server","embeds","embed-buttons-editor","community","autoreactions","alliances","event-editor","entertainment","forms","tickets","bump","bot-profile","profile","moderation","verification","honeypot","activity-roles","level-roles","self-roles","server-content"])$(id).classList.toggle("hidden",id!==view);if(selected)loadDashboardRoles().catch(error=>console.warn("No se pudieron cargar los roles del dashboard:",error.message));}
@@ -1572,7 +1572,7 @@ async function boot(){
   query.delete("login");query.delete("stage");history.replaceState(null,"",location.pathname+(query.toString()?"?"+query.toString():""));
  }
  try{
-  const me=await api("/api/auth/me");
+  const me=await api("/api/auth/me",{},true);
   if(!me.authenticated){
    login.classList.remove("hidden");loginButton.hidden=false;
    app.classList.add("hidden");account.classList.add("hidden");
@@ -1594,7 +1594,8 @@ async function boot(){
  }catch(e){
   $("login").classList.remove("hidden");$("login-button").hidden=false;
   $("app").classList.add("hidden");
-  $("login-note").textContent="No se pudo comprobar tu sesión.";
+  $("login-note").textContent=e.status===503?"El panel respondió, pero no pudo recuperar tu sesión.":"No se pudo consultar el estado de tu sesión.";
+  msg("login-message",(e.status?"Error HTTP "+e.status+": ":"")+(e.message||"No se pudo comprobar la sesión."),true);
   await showConnectionDiagnostics();
  }
 }

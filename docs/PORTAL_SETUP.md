@@ -103,6 +103,16 @@ Bixie can update the application's global avatar and banner from Discord using G
 
 The banner should be at least 680 × 240 pixels. Both files must be GIFs no larger than 10 MB and hosted in a `cdn.discordapp.com` attachment. After applying each asset, Bixie stores its fingerprint so it does not upload the same image on every restart. If a signed attachment URL expires before it is applied, replace it with a current URL using the relevant environment variable. The global avatar and banner are separate from the per-server custom bot profile managed by `/botprofile`.
 
+### Per-server Discord bot profile
+
+The Discord dashboard includes **Server → Bixie's profile**, and the native command is `/botprofile`. The feature is implemented in the Discord runtime with Discord.js `guild.members.editMe()`, which calls Discord's **Modify Current Member** route (`PATCH /guilds/{guild.id}/members/@me`). It changes Bixie's member profile only in the selected guild: nickname, avatar, banner and bio. The guild-member endpoint is distinct from the global application profile endpoint and from Matator's `PATCH /me`.
+
+Use `/botprofile panel` to view the current profile and open the web editor. Use `/botprofile edit` with any combination of `nickname`, `bio`, `avatar` and `banner` attachments, or use the dashboard. `/botprofile reset` clears all four guild-specific customisations and falls back to the global profile. Command access requires Manage Server or Administrator; Discord's `CHANGE_NICKNAME` permission is additionally required when changing the bot's nickname.
+
+The implementation accepts PNG, JPEG, GIF and WebP. A Slash attachment is limited to 8 MiB per image; the web editor limits the combined avatar and banner upload to 6 MiB. The CDN preview requests GIF for animated hashes instead of forcing a static PNG. The feature is server-scoped, uses the existing Discord bot token, and does not need Matator credentials or storage.
+
+See [BOT_PROFILE.md](BOT_PROFILE.md) for the user guide. Official references: [Discord Modify Current Member](https://discord.com/developers/docs/resources/guild#modify-current-member) and [discord.js GuildMemberManager](https://discord.js.org/docs/packages/discord.js/14.25.0/GuildMemberManager%3AClass).
+
 ## 7. Official server structure and roles
 
 The bulk creation and reorganisation of channels, categories and roles is managed manually. The legacy command `/bixie-setup` has been retired and is not part of the current Discord command catalogue.

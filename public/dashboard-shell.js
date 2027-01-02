@@ -58,7 +58,7 @@
       updateActive();
       return;
     }
-    if (id.startsWith("category-")) {
+    if (id.startsWith("category-") && id !== "category-roles") {
       const category = id.replace("category-","");
       const card = $('#category-grid [data-category="' + CSS.escape(category) + '"]');
       if (card) card.click();
@@ -138,12 +138,14 @@
     addNavGroup("General",[["server-picker","▦","Servidores"]]);
     addNavGroup("Servidor",[
       ["server-overview","⌂","Resumen"],
-      ["profile","♙","Servidor y perfil"],
+      ["category-server","⚙","Servidor y perfil"],
+      ["profile","♙","Perfil del servidor"],
       ["bot-profile","✧","Perfil de Bixie"]
     ]);
     addNavGroup("Comunidad",[
       ["category-community","◈","Comunidad"],
-      ["community","☼","Mensajes y eventos"],
+      ["community","☼","Mensajes y bienvenida"],
+      ["event-editor","▦","Eventos y anuncios"],
       ["forms","▤","Formularios"],
       ["alliances","⌘","Alianzas"]
     ]);
@@ -157,12 +159,15 @@
       ["category-support","▤","Tickets y soporte"],
       ["tickets","▧","Tickets"],
       ["category-entertainment","✦","Entretenimiento"],
+      ["entertainment","◇","Mensajes y museo"],
       ["autoreactions","⟳","Autorreacciones"],
-      ["embeds","▣","Embeds"]
+      ["embeds","▣","Embeds"],
+      ["bump","↗","Avisos de bump"]
     ]);
     addNavGroup("Administración",[
       ["category-tools","⚙","Herramientas"],
-      ["self-roles","♙","Roles"],
+      ["category-roles","♙","Administración de roles"],
+      ["self-roles","♙","Roles voluntarios"],
       ["level-roles","✧","Roles por nivel"],
       ["activity-roles","↗","Roles por actividad"],
       ["server-content","▦","Canales y contenido"]
@@ -208,10 +213,10 @@
       "category-community":"category-community","community":"category-community","event-editor":"category-community","forms":"category-community","alliances":"category-community",
       "category-security":"category-security","moderation":"category-security","verification":"category-security","honeypot":"category-security",
       "category-support":"category-support","tickets":"category-support",
-      "category-tools":"category-tools","embeds":"category-tools","autoreactions":"category-tools","server-content":"category-tools",
+      "category-tools":"category-tools","embeds":"category-tools","autoreactions":"category-tools","server-content":"category-tools","bump":"category-tools",
       "category-entertainment":"category-entertainment","entertainment":"category-entertainment",
-      "server-overview":"server-overview","profile":"server-overview","bot-profile":"server-overview",
-      "self-roles":"category-tools","level-roles":"category-tools","activity-roles":"category-tools"
+      "category-roles":"category-roles","self-roles":"category-roles","level-roles":"category-roles","activity-roles":"category-roles",
+      "category-server":"category-server","server-overview":"server-overview","profile":"category-server","bot-profile":"category-server"
     };
     const active = categoryMap[view] || view;
     navButtons.forEach(button => {

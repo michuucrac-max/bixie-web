@@ -11,7 +11,6 @@
   ];
   const sections = [
     ["server-overview","Inicio","⌂","General"],
-    ["profile","Perfil del servidor","♙","Servidor"],
     ["bot-profile","Perfil de Bixie","✧","Servidor"],
     ["community","Comunidad","◈","Comunidad"],
     ["event-editor","Bienvenidas y eventos","☼","Comunidad"],
@@ -139,7 +138,6 @@
     addNavGroup("Servidor",[
       ["server-overview","⌂","Resumen"],
       ["category-server","⚙","Servidor y perfil"],
-      ["profile","♙","Perfil del servidor"],
       ["bot-profile","✧","Perfil de Bixie"]
     ]);
     addNavGroup("Comunidad",[
@@ -216,7 +214,7 @@
       "category-tools":"category-tools","embeds":"category-tools","autoreactions":"category-tools","server-content":"category-tools","bump":"category-tools",
       "category-entertainment":"category-entertainment","entertainment":"category-entertainment",
       "category-roles":"category-roles","self-roles":"category-roles","level-roles":"category-roles","activity-roles":"category-roles",
-      "category-server":"category-server","server-overview":"server-overview","profile":"category-server","bot-profile":"category-server"
+      "category-server":"category-server","server-overview":"server-overview","bot-profile":"category-server"
     };
     const active = categoryMap[view] || view;
     navButtons.forEach(button => {

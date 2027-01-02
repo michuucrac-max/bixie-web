@@ -160,6 +160,7 @@
       ["entertainment","◇","Mensajes y museo"],
       ["autoreactions","⟳","Autorreacciones"],
       ["embeds","▣","Embeds"],
+      ["bump","↗","Avisos de bump"],
       ["bump","↗","Avisos de bump"]
     ]);
     addNavGroup("Administración",[

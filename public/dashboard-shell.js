@@ -162,6 +162,7 @@
       ["entertainment","◇","Mensajes y museo"],
       ["autoreactions","⟳","Autorreacciones"],
       ["embeds","▣","Embeds"],
+      ["bump","↗","Avisos de bump"]
     ]);
     addNavGroup("Administración",[
       ["category-tools","⚙","Herramientas"],
@@ -212,7 +213,7 @@
       "category-community":"category-community","community":"category-community","event-editor":"category-community","forms":"category-community","alliances":"category-community",
       "category-security":"category-security","moderation":"category-security","verification":"category-security","honeypot":"category-security",
       "category-support":"category-support","tickets":"category-support",
-      "category-tools":"category-tools","embeds":"category-tools","autoreactions":"category-tools","server-content":"category-tools",
+      "category-tools":"category-tools","embeds":"category-tools","autoreactions":"category-tools","server-content":"category-tools","bump":"category-tools",
       "category-entertainment":"category-entertainment","entertainment":"category-entertainment",
       "category-roles":"category-roles","self-roles":"category-roles","level-roles":"category-roles","activity-roles":"category-roles",
       "category-server":"category-server","server-overview":"server-overview","profile":"category-server","bot-profile":"category-server"
